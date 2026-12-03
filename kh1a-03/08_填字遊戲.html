@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="referrer" content="no-referrer">
+<title>填字遊戲｜康軒版國語一上　第三課　秋千</title>
+<style>html,body{margin:0;height:100%;background:#ffffff;font-family:"PingFang TC","Microsoft JhengHei",sans-serif}
+#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;text-shadow:0 2px 4px #0006}</style>
+</head><body>
+<div id="loading">填字遊戲 載入中…</div>
+<script id="settingJS" type="text/javascript">
+/**
+ * modulename: crossword
+ * template: html5_crossword/crossword_set.js
+ * 教材：康軒版國語一上　第三課　秋千
+ * 產生工具：雄網站遊戲套教材（遊戲程式來自 HTML5 FUN by 顏國雄 gsyan）
+ */
+//=======================================================
+// HTML5 FUN 題庫設定檔 Crossword填字遊戲
+//=======================================================
+
+//-------------------------------
+//欄位分隔符號
+//-------------------------------
+fields_seperator = '##';
+
+//-------------------------------
+//國字分隔符號: 用來將不同字的筆畫
+//-------------------------------
+words_seperator = ';';
+
+//-------------------------------------------------
+//語詞、提示(解釋)、例句及每個字要顯示的筆畫。
+//-------------------------------------------------
+
+//
+//[題目設定]
+//
+//	每一題組使用多行，
+//	每一行代表一個成語，
+//
+//  包括: 語詞、提示(解釋)、例句及每個字要顯示的筆畫。
+//
+//  　一行接一行，
+//  　該題結束就填入: =====本題結束
+//  　下一行即是新的一題
+//
+//  每一行可以有三個欄位，以 [欄位分隔符號] ## 來分隔。
+//
+//  　第一個欄位 : 成語，
+//  　第二個欄位 : 解釋(提示, 可以為空的)
+//  　第三個欄位 : 要顯示的筆畫(國字筆順,英文題用不到)
+//  　　不同字間的筆畫用 [國字分隔符號] 分號來分隔，
+//  　　例如: 1-5 表示只出現1至5畫
+//  　　0 為不顯示任何筆畫。
+//
+questionLines = function(){/*--這一行請勿更改--
+秋千##一種遊戲器材，坐在板子上前後擺動。
+秋天##一年四季中的第三季。
+一字千金##形容價值很高的作品。
+一起##在同一個時間或地方做事。
+起立##站起來。
+=====本題結束####
+高山##很高的山。
+人山人海##形容非常多的人聚集在一起。
+大海##廣大的海洋。
+大公無私##處事公正，一點兒都不偏袒。
+=====本題結束####
+-----*/}.toString().replace(/\r/g,"").slice("function(){/*--這一行請勿更改--".length+1,-9);
+
+</script>
+<script id="injectionJS" type="text/javascript" charset="utf-8" src="../engine/html5_fun_embeded.js" modulename="crossword" autostart="true" background="#ffffff"
+  onerror="document.getElementById('loading').textContent='找不到遊戲程式（../engine/），請確認資料夾完整或網路正常後重新整理'"></script>
+<script>setTimeout(function(){var l=document.getElementById('loading');if(l)l.remove();},2500);</script>
+</body></html>
