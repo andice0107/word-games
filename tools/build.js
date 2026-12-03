@@ -360,9 +360,12 @@ let strokeURL = '';
 if (bank.chars && (!only || only.includes('stroke'))) {
   strokeURL = ENGINE + 'html5_stroke_parts/html5_stroke_parts.html?words=' + encodeURIComponent(bank.chars);
   const file = '10_雄筆順.html';
+  // 用整頁 iframe 打開筆順練習，左下角留「回遊戲選單」按鈕（不改雄老師的程式）
   fs.writeFileSync(path.join(outDir, file), `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>雄筆順｜${esc(title)}</title>
-<meta http-equiv="refresh" content="0;url=${esc(strokeURL)}"></head><body style="font-size:24px;font-family:sans-serif;padding:24px">正在打開筆順練習（${esc(bank.chars)}）…
-<a href="${esc(strokeURL)}">沒有自動打開請按這裡</a></body></html>\n`);
+<style>html,body{margin:0;height:100%;overflow:hidden;font-family:"PingFang TC","Microsoft JhengHei",sans-serif}iframe{border:0;width:100%;height:100%;display:block}
+#gameBar{position:fixed;left:6px;bottom:6px;z-index:10;display:flex;gap:6px}#gameBar a{font-size:22px;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.85);color:#3a2a10;text-decoration:none;box-shadow:0 1px 4px #0003}</style></head>
+<body><iframe src="${esc(strokeURL)}" allow="autoplay; fullscreen" title="雄筆順 ${esc(bank.chars)}"></iframe>
+<div id="gameBar"><a href="index.html">🏠 遊戲選單</a><a href="${esc(strokeURL)}" target="_blank">↗ 全螢幕開</a></div></body></html>\n`);
   made.push({ g: { name: '雄筆順', no: '10', key: 'stroke' }, file, note: `${Array.from(bank.chars).length} 個生字` });
 } else if (!bank.chars) skipped.push('雄筆順：要有 @生字');
 

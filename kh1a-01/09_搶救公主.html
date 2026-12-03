@@ -223,7 +223,8 @@ window.GAME_CFG = {"key":"shark","name":"搶救公主","title":"康軒版國語�
     '#setup .count{font-size:clamp(18px,1.6vw,22px);font-weight:700}#setup .warn{color:#c0392b;font-weight:700;font-size:clamp(17px,1.5vw,21px);min-height:1.4em;margin-top:8px}' +
     '#setup .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}#setup .start{font:inherit;font-size:clamp(26px,2.6vw,36px);font-weight:700;padding:14px 40px;border:0;border-radius:18px;background:#2e9e3e;color:#fff;cursor:pointer;flex:1 1 280px}' +
     '#setup .start:disabled{background:#aaa;cursor:not-allowed}#setup .reset{font:inherit;font-size:clamp(18px,1.6vw,22px);padding:10px 20px;border-radius:14px;border:2px solid #c9a060;background:#fff;cursor:pointer}' +
-    '#gearBtn{position:fixed;left:6px;bottom:6px;z-index:2147483647;font-size:22px;padding:6px 12px;border-radius:12px;border:0;background:rgba(255,255,255,.75);cursor:pointer;font-family:inherit}';
+    '#gameBar{position:fixed;left:6px;bottom:6px;z-index:2147483647;display:flex;gap:6px}#gameBar a,#gameBar button{font-size:22px;padding:8px 14px;border-radius:12px;border:0;background:rgba(255,255,255,.85);color:#3a2a10;cursor:pointer;font-family:inherit;text-decoration:none;box-shadow:0 1px 4px #0003}' +
+    '#setup .back{display:inline-block;font-size:clamp(18px,1.6vw,22px);margin:0 0 8px;color:#1f5fa8;text-decoration:none;padding:6px 14px;border:2px solid #9cc0e8;border-radius:12px;background:#fff}';
   document.head.appendChild(css);
 
   var root = document.createElement('div'); root.id = 'setup';
@@ -231,6 +232,7 @@ window.GAME_CFG = {"key":"shark","name":"搶救公主","title":"康軒版國語�
 
   function render() {
     root.innerHTML = '';
+    var back = el('a', 'back', '← 回遊戲選單'); back.href = 'index.html'; root.appendChild(back);
     root.appendChild(el('h1', null, '⚙️ ' + CFG.name + '　遊戲設定'));
     root.appendChild(el('p', 'sub', CFG.title + '　｜　調好後按「開始遊戲」。設定會記在這台電腦／平板，下次打開還是一樣。'));
     var wrap = el('div', 'wrap');
@@ -321,9 +323,12 @@ window.GAME_CFG = {"key":"shark","name":"搶救公主","title":"康軒版國語�
     j.src = window.ENGINE_SRC;
     document.body.appendChild(j);
     var ld = document.getElementById('loading'); if (ld) { ld.style.display = 'flex'; setTimeout(function () { ld.remove(); }, 2500); }
-    var gear = el('button', null, '⚙️ 設定'); gear.id = 'gearBtn'; gear.type = 'button'; gear.title = '回到遊戲設定';
+    var bar = el('div'); bar.id = 'gameBar';
+    var menu = el('a', null, '🏠 遊戲選單'); menu.href = 'index.html'; menu.title = '回到這一課的遊戲選單';
+    var gear = el('button', null, '⚙️ 設定'); gear.type = 'button'; gear.title = '回到遊戲設定';
     gear.onclick = function () { location.reload(); };
-    document.body.appendChild(gear);
+    bar.appendChild(menu); bar.appendChild(gear);
+    document.body.appendChild(bar);
   }
 
   render();
