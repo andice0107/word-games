@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="referrer" content="no-referrer">
+<title>搶救公主｜康軒版國語一上　第一課　拍拍手</title>
+<style>html,body{margin:0;height:100%;background:#00bbff;font-family:"PingFang TC","Microsoft JhengHei",sans-serif}
+#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;text-shadow:0 2px 4px #0006}</style>
+</head><body>
+<div id="loading">搶救公主 載入中…</div>
+<script id="settingJS" type="text/javascript">
+/**
+ * modulename: shark
+ * template: editor/templates/shark-q-set-1.js
+ * 教材：康軒版國語一上　第一課　拍拍手
+ * 產生工具：雄網站遊戲套教材（遊戲程式來自 HTML5 FUN by 顏國雄 gsyan）
+ */
+//=======================================================
+// HTML5 FUN 題庫設定檔 搶救公主 (出題光碟格式)
+//=======================================================
+
+//基本設定
+//------------------------------
+//共有幾個選項
+//------------------------------
+optionsTotal = 4;
+
+//------------------------------
+//一回合要回答幾題
+//------------------------------
+questionsToAnswer = 10;	
+
+//------------------------------
+//一回合的答題秒數
+//------------------------------
+timerDefault = 120;
+
+//------------------------------
+//是否用虛擬數字鍵盤輸入答案
+//true: 使用虛擬鍵盤 false: 隱藏虛擬鍵盤
+//------------------------------
+numberKeyPadEnabled = false;	
+
+//
+//---------------------------------------------------
+//【題庫設定】
+//---------------------------------------------------
+//
+//欄位分隔符號為兩個井字號(##)
+seperator = '##';
+
+//------------------------------
+//多個選項的分隔符號
+//------------------------------
+seperator2 = '~~';
+
+//
+//[題目設定]
+//  一行一題, 
+//  依出題光碟的格式, 欄位左起
+//    第一欄為題幹
+//    第二欄為答案(數字, 選項的第幾個)
+//    第3,4,5,6欄為4個選項，包括對的跟錯的
+//
+//  支援的素材: (不能混合使用)
+//    * 文字: 一般文字, 國字加注音, 分數格式
+//    * 圖片: .png .jpg .gif .svg
+//
+questionLines = function(){/*--這一行請勿更改--
+「兩手互相拍打，表示高興或歡迎」是哪一個語詞？##2##下面##拍手##你們##拍打
+我們一起（　　）唱歌。##2##下面##拍手##右手##你們
+你拍（　　），我點點頭。##2##他們##拍手##你們##右手
+「用手掌輕輕的打」是哪一個語詞？##2##他們##拍打##左邊##上面
+媽媽（　　）棉被上的灰塵。##2##他們##拍打##你們##右手
+「靠左的那一邊」是哪一個語詞？##1##左邊##拍打##他們##拍手
+請你往（　　）走。##3##拍打##下面##左邊##你們
+「右邊的那一隻手」是哪一個語詞？##1##右手##下面##左邊##上面
+請舉起（　　）。##3##下面##拍手##右手##左邊
+「稱呼對方好幾個人」是哪一個語詞？##3##上面##左邊##你們##拍打
+（　　）要一起來玩嗎？##2##上面##你們##下面##他們
+「稱呼你、我以外的好幾個人」是哪一個語詞？##3##拍手##上面##他們##下面
+（　　）在操場上跑步。##2##拍手##他們##右手##上面
+「位置比較高的地方」是哪一個語詞？##2##拍手##上面##你們##他們
+書本放在桌子（　　）。##1##上面##他們##你們##右手
+「位置比較低的地方」是哪一個語詞？##1##下面##上面##拍打##他們
+小貓躲在桌子（　　）。##1##下面##他們##上面##拍打
+「努力求取上進」是哪一個成語？##1##力爭上游##他們##下面##你們
+他的家境雖然貧苦，但仍（　　），努力學習，令人敬佩。##3##拍手##他們##力爭上游##七上八下
+「形容非常高興喜悅的樣子」是哪一個成語？##4##他們##下面##右手##手舞足蹈
+我們一聽說下星期要去動物園，都高興得（　　）起來。##3##他們##力爭上游##手舞足蹈##左邊
+「形容心裡很不安定」是哪一個成語？##4##上面##左邊##力爭上游##七上八下
+上台表演前，我的心裡（　　）的。##2##手舞足蹈##七上八下##上面##下面
+「拍」的意思是什麼？##2##人體的兩臂或是手掌##用手掌或平面的器具擊打##指你、我以外的第三人##指對方
+「左」和哪個字的意思相對？##1##右##上##下##手
+「上」和哪個字的意思相對？##1##下##右##左##他
+「他」是指誰？##1##指你、我以外的第三人##指自己##指對方##指老師
+-----*/}.toString().replace(/\r/g,"").slice("function(){/*--這一行請勿更改--".length+1,-9);
+
+
+/******************************************************************
+ * 以下為程式碼, 不要更動
+ ******************************************************************/
+//去掉空的
+getValidValues = function (data) {
+  var values = [];
+  var rePattern = '\\s';
+  if(typeof(seperator)=='string') {
+    rePattern += '|'+seperator;
+  }
+  if(typeof(seperator2)=='string') {
+    rePattern += '|'+seperator2;
+  }
+  var reObj = new RegExp(rePattern, 'g');
+  for(var i=0; i<data.length; i++) {
+    if((data[i].replace(reObj, ''))!='') {
+      values.push(data[i].trim());
+    }
+  }
+  return values;
+};
+//轉換題庫為陣列，並檢查內容
+question_lines = [];
+
+if(!(typeof(questionLines)=='undefined' || questionLines==null)) {
+  var qlines;
+  //一行行分解
+  if (typeof(questionLines) == 'string') {
+    if (typeof(decodeHTML) == 'function') {
+      questionLines = decodeHTML(questionLines); //試著對文字解碼
+    }
+    qlines = questionLines.replace(/\r/g, '\n').split(/\n+/);
+  } else {
+    qlines = questionLines.slice();
+  }
+  qlines = getValidValues(qlines);
+  question_lines = [];
+  //將出題光碟格式轉為三欄式題庫(題目##答案##錯1~~錯2~~錯3)
+  for (var lineIndex = 0; lineIndex < qlines.length; lineIndex++) {
+    var qline = qlines[lineIndex];
+    //以欄位分隔符號將各欄分開
+    var fields = getValidValues(qline.split(seperator));
+    var question = [];
+    var ngArray = [];
+    if (!(fields.length < 4 || isNaN(fields[1]))) {
+      //題幹
+      question.push(fields[0]);
+      //對的答案
+      answerAt = 1 + Number(fields[1]);
+      question.push(fields[answerAt]);
+      //錯的選項
+      for (var fieldIndex = 2; fieldIndex < fields.length; fieldIndex++) {
+        if (fieldIndex !== answerAt) {
+          ngArray.push(fields[fieldIndex]);
+        }
+      }
+      question.push(ngArray.join(seperator2));
+    }
+    question_lines.push(question.join(seperator));
+  }
+  //初始亂數取題的變數
+  delete questionCurrendIndex;
+  delete questionIndexRandom;
+  //console.log(question_lines);
+}
+
+//抽取一題，並製作成遊戲需要的格式(PK系列使用)
+getOneQuestion = function (tools) {
+  //三欄式題庫使用 pk 系列內建的函數來隨選題目
+  return tools.getOneQuestion(question_lines, [seperator, seperator2]);
+};
+
+</script>
+<script id="injectionJS" type="text/javascript" charset="utf-8" src="../engine/html5_fun_embeded.js" modulename="shark" autostart="true" background="#00bbff"
+  onerror="document.getElementById('loading').textContent='找不到遊戲程式（../engine/），請確認資料夾完整或網路正常後重新整理'"></script>
+<script>setTimeout(function(){var l=document.getElementById('loading');if(l)l.remove();},2500);</script>
+</body></html>
