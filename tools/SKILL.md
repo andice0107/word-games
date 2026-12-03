@@ -34,13 +34,24 @@ description: 把老師給的國語教材（生字、語詞、成語、形近字�
    - 只做某幾款加 `--only bingo,monster`；要改回用雄網站本站加 `--engine online`。
 4. **看輸出訊息**：「沒做（教材不夠）」代表那款缺什麼教材；「請確認」是多音字或查不到的注音，逐條看過，錯的在題庫寫成 `語詞|正確注音` 重新產生。
 5. **測試**（選用但建議）：用 Playwright 開每個 HTML，按開始，截圖確認題目是老師的教材。容器連不到 gsyan888.github.io 時，用 `page.route` 把 `https://gsyan888.github.io/html5_fun/*` 對到原始碼備份資料夾；填字遊戲還會抓 `g0v.github.io/zh-stroke-data`（可改抓 `raw.githubusercontent.com/g0v/zh-stroke-data/gh-pages/...`）。
-6. **交給老師**：(a) GitHub：在 word-games 開分支、開 PR，老師說「合併」才合併；網址 `https://andice0107.github.io/word-games/<課資料夾>/`。(b) Drive：同一課資料夾也放到 `雄網站遊戲套教材/` 底下（跟那裡的 `engine/` 同層），她在電腦上雙擊 index.html 也能玩。
+6. **交給老師**：(a) GitHub：在 word-games 開分支、開 PR，老師說「合併」才合併；網址 `https://andice0107.github.io/word-games/<課資料夾>/`（網址維持短名 kh1a-01）。(b) Drive：`雄網站遊戲套教材/` 要照「學期／年級／課次」分資料夾（老師 2026-12-04 要求），用
+   `node tools/drive-layout.js --src . --dst <暫存資料夾>` 產生（會把 `../engine/` 改成 `../../../engine/`、重做 Drive 總目錄），再把產生的學期資料夾和 index.html 放進 Drive 的 `雄網站遊戲套教材/`（engine/ 在最上層）。不要碰 `雄網站遊戲備份/`。
+
+## 遊戲設定頁（每個遊戲進去前都會出現）
+老師 2026-12-04 要求：難的遊戲要能自己調，不用每次找 agent。`tools/setup-panel.js` 會內嵌到每個遊戲頁：
+- 可調：選項數量（四選一類 2～4、Monster 2～6、語文高手 2～5）、時間（抓鬼每關／鬼出現秒數、王牌投手每題、Monster 每關、搶救公主總時間）、題數（青蛙、搶救公主）、賓果格數／題目顯示例句或解釋／電腦唸題目。
+- 右邊可勾選要用哪些語詞（同一語詞的題目一起開關）；填字遊戲是勾選組。
+- 設定存在那台裝置的 localStorage，有「恢復預設」；遊戲中左下角「⚙️ 設定」可回設定頁。
+- 原理：題庫放在 `<script type="text/plain" id="settingSrc">`，按開始後刪掉沒勾的題目、裁選項、在最後加上 `變數 = 值;`，才建立 `#settingJS` 和 `#injectionJS`。變數都是雄老師遊戲原本就有的設定，不改 engine。
 
 ## 題庫格式（.txt）
 ```
 // 註解
 @標題 康軒版國語一上　第一課　拍拍手
 @生字 拍手左右你他也上下
+@學期 115學年度上學期
+@年級 一年級
+@課次 第01課_拍拍手（康軒）
 
 【語詞】
 語詞 ## 解釋 ## 例句（多句用 / 分開）

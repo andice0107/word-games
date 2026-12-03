@@ -7,11 +7,10 @@
  *       [--dict ../../國語遊戲工具/skill]   自動注音用的字典資料夾（預設就是這個）
  *
  * 做法：完全不改雄老師的遊戲程式。每款遊戲用雄老師「烘焙機」的官方題庫範本（templates/），
- *       只把題目那一段換成老師的教材，再包成一個 HTML：
- *         <script id="settingJS"> 題庫 </script>
- *         <script id="injectionJS" src="https://gsyan888.github.io/html5_fun/html5_fun_embeded.js" modulename="bingo">
- *       這跟雄老師自己的部落格、遊戲啟動器嵌入遊戲的方式一模一樣，所以遊戲本體永遠是雄網站的最新版。
- *       → 開啟時需要網路（會連到 gsyan888.github.io）。
+ *       只把題目那一段換成老師的教材，包成一個 HTML。遊戲程式預設從自己的副本 ../engine/ 載入。
+ *       每個遊戲頁開啟時先出現「遊戲設定」（setup-panel.js）：老師可調選項數、時間、題數、勾選語詞，
+ *       按「開始遊戲」才把改好的題庫交給雄老師的遊戲（id="settingJS" + html5_fun_embeded.js）。
+ *       題庫可寫 @學期 @年級 @課次，總目錄依學期、年級分區；Drive 用 drive-layout.js 排成 學期／年級／課次。
  */
 'use strict';
 const fs = require('fs');
@@ -73,6 +72,9 @@ function parseBank(text) {
     let m;
     if ((m = line.match(/^@標題\s*[:：]?\s*(.+)$/))) { b.title = m[1].trim(); return; }
     if ((m = line.match(/^@生字\s*[:：]?\s*(.+)$/))) { b.chars += m[1].replace(/[\s,，、]/g, ''); return; }
+    if ((m = line.match(/^@學期\s*[:：]?\s*(.+)$/))) { b.term = m[1].trim(); return; }
+    if ((m = line.match(/^@年級\s*[:：]?\s*(.+)$/))) { b.grade = m[1].trim(); return; }
+    if ((m = line.match(/^@課次\s*[:：]?\s*(.+)$/))) { b.lesson = m[1].trim(); return; }
     if ((m = line.match(/^【(.+?)】$/))) { cur = SECTIONS[m[1].trim()] || null; if (!cur) b.errors.push(`第${ln + 1}行：不認得的分類【${m[1]}】`); return; }
     if (!cur) { b.errors.push(`第${ln + 1}行：不在任何【分類】底下：${line}`); return; }
     const f = line.split(/\s*##\s*/).map(s => s.trim());
@@ -141,10 +143,12 @@ function makeChoiceLines(b) {
 }
 
 // 語文高手（形近字／多音字／同音字）
+const YLABEL = new Map();
 function makeYuwenLines(b) {
   const out = [];
   b.similar.forEach(s => {
-    out.push([s.cs.join(' ')].concat(...s.groups.map(g => g.map(x => zyPairs(x.w, x.z)))).join(','));
+    const L = [s.cs.join(' ')].concat(...s.groups.map(g => g.map(x => zyPairs(x.w, x.z)))).join(',');
+    YLABEL.set(L, '形近 ' + s.cs.join('、')); out.push(L);
   });
   b.poly.forEach(p => {
     // 多音字：第一欄是各個讀音，後面每個詞把那個字寫成 讀音+字
@@ -154,7 +158,7 @@ function makeYuwenLines(b) {
       const z = zhuyinOf(x.w, x.z), cs = Array.from(x.w);
       parts.push(cs.map((c, i) => (c === ch ? it.k : (z[i] || '')) + c).join(' '));
     }));
-    out.push(parts.join(','));
+    YLABEL.set(parts.join(','), '多音 ' + ch); out.push(parts.join(','));
   });
   b.homo.forEach(h => {
     const head = h.items.map(x => h.head + x.k).join(' ');
@@ -163,7 +167,7 @@ function makeYuwenLines(b) {
       const z = zhuyinOf(x.w, x.z), cs = Array.from(x.w);
       parts.push(cs.map((c, i) => (c === it.k ? h.head : (z[i] || '')) + c).join(' '));
     }));
-    out.push(parts.join(','));
+    YLABEL.set(parts.join(','), '同音 ' + h.head); out.push(parts.join(','));
   });
   return out;
 }
@@ -237,25 +241,70 @@ function fillTemplate(tplName, lines, overrides) {
 
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
-function gamePage(game, setting, title) {
+const SETUP_JS = fs.readFileSync(path.join(HERE, 'setup-panel.js'), 'utf8');
+function gamePage(game, setting, title, cfg) {
   const header = `/**\n * modulename: ${game.module}\n * template: ${game.tplRef}\n * 教材：${title}\n * 產生工具：雄網站遊戲套教材（遊戲程式來自 HTML5 FUN by 顏國雄 gsyan）\n */\n`;
+  const safe = s => s.replace(/<\/script/gi, '<\\/script');
+  const C = Object.assign({ key: game.key, name: game.name, title, module: game.module, bg: game.bg }, cfg);
   return `<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <meta name="referrer" content="no-referrer">
 <title>${esc(game.name)}｜${esc(title)}</title>
 <style>html,body{margin:0;height:100%;background:${game.bg};font-family:"PingFang TC","Microsoft JhengHei",sans-serif}
-#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;text-shadow:0 2px 4px #0006}</style>
+#loading{position:fixed;inset:0;display:none;align-items:center;justify-content:center;font-size:28px;color:#fff;text-shadow:0 2px 4px #0006}</style>
 </head><body>
 <div id="loading">${esc(game.name)} 載入中…</div>
-<script id="settingJS" type="text/javascript">
-${header}${setting.replace(/<\/script/gi, '<\\/script')}
+<!-- 題庫原文：按「開始遊戲」後，依設定頁的選擇改好，才變成 id="settingJS" 交給雄老師的遊戲 -->
+<script id="settingSrc" type="text/plain">
+${header}${safe(setting)}
 </script>
-<script id="injectionJS" type="text/javascript" charset="utf-8" src="${ENGINE}html5_fun_embeded.js" modulename="${game.module}" autostart="true" background="${game.bg}"
-  onerror="document.getElementById('loading').textContent='找不到遊戲程式（${ENGINE}），請確認資料夾完整或網路正常後重新整理'"></script>
-<script>setTimeout(function(){var l=document.getElementById('loading');if(l)l.remove();},2500);</script>
+<script>window.ENGINE_SRC = ${JSON.stringify(ENGINE + 'html5_fun_embeded.js')};
+window.GAME_CFG = ${safe(JSON.stringify(C))};</script>
+<script>
+${safe(SETUP_JS)}
+</script>
 </body></html>
 `;
+}
+
+// 設定頁可以調的項目（變數名稱都是雄老師遊戲本來就有的設定）
+const SEC = (arr) => arr.map(n => [n, n + ' 秒']);
+const OPTN = (arr) => arr.map(n => [n, n + ' 個']);
+function setupCfg(key, kind, r) {
+  const k = [];
+  if (key === 'bingo') {
+    k.push({ id: 'optionColTotal', v: 'optionColTotal', label: '賓果格數', opts: [[3, '3×3'], [4, '4×4'], [5, '5×5']], def: (r.ov && r.ov.optionColTotal) || 3, hint: '格數越少越簡單' });
+    k.push({ id: 'question_field_number', v: 'question_field_number', label: '題目顯示', opts: [[3, '例句'], [2, '解釋']], def: 3 });
+    k.push({ id: 'question_text_speaking_enabled', v: 'question_text_speaking_enabled', label: '電腦唸題目', opts: [[false, '不唸'], [true, '唸出來']], def: false });
+  } else if (key === 'monster') {
+    k.push({ id: 'opts', label: '選項數量（畫面上出現幾個語詞）', opts: OPTN([2, 3, 4, 5, 6]), def: 6, hint: '選項越少越容易找到' });
+    k.push({ id: 'timerDefault', v: 'timerDefault', label: '每關時間', opts: SEC([30, 45, 60, 90, 120, 180]), def: 60 });
+  } else if (kind === 'yuwen') {
+    const d = { frog: 5, basketball: 5, football: 4 }[key];
+    k.push({ id: 'optionsTotal', v: 'optionsTotal', label: '選項數量', opts: OPTN([2, 3, 4, 5]), def: d, hint: '選項越少越簡單' });
+    if (key === 'frog') k.push({ id: 'theNumberOfQuestions', v: 'theNumberOfQuestions', label: '題數', opts: [[0, '全部'], [5, '5 題'], [10, '10 題'], [15, '15 題'], [20, '20 題']], def: 0 });
+  } else if (kind === 'choice') {
+    k.push({ id: 'opts', label: '選項數量', opts: OPTN([2, 3, 4]), def: 4, hint: '選項越少越簡單（正確答案一定會留著）' });
+    if (key === 'ghost') {
+      k.push({ id: 'timerStartSeconds', v: 'timerStartSeconds', label: '每關時間', opts: SEC([20, 30, 45, 60, 90, 120]), def: 30 });
+      k.push({ id: 'holdTime', v: 'holdTime', label: '鬼出現多久', opts: SEC([1, 2, 3, 4, 5]), def: 2, hint: '秒數越多越容易打到' });
+    }
+    if (key === 'baseball') k.push({ id: 'timerStartSeconds', v: 'timerStartSeconds', label: '每題時間', opts: SEC([15, 20, 30, 45, 60, 90]), def: 30 });
+    if (key === 'shark') {
+      k.push({ id: 'questionsToAnswer', v: 'questionsToAnswer', label: '要答對幾題才過關', opts: [[5, '5 題'], [10, '10 題'], [15, '15 題'], [20, '20 題']], def: 10 });
+      k.push({ id: 'timerDefault', v: 'timerDefault', label: '總時間', opts: SEC([60, 90, 120, 180, 240, 300]), def: 120 });
+    }
+    if (key === 'frog') k.push({ id: 'theNumberOfQuestions', v: 'theNumberOfQuestions', label: '題數', opts: [[0, '全部'], [5, '5 題'], [10, '10 題'], [15, '15 題'], [20, '20 題']], def: 0 });
+  }
+  const labels = r.lines.map(l => {
+    if (YLABEL.has(l)) return YLABEL.get(l);
+    const f = l.split('##');
+    if (kind === 'choice') return f[Number(f[1]) + 1] || f[0];
+    if (key === 'monster') return (f[1] || '').split('~~')[0] || f[0];
+    return f[0];
+  });
+  return { kind, knobs: k, labels, optVar: kind === 'choice' && key !== 'ghost' ? 'optionsTotal' : '' };
 }
 
 /* ---------------- 十款遊戲 ---------------- */
@@ -280,8 +329,8 @@ GAMES.forEach(g => {
   if (g.build) return;
   g.build = b => {
     const Y = makeYuwenLines(b), C = makeChoiceLines(b);
-    if (!g.choiceFirst && Y.length) return { tpl: g.yuwen, lines: Y, note: `${Y.length} 組形近字／多音字／同音字` };
-    if (C.length) return { tpl: g.choice, lines: C, ov: g.ov, note: `${C.length} 題四選一` };
+    if (!g.choiceFirst && Y.length) return { kind: 'yuwen', tpl: g.yuwen, lines: Y, note: `${Y.length} 組形近字／多音字／同音字` };
+    if (C.length) return { kind: 'choice', tpl: g.choice, lines: C, ov: g.ov, note: `${C.length} 題四選一` };
     return null;
   };
   g.need = '要有【形近字】【多音字】【同音字】或有解釋／例句的語詞';
@@ -302,7 +351,8 @@ GAMES.forEach(g => {
   const tplRef = g.tplRef || ('editor/templates/' + r.tpl);
   const setting = fillTemplate(r.tpl, r.lines, Object.assign({}, r.ov || {}));
   const file = `${g.no}_${g.name.replace(/\s+/g, '')}.html`;
-  fs.writeFileSync(path.join(outDir, file), gamePage(Object.assign({}, g, { tplRef }), setting, title));
+  const kind = r.kind || (g.key === 'crossword' ? 'crossword' : g.key);
+  fs.writeFileSync(path.join(outDir, file), gamePage(Object.assign({}, g, { tplRef }), setting, title, setupCfg(g.key, kind, r)));
   made.push({ g, file, note: r.note });
 });
 // 第 10 款：雄筆順（直接用網址帶生字，不需要題庫檔）
@@ -343,22 +393,11 @@ if (warnings.length) { console.log('請確認：'); uniq(warnings).forEach(w => 
 if (strokeURL) console.log('筆順網址：' + strokeURL);
 
 // --home：重新產生「上一層」的總目錄 index.html（列出所有課）
+fs.writeFileSync(path.join(outDir, 'lesson.json'), JSON.stringify({ title, chars: bank.chars, term: bank.term || '', grade: bank.grade || '', lesson: bank.lesson || '' }, null, 1) + '\n');
 if (args.home) {
   const root = path.dirname(outDir);
-  const lessons = fs.readdirSync(root).filter(d => d !== 'engine' && d !== 'tools' && fs.existsSync(path.join(root, d, 'index.html')))
-    .sort().map(d => { const h = fs.readFileSync(path.join(root, d, 'index.html'), 'utf8'); const t = (h.match(/<h1>([^<]*)<\/h1>/) || [])[1] || d; const c = (h.match(/class="chars">([^<]*)</) || [])[1] || ''; return { d, t, c }; });
-  fs.writeFileSync(path.join(root, 'index.html'), `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>國語遊戲教室</title><style>
-:root{--bg:#f4fbff;--ink:#183048;--card:#fff;--line:#8cc8f0;--accent:#1f78c8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei",sans-serif;padding:16px}
-h1{margin:4px 0 14px;font-size:clamp(28px,3.4vw,48px)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px;width:100%}
-.card{display:flex;flex-direction:column;gap:8px;padding:20px;border:3px solid var(--line);border-radius:18px;background:var(--card);text-decoration:none;color:var(--ink);min-height:140px}
-.card:hover{border-color:var(--accent)}.card b{font-size:clamp(22px,2.2vw,32px)}.card span{font-size:clamp(20px,2vw,28px);letter-spacing:.15em;color:#4a6a88}
-footer{margin-top:16px;font-size:14px;color:#6a8098}</style></head><body>
-<h1>國語遊戲教室</h1>
-<div class="grid">${lessons.map(l => `<a class="card" href="${encodeURI(l.d)}/"><b>${esc(l.t)}</b><span>${esc(l.c)}</span></a>`).join('\n')}</div>
-<footer>遊戲程式：HTML5 FUN by 顏國雄（gsyan888.github.io/html5_fun）的備份副本，教學自用。</footer>
-</body></html>\n`);
+  const H = require('./home.js');
+  const lessons = H.scan(root).map(l => Object.assign(l, { href: encodeURI(l.dir) + '/' }));
+  fs.writeFileSync(path.join(root, 'index.html'), H.render(lessons));
   console.log('✓ 總目錄已更新：' + lessons.length + ' 課');
 }
