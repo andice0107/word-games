@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="referrer" content="no-referrer">
+<title>Monster 詞語大挑戰｜康軒版國語一上　第二課　這是誰的</title>
+<style>html,body{margin:0;height:100%;background:#5aa02c;font-family:"PingFang TC","Microsoft JhengHei",sans-serif}
+#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;text-shadow:0 2px 4px #0006}</style>
+</head><body>
+<div id="loading">Monster 詞語大挑戰 載入中…</div>
+<script id="settingJS" type="text/javascript">
+/**
+ * modulename: monster
+ * template: editor/templates/monster-q-set.js
+ * 教材：康軒版國語一上　第二課　這是誰的
+ * 產生工具：雄網站遊戲套教材（遊戲程式來自 HTML5 FUN by 顏國雄 gsyan）
+ */
+//=======================================================
+// HTML5 FUN 題庫設定檔 Monster語詞大挑戰
+//=======================================================
+
+//---------------------------------------------------
+//【題庫設定】
+//---------------------------------------------------
+
+//-------------------------------
+//題幹文字中, 要被就置換成括號的字串(符號)
+//-------------------------------
+blank_pattern = "◎";
+
+//-------------------------------
+//題幹填空的地方, 置換成底下的字串
+//-------------------------------
+blank_replacement = "(　)";
+
+//-------------------------------
+//欄位分隔符號
+//題幹、正確答案和錯的選項之間的欄位分隔符號
+//可以題目分割為三個欄位
+//-------------------------------
+question_O_X_seperator = "##";
+
+//-------------------------------
+//多個選項之間的分隔符號
+//對、錯都用同樣的符號
+//-------------------------------
+options_seperator = "~~";
+
+//
+//[題目設定]
+//
+// 一行一題
+//   每一行以分隔符號 ## 分為三欄
+//   三欄由左而右, 分別是：題幹, 正確答案和錯的選項
+//   正確答案和錯的選項可以有多個, 用 ~~ 分隔
+//
+questionLines = function(){/*--這一行請勿更改--
+◎分工合作，將這張海報畫好了。##我們##分數~~這個~~這裡~~一個~~好吃
+◎故事真好聽。##這個##好吃~~一個~~可是~~平分~~我們
+誰把我的帽子放在◎？##這裡##一個~~分數~~平分~~好吃~~這個
+請問誰多拿了◎橡皮擦？##一個##我們~~可是~~多少~~這個~~平分
+天上到底有◎星星呢？##多少##這裡~~我們~~分數~~平分~~一個
+爸爸煮的咖哩飯真◎。##好吃##平分~~分數~~這裡~~這個~~可是
+我這次考試的◎都還不錯。##分數##可是~~一個~~這裡~~多少~~我們
+我們把餅乾◎給大家。##平分##一個~~多少~~這裡~~分數~~這個
+我想去公園玩，◎外面下雨了。##可是##這個~~一個~~分數~~我們~~這裡
+客廳的地板已經擦得很乾淨了，你又何必◎，再擦一次呢？##多此一舉##這個~~這裡~~多多益善~~口是心非~~一個
+他做人不誠實，說話◎，我們要小心一點。##口是心非##多多益善~~多此一舉~~好吃~~一個~~這個
+閱讀課外書籍是◎的好事。##多多益善##平分~~好吃~~一個~~可是~~多少
+◎出門時忘了帶雨傘。##我##找
+天黑了，我們還◎趕快回家吧！##是##最
+請問◎拿走了我的筆？##誰##這
+我◎爸爸是醫師。##的##拍
+我的早餐是◎饅頭。##一個##一隻
+你還沒被◎配到任務嗎？##分##公
+◎裡的景色好美呀！##這##誰
+-----*/}.toString().replace(/\r/g,"").slice("function(){/*--這一行請勿更改--".length+1,-9);
+
+</script>
+<script id="injectionJS" type="text/javascript" charset="utf-8" src="../engine/html5_fun_embeded.js" modulename="monster" autostart="true" background="#5aa02c"
+  onerror="document.getElementById('loading').textContent='找不到遊戲程式（../engine/），請確認資料夾完整或網路正常後重新整理'"></script>
+<script>setTimeout(function(){var l=document.getElementById('loading');if(l)l.remove();},2500);</script>
+</body></html>

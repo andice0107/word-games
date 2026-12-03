@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="referrer" content="no-referrer">
+<title>搶救公主｜康軒版國語一上　第三課　秋千</title>
+<style>html,body{margin:0;height:100%;background:#00bbff;font-family:"PingFang TC","Microsoft JhengHei",sans-serif}
+#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;text-shadow:0 2px 4px #0006}</style>
+</head><body>
+<div id="loading">搶救公主 載入中…</div>
+<script id="settingJS" type="text/javascript">
+/**
+ * modulename: shark
+ * template: editor/templates/shark-q-set-1.js
+ * 教材：康軒版國語一上　第三課　秋千
+ * 產生工具：雄網站遊戲套教材（遊戲程式來自 HTML5 FUN by 顏國雄 gsyan）
+ */
+//=======================================================
+// HTML5 FUN 題庫設定檔 搶救公主 (出題光碟格式)
+//=======================================================
+
+//基本設定
+//------------------------------
+//共有幾個選項
+//------------------------------
+optionsTotal = 4;
+
+//------------------------------
+//一回合要回答幾題
+//------------------------------
+questionsToAnswer = 10;	
+
+//------------------------------
+//一回合的答題秒數
+//------------------------------
+timerDefault = 120;
+
+//------------------------------
+//是否用虛擬數字鍵盤輸入答案
+//true: 使用虛擬鍵盤 false: 隱藏虛擬鍵盤
+//------------------------------
+numberKeyPadEnabled = false;	
+
+//
+//---------------------------------------------------
+//【題庫設定】
+//---------------------------------------------------
+//
+//欄位分隔符號為兩個井字號(##)
+seperator = '##';
+
+//------------------------------
+//多個選項的分隔符號
+//------------------------------
+seperator2 = '~~';
+
+//
+//[題目設定]
+//  一行一題, 
+//  依出題光碟的格式, 欄位左起
+//    第一欄為題幹
+//    第二欄為答案(數字, 選項的第幾個)
+//    第3,4,5,6欄為4個選項，包括對的跟錯的
+//
+//  支援的素材: (不能混合使用)
+//    * 文字: 一般文字, 國字加注音, 分數格式
+//    * 圖片: .png .jpg .gif .svg
+//
+questionLines = function(){/*--這一行請勿更改--
+「一種遊戲器材，坐在板子上前後擺動」是哪一個語詞？##2##陪伴##秋千##玩具##朋友
+我喜歡盪（　　）。##2##大海##秋千##秋天##到處
+「彼此要好、常在一起的人」是哪一個語詞？##2##秋天##朋友##起立##高山
+他是我最好的（　　），我有什麼事都會跟他說。##2##一起##朋友##玩具##我們
+「在同一個時間或地方做事」是哪一個語詞？##1##一起##陪伴##高山##秋天
+我們這組同學決定（　　）完成這份作業。##3##我們##到處##一起##秋千
+「很高的山」是哪一個語詞？##1##高山##朋友##大海##起立
+攀登（　　）前應做好萬全的準備。##3##到處##玩具##高山##秋天
+「廣大的海洋」是哪一個語詞？##3##高山##陪伴##大海##到處
+看著這片藍色的（　　），讓我的心情放鬆下來。##2##玩具##大海##朋友##陪伴
+「給人玩耍的東西」是哪一個語詞？##3##朋友##秋千##玩具##陪伴
+住在國外的阿姨送我一輛（　　）汽車。##2##我們##玩具##大海##秋天
+「稱呼包括自己在內的好幾個人」是哪一個語詞？##2##秋天##我們##陪伴##朋友
+（　　）都是一年級的學生。##1##我們##秋天##大海##朋友
+「跟在旁邊一起做事」是哪一個語詞？##1##陪伴##起立##秋天##玩具
+有妹妹的（　　），奶奶開心的笑呵呵。##1##陪伴##一起##秋天##到處
+「一年四季中的第三季」是哪一個語詞？##1##秋天##玩具##陪伴##大海
+一到（　　），楓葉都變紅了。##3##秋千##玩具##秋天##到處
+「站起來」是哪一個語詞？##4##玩具##陪伴##高山##起立
+上課前，班長喊（　　），接著我們向老師鞠躬問好。##3##玩具##秋天##起立##一起
+「每一個地方」是哪一個語詞？##4##我們##一起##秋天##到處
+他喜歡（　　）旅行。##2##起立##到處##我們##陪伴
+「形容非常多的人聚集在一起」是哪一個成語？##4##一字千金##大公無私##山珍海味##人山人海
+假日時，這個觀光夜市總是（　　），連走路都有點兒困難。##1##人山人海##山珍海味##大公無私##一字千金
+「處事公正，一點兒都不偏袒」是哪一個成語？##4##山珍海味##一字千金##人山人海##大公無私
+法官的判決（　　），令大家都信服。##1##大公無私##人山人海##山珍海味##一字千金
+「形容價值很高的作品」是哪一個成語？##4##山珍海味##大公無私##人山人海##一字千金
+這篇文章寫得真好，可說是（　　）。##1##一字千金##人山人海##山珍海味##大公無私
+「山上和海裡的珍貴食物，指很豐盛的菜」是哪一個成語？##4##大公無私##一字千金##人山人海##山珍海味
+快過年了，奶奶準備煮（　　）給大家吃。##4##人山人海##一字千金##大公無私##山珍海味
+秋千一課中，小朋友在做什麼？##2##踢毽子##盪秋千##捉迷藏##扮家家酒
+秋千一課中，秋千帶小朋友去哪裡？##1##高山和大海##高山和天空##公園和操場##城市和鄉村
+為什麼說秋千「陪我上高山」？##1##秋千盪得很高，像到高山上##秋千在高山上的公園裡##秋千可以盪到高山上##秋千會飛
+課文的「上上上」表示什麼？##1##秋千盪得高##跳繩跳得高##爬山爬得高##皮球踢得高
+「禾＋火」可以組成什麼字？##4##和##伙##科##秋
+「走＋巳」可以組成什麼字？##4##赴##趕##超##起
+「月＋月」可以組成什麼字？##4##肚##明##用##朋
+「千」的部首是什麼？##4##口##干##千##十
+「友」的部首是什麼？##4##口##大##手##又
+哪兩個字都有「ㄢ」的音？##4##和、海##秋、們##千、友##山、玩
+哪個詞語的兩個字都是第一聲？##4##朋友##一起##大海##高山
+哪一組字的意思相對？##3##多—快##右—下##高—低##高—大
+「爺爺上山去。」的「上」和哪個字相反？##3##把##高##下##來
+哪個字的總筆畫數最多？##1##高##和##朋##到
+-----*/}.toString().replace(/\r/g,"").slice("function(){/*--這一行請勿更改--".length+1,-9);
+
+
+/******************************************************************
+ * 以下為程式碼, 不要更動
+ ******************************************************************/
+//去掉空的
+getValidValues = function (data) {
+  var values = [];
+  var rePattern = '\\s';
+  if(typeof(seperator)=='string') {
+    rePattern += '|'+seperator;
+  }
+  if(typeof(seperator2)=='string') {
+    rePattern += '|'+seperator2;
+  }
+  var reObj = new RegExp(rePattern, 'g');
+  for(var i=0; i<data.length; i++) {
+    if((data[i].replace(reObj, ''))!='') {
+      values.push(data[i].trim());
+    }
+  }
+  return values;
+};
+//轉換題庫為陣列，並檢查內容
+question_lines = [];
+
+if(!(typeof(questionLines)=='undefined' || questionLines==null)) {
+  var qlines;
+  //一行行分解
+  if (typeof(questionLines) == 'string') {
+    if (typeof(decodeHTML) == 'function') {
+      questionLines = decodeHTML(questionLines); //試著對文字解碼
+    }
+    qlines = questionLines.replace(/\r/g, '\n').split(/\n+/);
+  } else {
+    qlines = questionLines.slice();
+  }
+  qlines = getValidValues(qlines);
+  question_lines = [];
+  //將出題光碟格式轉為三欄式題庫(題目##答案##錯1~~錯2~~錯3)
+  for (var lineIndex = 0; lineIndex < qlines.length; lineIndex++) {
+    var qline = qlines[lineIndex];
+    //以欄位分隔符號將各欄分開
+    var fields = getValidValues(qline.split(seperator));
+    var question = [];
+    var ngArray = [];
+    if (!(fields.length < 4 || isNaN(fields[1]))) {
+      //題幹
+      question.push(fields[0]);
+      //對的答案
+      answerAt = 1 + Number(fields[1]);
+      question.push(fields[answerAt]);
+      //錯的選項
+      for (var fieldIndex = 2; fieldIndex < fields.length; fieldIndex++) {
+        if (fieldIndex !== answerAt) {
+          ngArray.push(fields[fieldIndex]);
+        }
+      }
+      question.push(ngArray.join(seperator2));
+    }
+    question_lines.push(question.join(seperator));
+  }
+  //初始亂數取題的變數
+  delete questionCurrendIndex;
+  delete questionIndexRandom;
+  //console.log(question_lines);
+}
+
+//抽取一題，並製作成遊戲需要的格式(PK系列使用)
+getOneQuestion = function (tools) {
+  //三欄式題庫使用 pk 系列內建的函數來隨選題目
+  return tools.getOneQuestion(question_lines, [seperator, seperator2]);
+};
+
+</script>
+<script id="injectionJS" type="text/javascript" charset="utf-8" src="../engine/html5_fun_embeded.js" modulename="shark" autostart="true" background="#00bbff"
+  onerror="document.getElementById('loading').textContent='找不到遊戲程式（../engine/），請確認資料夾完整或網路正常後重新整理'"></script>
+<script>setTimeout(function(){var l=document.getElementById('loading');if(l)l.remove();},2500);</script>
+</body></html>

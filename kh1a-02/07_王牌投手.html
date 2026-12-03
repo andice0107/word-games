@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="referrer" content="no-referrer">
+<title>王牌投手｜康軒版國語一上　第二課　這是誰的</title>
+<style>html,body{margin:0;height:100%;background:#c8e8ff;font-family:"PingFang TC","Microsoft JhengHei",sans-serif}
+#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;text-shadow:0 2px 4px #0006}</style>
+</head><body>
+<div id="loading">王牌投手 載入中…</div>
+<script id="settingJS" type="text/javascript">
+/**
+ * modulename: baseball
+ * template: editor/templates/baseball-q-set-1.js
+ * 教材：康軒版國語一上　第二課　這是誰的
+ * 產生工具：雄網站遊戲套教材（遊戲程式來自 HTML5 FUN by 顏國雄 gsyan）
+ */
+//=======================================================
+// HTML5 FUN 題庫設定檔 baseball 王牌投手(出題光碟格式)
+//=======================================================
+
+//基本設定
+//------------------------------
+//共有幾個選項
+//------------------------------
+optionsTotal = 4;
+
+//------------------------------
+//一列有幾個選項(pk, 王牌投手用)
+//------------------------------
+optionColTotal = 2;
+
+//------------------------------
+//開始比賽前, 說明對話框的說明文字
+//------------------------------
+helpText = "請找出正確的答案。";
+
+
+//
+//---------------------------------------------------
+//【題庫設定】
+//---------------------------------------------------
+//
+//欄位分隔符號為兩個井字號(##)
+seperator = '##';
+
+//------------------------------
+//多個選項的分隔符號
+//------------------------------
+seperator2 = '~~';
+
+//
+//[題目設定]
+//  一行一題, 
+//  依出題光碟的格式, 欄位左起
+//    第一欄為題幹
+//    第二欄為答案(數字, 選項的第幾個)
+//    第3,4,5,6欄為4個選項，包括對的跟錯的
+//
+questionLines = function(){/*--這一行請勿更改--
+「稱呼包括自己在內的好幾個人」是哪一個語詞？##2##多少##我們##這個##好吃
+（　　）分工合作，將這張海報畫好了。##2##可是##我們##好吃##多少
+「指離自己比較近的那一個」是哪一個語詞？##2##這裡##這個##平分##多少
+（　　）故事真好聽。##2##分數##這個##這裡##多少
+「離自己比較近的地方」是哪一個語詞？##1##這裡##這個##分數##我們
+誰把我的帽子放在（　　）？##3##可是##我們##這裡##好吃
+「數量只有一」是哪一個語詞？##1##一個##這裡##好吃##可是
+請問誰多拿了（　　）橡皮擦？##3##可是##平分##一個##我們
+「問數量有幾個」是哪一個語詞？##3##這裡##分數##多少##平分
+天上到底有（　　）星星呢？##2##平分##多少##一個##分數
+「味道很好」是哪一個語詞？##3##我們##可是##好吃##一個
+爸爸煮的咖哩飯真（　　）。##2##平分##好吃##這裡##我們
+「考試或比賽得到的成績」是哪一個語詞？##2##這裡##分數##我們##好吃
+我這次考試的（　　）都還不錯。##1##分數##多少##好吃##一個
+「平均的分給每一個人」是哪一個語詞？##1##平分##分數##好吃##這裡
+我們把餅乾（　　）給大家。##1##平分##可是##好吃##分數
+「但是，表示意思轉過來」是哪一個語詞？##1##可是##一個##平分##這裡
+我想去公園玩，（　　）外面下雨了。##3##好吃##我們##可是##平分
+「做不必要的、多餘的事情」是哪一個成語？##4##好吃##分數##口是心非##多此一舉
+客廳的地板已經擦得很乾淨了，你又何必（　　），再擦一次呢？##3##可是##多多益善##多此一舉##我們
+「嘴上說的和心裡想的不一樣」是哪一個成語？##4##這裡##一個##多多益善##口是心非
+他做人不誠實，說話（　　），我們要小心一點。##2##好吃##口是心非##多此一舉##多多益善
+「越多越好」是哪一個成語？##4##這個##這裡##口是心非##多多益善
+閱讀課外書籍是（　　）的好事。##1##多多益善##口是心非##一個##這裡
+「這」和「誰」相同的部分是什麼？##2##隹##言##口##日
+「言＋隹」可以組成什麼字？##1##誰##信##這##雖
+「白＋勺」可以組成什麼字？##1##的##怕##拍##約
+「夕＋夕」可以組成什麼字？##1##多##外##名##夜
+「女＋子」可以組成什麼字？##4##如##奶##字##好
+「我」的部首是什麼？##4##手##口##女##戈
+「啊！多了一個，這是誰的？」的「啊」是什麼心情？##4##讚嘆##生氣##開心##驚訝
+哪一句是問問題的語氣？##4##這是他的##這是我的##這是你的##這是誰的
+「這」和哪個字的意思相對？##4##右##上##下##那
+「□好嗎？」「謝謝，□很好。」依序填入？##4##我、你##你、他##他、你##你、我
+這是誰的一課中，小朋友在做什麼？##4##捉迷藏##扮家家酒##踢毽子##分東西
+這是誰的一課中，每個小朋友分到幾個？##3##兩個##一個##三個##四個
+這是誰的一課中，最後發現什麼事？##3##東西少了一個##東西掉了一個##東西多了一個##東西剛好分完
+哪個字的總筆畫數最多？##1##誰##好##是##這
+-----*/}.toString().replace(/\r/g,"").slice("function(){/*--這一行請勿更改--".length+1,-9);
+
+
+/******************************************************************
+ * 以下為程式碼, 不要更動
+ ******************************************************************/
+//去掉空的
+getValidValues = function (data) {
+  var values = [];
+  var rePattern = '\\s';
+  if(typeof(seperator)=='string') {
+    rePattern += '|'+seperator;
+  }
+  if(typeof(seperator2)=='string') {
+    rePattern += '|'+seperator2;
+  }
+  var reObj = new RegExp(rePattern, 'g');
+  for(var i=0; i<data.length; i++) {
+    if((data[i].replace(reObj, ''))!='') {
+      values.push(data[i].trim());
+    }
+  }
+  return values;
+};
+//轉換題庫為陣列，並檢查內容
+question_lines = [];
+
+if(!(typeof(questionLines)=='undefined' || questionLines==null)) {
+  var qlines;
+  //一行行分解
+  if (typeof(questionLines) == 'string') {
+    if (typeof(decodeHTML) == 'function') {
+      questionLines = decodeHTML(questionLines); //試著對文字解碼
+    }
+    qlines = questionLines.replace(/\r/g, '\n').split(/\n+/);
+  } else {
+    qlines = questionLines.slice();
+  }
+  qlines = getValidValues(qlines);
+  question_lines = [];
+  //將出題光碟格式轉為三欄式題庫(題目##答案##錯1~~錯2~~錯3)
+  for (var lineIndex = 0; lineIndex < qlines.length; lineIndex++) {
+    var qline = qlines[lineIndex];
+    //以欄位分隔符號將各欄分開
+    var fields = getValidValues(qline.split(seperator));
+    var question = [];
+    var ngArray = [];
+    if (!(fields.length < 4 || isNaN(fields[1]))) {
+      //題幹
+      question.push(fields[0]);
+      //對的答案
+      answerAt = 1 + Number(fields[1]);
+      question.push(fields[answerAt]);
+      //錯的選項
+      for (var fieldIndex = 2; fieldIndex < fields.length; fieldIndex++) {
+        if (fieldIndex !== answerAt) {
+          ngArray.push(fields[fieldIndex]);
+        }
+      }
+      question.push(ngArray.join(seperator2));
+    }
+    question_lines.push(question.join(seperator));
+  }
+  //初始亂數取題的變數
+  delete questionCurrendIndex;
+  delete questionIndexRandom;
+  //console.log(question_lines);
+}
+
+//抽取一題，並製作成遊戲需要的格式(PK系列使用)
+getOneQuestion = function (tools) {
+  //三欄式題庫使用 pk 系列內建的函數來隨選題目
+  return tools.getOneQuestion(question_lines, [seperator, seperator2]);
+};
+
+
+</script>
+<script id="injectionJS" type="text/javascript" charset="utf-8" src="../engine/html5_fun_embeded.js" modulename="baseball" autostart="true" background="#c8e8ff"
+  onerror="document.getElementById('loading').textContent='找不到遊戲程式（../engine/），請確認資料夾完整或網路正常後重新整理'"></script>
+<script>setTimeout(function(){var l=document.getElementById('loading');if(l)l.remove();},2500);</script>
+</body></html>
