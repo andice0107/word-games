@@ -468,7 +468,7 @@ ${safe(SETUP_JS)}
       css: ['html5_strokequest/strokequest.css'], body: 'strokequest-body.html',
       js: ['html5_strokequest/gsheet.js', 'html5_partdle/stroke_parts_data.js', 'html5_strokequest/strokequest.js'],
       credit: 'Stroke Quest 字詞解謎 by gsyan 顏國雄 https://gsyan888.blogspot.com/p/stroke-quest.html',
-      extraCss: '#menu-btn{display:none!important}',
+      extraCss: '#menu-btn{display:none!important}#gameBar{top:8px!important;bottom:auto!important}#gameBar a,#gameBar button{font-size:18px!important;padding:6px 10px!important}@media(max-width:1000px){.app-header{margin-top:34px!important}}',
       launch: `window.WG_LAUNCH = function (lines) {
   var Q = lines.map(function (l) { var f = l.split('##'); return [f[0], f[1] || '本課語詞']; });
   window.fetchQuestionFromeSheet = async function () { return Q; };
