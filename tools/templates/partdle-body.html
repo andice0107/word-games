@@ -1,0 +1,36 @@
+<!--==========遊戲畫面開始==========-->
+<div id="gameLogo" class="gameLogo hidden"><div class="gameLogoLabel">載入程式中...</div></div>
+<div id="HTML5FunWrapper">
+  <div id="gameWrapper">
+    <label class="gameCaption">PARTDLE 兜一兜</label>
+	<label class="score">0</label>
+	<label class="q-number">-/-</label>
+    <div id="practice"></div>
+	<div class="dicLink"></div>
+
+    <div id="mySidebar" style="left: -206px;">
+      <h2>選單</h2>
+      <ul>
+        <li onclick="openMenu('.closeButton');">關於 PARTDLE</li>
+        <li onclick="openMenu('#playButton2');">挑戰國小各版本生詞</li>
+        <li onclick="openMenu('#playButton');">成語 50 大挑戰</li>
+        <li onclick="openMenu('#playButton4');">成語 101 大挑戰</li>
+        <li onclick="openMenu('https://gsyan888.blogspot.com/p/stroke-quest.html?bank');">各版本字詞解謎</li>
+      </ul>
+      <hr style="width:85%;margin-top:50px;" />
+      <ul>
+        <li onclick="openMenu('https://gsyan888.blogspot.com/2022/10/html5-fun-collection.html');">HTML5 FUN 精選</li>
+      </ul>
+      <p class="mySidebarFooter" onclick="openMenu('https://gsyan888.blogspot.com/');">2024.06.14 by 雄.gsyan</p>
+      <button id="sidebarCloseBtn" class="sidebarCloseBtn" title="關閉側欄">&times;</button>
+      <!--button id="sidebarOpenBtn" title="開啟側欄選單">&#9776;</button-->
+      <button id="sidebarOpenBtn" title="開啟側欄選單"><svg xmlns="http://www.w3.org/2000/svg" height="32" viewBox="0 0 24 24" width="32" focusable="false" aria-hidden="true" style="pointer-events: none;fill: currentcolor;"><path d="M20 5H4a1 1 0 000 2h16a1 1 0 100-2Zm0 6H4a1 1 0 000 2h16a1 1 0 000-2Zm0 6H4a1 1 0 000 2h16a1 1 0 000-2Z"></path></svg></button>
+    </div>
+    
+	<div class="message"></div>
+	<div class="credit"><label onclick="window.open('https://gsyan888.blogspot.com/', '_blank');" title="gsyan::雄::update 2025.01.02. 23:52:00">2024.06.14.v.1.7 by gsyan</label></div>
+	<button aria-label="close" class="btn closeButton" onclick="setVisibility(0);" title="關閉">X</button>	
+  </div>
+  <div class="debug"></div>
+</div>
+<!--==========遊戲畫面結束==========-->

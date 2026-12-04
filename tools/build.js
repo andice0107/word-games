@@ -397,6 +397,112 @@ if (bank.chars && (!only || only.includes('stroke'))) {
   made.push({ g: { name: '雄筆順', no: '10', key: 'stroke' }, file, note: `${Array.from(bank.chars).length} 個生字` });
 } else if (!bank.chars) skipped.push('雄筆順：要有 @生字');
 
+/* ---------------- 第 11、12 款：雄老師部落格上的遊戲（PARTDLE 兜一兜、Stroke Quest 字詞解謎） ----------------
+ * 遊戲程式是部落格頁面的備份（engine/html5_partdle、engine/html5_strokequest），原樣保留；
+ * tools/gsyan-shim.js 把「向 Google 試算表要題目」換成本課語詞，部件資料改讀 engine 備份。 */
+const SHIM_JS = fs.readFileSync(path.join(HERE, 'gsyan-shim.js'), 'utf8');
+function blogGamePage(o) {
+  const safe = s => s.replace(/<\/script/gi, '<\\/script');
+  const C = { key: o.key, name: o.name, title, module: o.key, bg: o.bg, kind: 'list', knobs: [], labels: o.lines.map(l => l.split('##')[0]), optVar: '' };
+  const setting = 'questionLines = function(){/*--這一行請勿更改--\n' + o.lines.map(l => l.replace(/\*\//g, '* /')).join('\n') + '\n-----*/}';
+  return `<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>${esc(o.pageTitle)}｜${esc(title)}</title>
+${o.css.map(c => `<link rel="stylesheet" href="${ENGINE}${c}">`).join('\n')}
+<style>html,body{margin:0;min-height:100%;background:${o.bg};font-family:"PingFang TC","Microsoft JhengHei",sans-serif}${o.extraCss || ''}</style>
+</head><body>
+${fs.readFileSync(path.join(HERE, 'templates', o.body), 'utf8')}
+<!-- 遊戲程式：${esc(o.credit)}（備份副本，原樣保留） -->
+<script id="settingSrc" type="text/plain">
+${safe(setting)}
+</script>
+<script>window.WG_ENGINE = ${JSON.stringify(ENGINE)};
+window.GAME_CFG = ${safe(JSON.stringify(C))};</script>
+<script>
+${safe(SHIM_JS)}
+</script>
+${o.js.map(j => `<script src="${ENGINE}${j}"></script>`).join('\n')}
+<script>
+${o.launch}
+</script>
+<script>
+${safe(SETUP_JS)}
+</script>
+</body></html>
+`;
+}
+{
+  // 只用 2 個字以上的語詞／成語
+  const V = vocab(bank).filter(x => Array.from(x.w).length >= 2);
+  const hintOf = x => {
+    const m = (x.mean || '').trim();
+    if (m) return m;
+    const s = x.sens.map(t => blankSentence(t, x.w, '＿＿')).find(Boolean);
+    return s || '本課語詞';
+  };
+  if ((!only || only.includes('partdle')) && V.length) {
+    const file = '11_PARTDLE兜一兜.html';
+    fs.writeFileSync(path.join(outDir, file), blogGamePage({
+      key: 'partdle', name: 'PARTDLE 兜一兜', pageTitle: 'PARTDLE 兜一兜', bg: '#ffffff',
+      lines: V.map(x => `${x.w}##${(x.mean || '').replace(/##/g, ' ')}`),
+      css: ['html5_partdle/partdle.css'], body: 'partdle-body.html', js: ['html5_partdle/partdle.js'],
+      credit: 'PARTDLE 兜一兜 by gsyan 顏國雄 https://gsyan888.blogspot.com/2024/06/html5-fun-partdle.html',
+      extraCss: '#sidebarOpenBtn,#mySidebar{display:none!important}#gameBar{left:110px!important;top:8px!important;bottom:auto!important}',
+      launch: `window.WG_LAUNCH = function (lines) {
+  var words = lines.map(function (l) { return l.split('##')[0]; });
+  window.WG_GVIZ = function () { return { status: 'ok', table: { cols: [{ label: '' }], parsedNumHeaders: 0, rows: words.map(function (w) { return { c: [{ v: w }] }; }) } }; };
+  history.replaceState(null, '', location.pathname + '?id=' + window.WG_LOCAL_ID);
+  window.start();
+};`
+    }));
+    made.push({ g: { name: 'PARTDLE 兜一兜', no: '11', key: 'partdle' }, file, note: `${V.length} 個語詞拼部件` });
+  }
+  if ((!only || only.includes('strokequest')) && V.length) {
+    const file = '12_StrokeQuest字詞解謎.html';
+    const Q = V.slice(0, 50);
+    fs.writeFileSync(path.join(outDir, file), blogGamePage({
+      key: 'strokequest', name: 'Stroke Quest 字詞解謎', pageTitle: 'Stroke Quest', bg: '#f1f5f9',
+      lines: Q.map(x => `${x.w}##${hintOf(x).replace(/##/g, ' ')}`),
+      css: ['html5_strokequest/strokequest.css'], body: 'strokequest-body.html',
+      js: ['html5_strokequest/gsheet.js', 'html5_partdle/stroke_parts_data.js', 'html5_strokequest/strokequest.js'],
+      credit: 'Stroke Quest 字詞解謎 by gsyan 顏國雄 https://gsyan888.blogspot.com/p/stroke-quest.html',
+      extraCss: '#menu-btn{display:none!important}',
+      launch: `window.WG_LAUNCH = function (lines) {
+  var Q = lines.map(function (l) { var f = l.split('##'); return [f[0], f[1] || '本課語詞']; });
+  window.fetchQuestionFromeSheet = async function () { return Q; };
+  window.start();
+};`
+    }));
+    made.push({ g: { name: 'Stroke Quest 字詞解謎', no: '12', key: 'strokequest' }, file, note: `${Q.length} 個語詞補筆畫` });
+  }
+}
+
+/* ---------------- 第 13、14 款：DD PETALS 花瓣字（造詞、寫形近字） ----------------
+ * 遊戲頁 engine/html5_ddpetals/dd-petals.html 是部落格遊戲頁的備份，用網址帶本課生字：
+ * ?words=生字 → 造詞；?radical=生字 → 寫出含有這個字（部件）的形近字。 */
+function petalsPage(name, url, chars) {
+  return `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(name)}｜${esc(title)}</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;font-family:"PingFang TC","Microsoft JhengHei",sans-serif}iframe{border:0;width:100%;height:100%;display:block}
+#gameBar{position:fixed;left:70px;bottom:6px;z-index:10;display:flex;gap:6px}#gameBar a{font-size:20px;padding:6px 12px;border-radius:12px;background:rgba(255,255,255,.85);color:#3a2a10;text-decoration:none;box-shadow:0 1px 4px #0003}</style></head>
+<body><iframe src="${esc(url)}" allow="autoplay; fullscreen; clipboard-write" title="${esc(name)} ${esc(chars)}"></iframe>
+<div id="gameBar"><a href="index.html">🏠 遊戲選單</a><a href="${esc(url)}" target="_blank">↗ 全螢幕開</a></div></body></html>\n`;
+}
+if (bank.chars) {
+  const enc = encodeURIComponent(bank.chars), n = Array.from(bank.chars).length;
+  if (!only || only.includes('petals')) {
+    const file = '13_DDPETALS花瓣字_造詞.html';
+    fs.writeFileSync(path.join(outDir, file), petalsPage('DD PETALS 花瓣字：造詞', ENGINE + 'html5_ddpetals/dd-petals.html?words=' + enc, bank.chars));
+    made.push({ g: { name: 'DD PETALS 花瓣字：造詞', no: '13', key: 'petals' }, file, note: `${n} 個生字，寫出能組成語詞的字` });
+  }
+  if (!only || only.includes('petals2')) {
+    const file = '14_DDPETALS花瓣字_寫形近字.html';
+    fs.writeFileSync(path.join(outDir, file), petalsPage('DD PETALS 花瓣字：寫形近字', ENGINE + 'html5_ddpetals/dd-petals.html?radical=' + enc, bank.chars));
+    made.push({ g: { name: 'DD PETALS 花瓣字：寫形近字', no: '14', key: 'petals2' }, file, note: `${n} 個生字，寫出含有這個字的字` });
+  }
+}
+
 // 目錄頁（滿版）
 const cards = made.map(m => `<a class="card" href="${encodeURI(m.file)}"><b>${m.g.no}</b><span>${esc(m.g.name)}</span><small>${esc(m.note)}</small></a>`).join('\n');
 fs.writeFileSync(path.join(outDir, 'index.html'), `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

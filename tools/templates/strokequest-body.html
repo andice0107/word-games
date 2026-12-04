@@ -1,0 +1,256 @@
+<div id="gameLogo"><div class="gameLogoLabel">&#10067;</div></div>
+
+<div class="myOuterWrapper fullscreen-mode hidden" id="myOuterWrapper">
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <div id="myInnerWrapper">
+    <!--header class="app-header">
+      <h1 class="app-title">Stroke Quest 字詞解謎</h1>
+      <p class="app-subtitle">根據給予的提示與局部部首筆畫&#65292;將字詞中的每個中文字補充完整&#65281;</p>
+    </header-->
+
+    <header class="app-header">
+      <!--左側&#65306;選單按鈕 + 計時器-->
+      <div class="header-side header-left">
+        <div class="status-item">
+          <span class="icon">&#9201;&#65039;</span>
+          <span id="time-display">00:00</span>
+        </div>
+      </div>
+
+      <!--中央&#65306;主標題 + 縮短的副標-->
+      <div class="header-center">
+        <h1 class="app-title">Stroke Quest</h1>
+        <p class="app-subtitle">根據提示&#65292;將每一個字的筆畫補充完整</p>
+      </div>
+
+      <!--右側&#65306;分數-->
+      <div class="header-side header-right">
+        <div class="status-item">
+          <span class="icon">&#11088;</span>
+          <span class="score-text" id="score-display">0</span>
+        </div>
+      </div>
+    </header>	
+
+    <div class="game-bar">
+      <div class="hint-badge" id="hint-display">💡 提示&#65306;載入中...</div>
+      <div class="level-selector-group hidden">
+        <button class="btn-secondary" id="btn-prev-level">&#9664; 上一關</button>
+        <select id="level-select"></select>
+        <button class="btn-secondary" id="btn-next-level">下一關 &#9654;</button>
+      </div>
+    </div>
+
+    <!--Container where individual character canvas cards will be generated-->
+    <div class="cards-container" id="cards-container"></div>
+
+    <div class="main-controls hidden">
+      <button class="btn-secondary btn-large" id="btn-clear-all">全部重寫</button>
+      <div class="credit" onclick="location.href='https://gsyan888.blogspot.com/2022/10/html5-fun-collection.html';" title="作者:gsyan.顏國雄 更新: 2026/10/10 13:38">
+        Stroke Quest 2026.09.23.v0.3 by gsyan 雄
+      </div>
+      <button class="btn-primary btn-large" id="btn-verify-all">送出答案</button>
+    </div>
+
+    <!--Victory / Result Modal-->
+    <div class="modal-overlay" id="victory-modal">
+      <div class="modal-card">
+        <div class="modal-icon">🎉</div>
+        <div class="modal-title" id="modal-title">恭喜通關&#65281;</div>
+        <div class="modal-body" id="modal-body">你成功完成了詞語&#65281;</div>
+        <button class="btn-primary btn-large" id="btn-modal-next" style="width: 100%;">進入下一關</button>
+      </div>
+    </div>
+
+    <!--老師專用題庫產生器-->
+    <div class="builder-container hidden" id="teacher-builder">
+      <h2><img class="icon-bear" src="https://gsyan888.github.io/html5_fun/assets/icon-gsyan-bear.svg" /> Stroke Quest 自製遊戲產生器</h2>
+
+      <!--分頁標籤-->
+      <div class="tabs">
+        <button class="tab-btn active" onclick="goToStep(1)">1. 輸入網址</button>
+        <button class="tab-btn" disabled="" id="tab2-btn" onclick="goToStep(2)">2. 選取答案欄位</button>
+        <button class="tab-btn" disabled="" id="tab3-btn" onclick="goToStep(3)">3. 選取提示欄位</button>
+        <button class="tab-btn" disabled="" id="tab4-btn" onclick="goToStep(4)">4. 產生遊戲網址</button>
+      </div>
+
+      <!--步驟 1&#65306;輸入網址-->
+      <div class="step-content active" id="step1">
+        <p>請貼上 Google 試算表網址&#65288;請確定已設定為&#12300;<strong>知道連結的任何人均可檢視</strong>&#12301;&#65289;</p>
+        <input id="sheet-url-input" placeholder="https://docs.google.com/spreadsheets/d/..." style="padding: 8px; width: 100%;" type="text" />
+        <button class="btn-next" onclick="processUrl()">下一步</button>
+        <p id="url-error" style="color: red; display: none;">無法解析網址&#65292;請確認格式&#12290;</p>
+      </div>
+
+      <!--步驟 2&#65306;選取語詞欄位-->
+      <div class="step-content" id="step2">
+        <p>請選擇哪一個欄位是&#12300;<strong>語詞 / 答案</strong>&#12301;&#65306;</p>
+        <select id="cq-select" onchange="highlightColumn('cq-select')"></select>
+        <div class="table-preview-container" id="preview-table-cq"></div>
+        <button class="btn-next" onclick="goToStep(3)">下一步</button>
+      </div>
+
+      <!--步驟 3&#65306;選取提示欄位-->
+      <div class="step-content" id="step3">
+        <p>請選擇哪一個欄位是&#12300;<strong>提示 / 題目說明</strong>&#12301;&#65306;</p>
+        <select id="ch-select" onchange="highlightColumn('ch-select')"></select>
+        <div class="table-preview-container" id="preview-table-ch"></div>
+        <button class="btn-next" onclick="generateGame()">產生遊戲網址</button>
+      </div>
+
+      <!--步驟 4&#65306;產生結果-->
+      <div class="step-content" id="step4">
+        <h3>💡 遊戲連結已產生&#65281;</h3>
+        <p>您可以複製以下網址分享給學生&#65292;或直接下載 QR Code&#65306;</p>
+
+        <input id="final-url" readonly="" style="margin-bottom: 10px; padding: 8px; width: 100%;" type="text" />
+
+        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+          <button onclick="copyUrl()">複製網址</button>
+          <button onclick="testGame()" style="background-color: #22c55e; color: white;">開啟測試</button>
+        </div>
+
+        <div style="text-align: center;">
+          <p>QR Code (可掃描使用)</p>
+          <img alt="QR Code" id="qrcode-img" src="" style="border-radius: 8px; border: 2px solid rgb(204, 204, 204);" />
+        </div>
+      </div>
+    </div>	
+
+
+    <!--左上角漢堡選單按鈕-->
+    <button id="menu-btn" onclick="openSidebar()">&#9776;</button>
+
+    <!--側邊欄背景遮罩 (點擊黑幕也能關閉側欄)-->
+    <div id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <!--側邊欄主體-->
+    <div id="sidebar">
+      <div class="sidebar-header">
+        <h3><img class="icon-bear" src="https://gsyan888.github.io/html5_fun/assets/icon-gsyan-bear.svg" /> 遊戲選單</h3>
+        <button id="close-sidebar-btn" onclick="closeSidebar()">&#10006;</button>
+      </div>
+
+      <div class="sidebar-content">
+        <!--這裡可以自由新增您的自訂選項-->
+        <button class="sidebar-item" onclick="openBankModal(); closeSidebar();">&#11088; 選擇各版本題庫</button>
+        <div style="background-color: #e0e0e0; height: 1px; margin: 16px auto; width: 100%;"></div>
+        <button class="sidebar-item" onclick="location.href='https://gsyan888.blogspot.com/2026/09/stroke-quest.html';">&#9670; 關於 Stroke Quest 字詞解謎</button>
+        <button class="sidebar-item" onclick="openBuilder(); closeSidebar();">&#9670; 自製遊戲產生器</button>
+        <button class="sidebar-item" onclick="location.href='https://gsyan888.blogspot.com/2022/10/html5-fun-collection.html';">&#9670; HTML5 FUN 遊戲集</button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-content" onclick="location.href='https://gsyan888.blogspot.com/2022/10/html5-fun-collection.html';" title="作者:gsyan.顏國雄 更新: 2026/10/10 13:38">
+          2026.09.23.v0.3 by gsyan 雄 
+        </div>		
+      </div>
+    </div>
+
+    <!--題庫選擇選單背景遮罩-->
+    <div id="bank-modal-overlay">
+      <!--題庫選擇選單主體-->
+      <div id="bank-modal">
+        <h2 style="color: #1e293b; margin-top: 0px; text-align: center;"><img class="icon-bear" src="https://gsyan888.github.io/html5_fun/assets/icon-gsyan-bear.svg" /> Stroke Quest 選擇題庫</h2>
+
+        <div class="bank-form">
+          <div class="bank-form-group">
+            <label>題型&#65306;</label>
+            <select id="bank-type">
+              <option value="words">生字詞</option>
+              <option value="idioms">成語</option>
+            </select>
+          </div>
+
+          <div class="bank-form-group">
+            <label>學期&#65306;</label>
+            <select id="bank-semester">
+              <option value="1151">115 學年度 上學期</option>
+            </select>
+          </div>
+
+          <div class="bank-form-group">
+            <label>版本&#65306;</label>
+            <select id="bank-press">
+              <option value="南一">南一版</option>
+              <option value="康軒">康軒版</option>
+              <option value="翰林">翰林版</option>
+            </select>
+          </div>
+
+          <div class="bank-form-group">
+            <label>年級&#65306;</label>
+            <select id="bank-grade">
+              <option value="1">一年級</option>
+              <option value="2">二年級</option>
+              <option value="3">三年級</option>
+              <option value="4">四年級</option>
+              <option value="5">五年級</option>
+              <option value="6">六年級</option>
+            </select>
+          </div>
+
+          <div class="bank-form-group">
+            <label>課別&#65306;</label>
+            <select id="bank-lesson">
+              <option value="1">第一課</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!--底部按鈕區-->
+        <div class="bank-actions">
+          <button class="btn-bank btn-close" onclick="closeBankModal()">關閉</button>
+          <button class="btn-bank btn-qr" onclick="generateBankQRCode()">📱 QRcode</button>
+          <button class="btn-bank btn-start" onclick="startBankGame()">🚀 開始玩</button>
+        </div>
+      </div>
+    </div>
+    <!--專屬 QR Code 顯示背景遮罩-->
+    <div id="qrcode-modal-overlay">
+      <div id="qrcode-modal">
+        <h2 style="color: #1e293b; margin-top: 0px; text-align: center;">📱 掃描分享遊戲</h2>
+        <p style="color: #64748b; font-size: 14px; margin-bottom: 20px; text-align: center;">
+          請讓學生掃描下方條碼&#65292;或點擊網址複製
+        </p>
+
+        <!--放大的 QR Code-->
+        <div style="text-align: center;">
+          <img alt="QR Code" id="qrcode-large-img" src="" style="background: white; border-radius: 12px; border: 2px solid rgb(226, 232, 240); box-shadow: rgba(0, 0, 0, 0.05) 0px 4px 6px; height: 250px; padding: 10px; width: 250px;" />
+        </div>
+
+        <!--網址顯示框-->
+        <div style="margin-bottom: 24px; margin-top: 20px;">
+          <input id="qrcode-large-url" onclick="copyLargeUrl()" readonly="" style="background: rgb(248, 250, 252); border-radius: 8px; border: 2px solid rgb(226, 232, 240); box-sizing: border-box; color: #334155; cursor: pointer; font-size: 14px; padding: 12px; text-align: center; width: 100%;" type="text" />
+        </div>
+
+        <!--底部按鈕區-->
+        <div class="bank-actions">
+          <!--點擊後返回題庫選單-->
+          <button class="btn-bank btn-close" onclick="closeQRCodeModal()">&#11013;&#65039; 返回選單</button>
+          <button class="btn-bank btn-qr" onclick="copyLargeUrl()" style="background-color: #3b82f6;">📋 複製網址</button>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</div>
+
+
+<!--音效元素-->
+<!--<audio id="match-sound">
+  <source src="https://cdn.phaserfiles.com/v385/assets/games/emoji-match/sounds/match.mp3" type="audio/mpeg"></source>
+</audio>
+<audio id="correct-sound">
+  <source src="https://gsyan888.github.io/assets/ddcar/audio-goal.mp3" type="audio/mpeg"></source>
+</audio>
+<audio id="wrong-sound">
+  <source src="https://gsyan888.github.io/assets/ddcar/audio-goal.mp3" type="audio/mpeg"></source>
+</audio>
+<audio id="click-sound">
+  <source src="https://gsyan888.github.io/html5_fun/assets/sound-start.mp3" type="audio/mpeg"></source>
+</audio>-->
