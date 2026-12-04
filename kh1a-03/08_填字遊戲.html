@@ -63,6 +63,8 @@ questionLines = function(){/*--這一行請勿更改--
 =====本題結束####
 高山##很高的山。
 人山人海##形容非常多的人聚集在一起。
+山珍海味##山上和海裡的珍貴食物，指很豐盛的菜。
+=====本題結束####
 大海##廣大的海洋。
 大公無私##處事公正，一點兒都不偏袒。
 =====本題結束####
@@ -70,7 +72,7 @@ questionLines = function(){/*--這一行請勿更改--
 
 </script>
 <script>window.ENGINE_SRC = "../engine/html5_fun_embeded.js";
-window.GAME_CFG = {"key":"crossword","name":"填字遊戲","title":"康軒版國語一上　第三課　秋千","module":"crossword","bg":"#ffffff","kind":"crossword","knobs":[],"labels":["秋千","秋天","=====本題結束","一起","起立","=====本題結束","高山","人山人海","大海","大公無私","=====本題結束"],"optVar":""};</script>
+window.GAME_CFG = {"key":"crossword","name":"填字遊戲","title":"康軒版國語一上　第三課　秋千","module":"crossword","bg":"#ffffff","kind":"crossword","knobs":[],"labels":["秋千","秋天","=====本題結束","一起","起立","=====本題結束","高山","人山人海","山珍海味","=====本題結束","大海","大公無私","=====本題結束"],"optVar":""};</script>
 <script>
 /* 遊戲設定頁（進遊戲前出現）：老師可調選項數、時間、題數、要用哪些語詞。
  * 由 build.js 內嵌到每個遊戲頁。不改雄老師的遊戲程式，只在啟動前改好這一頁的題庫與設定數字。
@@ -214,6 +216,8 @@ window.GAME_CFG = {"key":"crossword","name":"填字遊戲","title":"康軒版國
     if (CFG.kind === 'choice' && kn.opts && CFG.optVar) extra.push(CFG.optVar + ' = ' + kn.opts + ';');
     text += '\n' + extra.join('\n') + '\n';
     root.remove();
+    // 部落格版遊戲（PARTDLE、Stroke Quest）：頁面自己提供 WG_LAUNCH，直接把勾選的題目交給它
+    if (typeof window.WG_LAUNCH === 'function') { window.WG_LAUNCH(keep, kn); addBar(); return; }
     var s = document.createElement('script'); s.id = 'settingJS'; s.type = 'text/javascript'; s.text = text;
     document.body.appendChild(s);
     var j = document.createElement('script'); j.id = 'injectionJS'; j.type = 'text/javascript'; j.charset = 'utf-8';
@@ -222,6 +226,10 @@ window.GAME_CFG = {"key":"crossword","name":"填字遊戲","title":"康軒版國
     j.src = window.ENGINE_SRC;
     document.body.appendChild(j);
     var ld = document.getElementById('loading'); if (ld) { ld.style.display = 'flex'; setTimeout(function () { ld.remove(); }, 2500); }
+    addBar();
+  }
+
+  function addBar() {
     var bar = el('div'); bar.id = 'gameBar';
     var menu = el('a', null, '🏠 遊戲選單'); menu.href = 'index.html'; menu.title = '回到這一課的遊戲選單';
     var gear = el('button', null, '⚙️ 設定'); gear.type = 'button'; gear.title = '回到遊戲設定';

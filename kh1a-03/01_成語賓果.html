@@ -273,6 +273,8 @@ window.GAME_CFG = {"key":"bingo","name":"成語賓果","title":"康軒版國語�
     if (CFG.kind === 'choice' && kn.opts && CFG.optVar) extra.push(CFG.optVar + ' = ' + kn.opts + ';');
     text += '\n' + extra.join('\n') + '\n';
     root.remove();
+    // 部落格版遊戲（PARTDLE、Stroke Quest）：頁面自己提供 WG_LAUNCH，直接把勾選的題目交給它
+    if (typeof window.WG_LAUNCH === 'function') { window.WG_LAUNCH(keep, kn); addBar(); return; }
     var s = document.createElement('script'); s.id = 'settingJS'; s.type = 'text/javascript'; s.text = text;
     document.body.appendChild(s);
     var j = document.createElement('script'); j.id = 'injectionJS'; j.type = 'text/javascript'; j.charset = 'utf-8';
@@ -281,6 +283,10 @@ window.GAME_CFG = {"key":"bingo","name":"成語賓果","title":"康軒版國語�
     j.src = window.ENGINE_SRC;
     document.body.appendChild(j);
     var ld = document.getElementById('loading'); if (ld) { ld.style.display = 'flex'; setTimeout(function () { ld.remove(); }, 2500); }
+    addBar();
+  }
+
+  function addBar() {
     var bar = el('div'); bar.id = 'gameBar';
     var menu = el('a', null, '🏠 遊戲選單'); menu.href = 'index.html'; menu.title = '回到這一課的遊戲選單';
     var gear = el('button', null, '⚙️ 設定'); gear.type = 'button'; gear.title = '回到遊戲設定';

@@ -1,0 +1,1136 @@
+/* Stroke Quest 字詞解謎 by gsyan 顏國雄（原頁 https://gsyan888.blogspot.com/p/stroke-quest.html 的樣式，原樣保留） */
+
+  .blogger-clickTrap {  display: none; }
+
+  body * {box-sizing: border-box;}
+  :root {
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    --panel-bg: rgba(30, 41, 59, 0.85);
+    --card-bg: #1e293b;
+    --card-border: #334155;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-hover: #0284c7;
+    --success: #22c55e;
+    --success-bg: rgba(34, 197, 94, 0.15);
+    --danger: #ef4444;
+    --danger-bg: rgba(239, 68, 68, 0.15);
+    --warning: #f59e0b;
+    --question-stroke: #38bdf8;
+    --user-stroke: #f1f5f9;
+    --grid-line: rgba(255, 255, 255, 0.05);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+  }
+  /*
+  * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  }
+
+  body {
+  font-family: 'PingFang TC', 'Microsoft JhengHei', system-ui, -apple-system, sans-serif;
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 12px;
+  }
+  */
+  /* 基本狀態&#65306;乖乖待在 Blogger 的 430px 文章區塊內 */
+  #myOuterWrapper { 
+    display: block;
+    box-sizing: border-box;
+    position: relative; /* 預設相對位置 */
+    width: 100%;
+    /* 這裡可以加一點圓角跟陰影&#65292;讓它在文章內看起來像個精緻的卡片 */
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+
+    line-height: 1.6; 
+    font-size: 16px; 
+    margin: 0 auto;
+    transition: all 0.3s ease; /* 讓放大縮小時有平滑的過渡動畫 */
+
+    font-family: 'PingFang TC', 'Microsoft JhengHei', system-ui, -apple-system, sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    /* min-height: 100vh; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 12px 0px;	
+
+    user-select: none;
+    -webkit-user-select: none;
+    line-height: normal;
+  }
+  .myOuterWrapper h2 {
+    font-size: initial;
+  }
+  /* 全螢幕狀態&#65306;當加上這個 class 時&#65292;強制覆蓋全螢幕 */
+  #myOuterWrapper.fullscreen-mode {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* height: 100vh; */	
+	height: 100%;
+	
+    z-index: 100000; 
+
+    overflow-y: auto; 
+    overflow: hidden; /* 改為 hidden 隱藏捲軸 */
+
+    border-radius: 0; 
+    /* 自動加上 iPhone 底部的安全區域高度或 90px */
+    /* padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); */
+  }
+
+  /* 全螢幕按鈕樣式 */
+  .fullscreen-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 6px 12px;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    z-index: 10;
+  }
+  .fullscreen-btn:hover {
+    opacity: 0.8;
+  }
+  #myInnerWrapper {
+    display: block;
+    width: 100%;
+    /* border: 1px dashed red;  */
+    position: relative;
+
+    max-width: 1000px;
+
+    margin: 0px auto;
+
+    user-select: none;
+    -webkit-user-select: none;
+
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* border: 1px solid yellow; */ 
+    height: 100%; /* 撐滿高度 */
+
+  }
+  #myOuterWrapper img { 
+    border: unset;
+  }
+
+
+  .app-header {
+    text-align: center;
+    margin-bottom: 20px;
+    max-width: 800px;
+    width: 100%;
+
+    margin: 0 auto 20px;
+    padding: 0;
+
+  }
+  .app-header, .app-header * {
+    touch-action: none;
+    pointer-events: none;
+  }
+
+  .app-title {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    background: linear-gradient(to right, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+
+    margin: 0 auto 6px;
+    padding: 0;
+  }
+
+  .app-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0 auto;
+  }
+
+  .game-bar {
+    background: var(--panel-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 16px 20px;
+    width: 100%;
+    max-width: 960px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    /* justify-content: space-between; */
+    justify-content: center;
+    box-shadow: var(--shadow-lg);
+    margin-bottom: 24px;
+    margin: 0 auto 24px;
+  }
+
+  .level-selector-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .level-selector-group select {
+    background-color: #0f172a;
+    color: var(--text-main);
+    border: 1px solid var(--card-border);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .hint-badge {
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: var(--accent);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    flex: 1;
+  }
+
+  .cards-container-NNNNNNN {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    width: 100%;
+    max-width: 960px;
+    margin-bottom: 24px;
+    margin: 0 auto 24px;
+
+    flex: 1; /* 拿走所有剩下的垂直空間 */
+    gap: 10px; /* 稍微縮小間距以節省空間 */
+    align-content: center; /* 讓多排時也能垂直置中 */
+    min-height: 0; /* 必須加這個才能防止 flex 子元素撐破高度 */
+    overflow: hidden;
+  }
+  .char-card-NNNNNN {
+    background: var(--panel-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: var(--shadow-lg);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    width: 280px;
+
+    padding: 10px; /* 縮小 padding */
+    /* Flex 動態縮放核心 */
+    flex: 1 1 auto; 
+    width: 100%;
+    /* max-width: var(--card-max-width, 260px); */ /* 寬度上限由 JS 動態設定 */
+    max-width: min(var(--card-max-width, 260px), 280px);
+    max-height: calc(100% / var(--card-rows, 1) - 10px); /* 高度上限依據行數設定 */
+    min-height: 0;	
+
+  }
+
+  .cards-container {
+    display: flex;
+    flex-wrap: nowrap; /* 關鍵1&#65306;禁止換行&#65292;全部排在同一列 */
+    overflow-x: auto;  /* 關鍵2&#65306;允許橫向捲動 */
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory; /* 讓滑動時有&#12300;吸附&#12301;卡片的輪播感 */
+    gap: 16px;
+    padding: 0 10px 15px 10px; /* 底部留一點空間給可能的橫向捲軸 */
+    width: 100%;
+    flex: 1;
+    align-items: center; /* 垂直置中 */  
+  }
+  /* 隱藏橫向捲軸讓視覺更乾淨 (可選) */
+  .cards-container::-webkit-scrollbar {
+    height: 6px;
+  }
+  .cards-container::-webkit-scrollbar-thumb {
+    background: var(--card-border);
+    border-radius: 4px;
+  }
+  /* 🌟 完美的&#12300;安全置中魔法&#12301;🌟
+  利用前後偽元素當作隱形彈簧&#65306;
+  - 如果總寬度夠&#65306;彈簧會均分剩下的空間&#65292;把卡片全推到&#12300;正中間&#12301;&#12290;
+  - 如果總寬度不夠&#65306;彈簧會自動消失&#65292;卡片乖乖從左邊開始排&#65292;捲軸滑動完全正常&#65281;
+  */
+  .cards-container::before,
+  .cards-container::after {
+    content: '';
+    margin: auto;
+  }
+  .char-card {
+    /* 關鍵3&#65306;關閉彈性縮放&#65292;改用固定寬度 */
+    flex: 0 0 auto; 
+    /* 設定卡片寬度&#65306;大螢幕最多 280px&#65292;小手機則佔滿畫面 85%&#65292;讓旁邊露出一點點暗示可滑動 */
+    /*
+    width: max(260px, 85%); 
+    max-width: 280px;
+    */
+
+    /* 固定卡片寬度&#65292;徹底解決內部留白太大的問題 */
+    width: 220px;    
+    /* 在小螢幕手機上&#65292;最多只佔畫面 85% 寬度&#65292;邊緣露出一點點下一張卡片&#65292;暗示可以滑動 */
+    max-width: 85vw;
+
+    height: 100%; 
+    height: auto;
+    max-height: 400px; /* 限制最高高度&#65292;避免平板上過大 */
+    scroll-snap-align: center; /* 滑動停止時對齊中央 */
+
+    /* 以下保留原有的樣式 */
+    background: var(--panel-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .char-card:hover {
+    border-color: rgba(56, 189, 248, 0.4);
+  }
+
+  .card-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .char-slot-status {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    margin: 0 5px;
+    padding: 0;
+    display: inline-block;
+    background-color: #ddd; /* Default */
+    opacity: 1;
+  }
+  .char-slot-status.success { background-color: #00d200 }
+  .char-slot-status.dtw-ok { background-color: #38bdf8; }
+  .char-slot-status.yellow { background-color: #ffff00; }
+  .char-slot-status.error { background-color: #f29090; }	
+  .char-slot-status.total-error { background-color: #f29090; }	
+
+  .char-slot-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .status-badge {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+  }
+
+  .status-badge.pending { background: rgba(255, 255, 255, 0.08); color: var(--text-muted); }
+  .status-badge.loading { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+  .status-badge.success { background: var(--success-bg); color: var(--success); }
+  .status-badge.error { background: var(--danger-bg); color: var(--danger); }
+  .status-badge.total-error { background: var(--danger-bg); color: var(--warning); }
+
+  .canvas-wrapper {
+    position: relative;
+    width: 240px;
+    height: 240px;
+    background-color: #0b1329;
+    border-radius: 12px;
+    border: 2px solid var(--card-border);
+    overflow: hidden;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
+    margin-bottom: 12px;
+
+    aspect-ratio: 1 / 1; /* 強制保持正方形比例 */
+    /* width: 100%; */
+    height: auto; 
+    /* margin-bottom: 8px; */
+
+    /* 2. 讓它能被父層的可用空間雙向約束 */
+    max-width: 100%;
+    max-height: 100%; 
+
+    /* 3. 讓 Flexbox 分配剩下的最大可用&#12300;高度&#12301;給它&#65292;aspect-ratio 會自己算出對應寬度 */
+    flex: 1; 
+
+    /* 4. 關鍵護城河&#65306;允許 Flex 子元素縮小到小於內容大小&#65292;徹底避免撐破 */
+    min-height: 0; 
+    min-width: 0; 
+
+    /* 5. 確保畫布不管怎麼縮放都會置中 */
+    align-self: center;
+  }
+
+
+  /* Traditional 米字格 background */
+  .canvas-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+      linear-gradient(to right, transparent 49.5%, var(--grid-line) 49.5%, var(--grid-line) 50.5%, transparent 50.5%),
+      linear-gradient(to bottom, transparent 49.5%, var(--grid-line) 49.5%, var(--grid-line) 50.5%, transparent 50.5%),
+      linear-gradient(45deg, transparent 49.5%, var(--grid-line) 49.5%, var(--grid-line) 50.5%, transparent 50.5%),
+      linear-gradient(-45deg, transparent 49.5%, var(--grid-line) 49.5%, var(--grid-line) 50.5%, transparent 50.5%);
+    pointer-events: none;
+  }
+
+  canvas {
+    display: block;
+    touch-action: none;
+    cursor: crosshair;
+    width: 100%;
+    height: 100%;
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .myOuterWrapper button {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .myOuterWrapper button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    background-color: #334155;
+    color: var(--text-main);
+  }
+  .btn-secondary:hover:not(:disabled) { background-color: #475569; }
+
+  .btn-primary {
+    background-color: var(--accent);
+    color: #0f172a;
+  }
+  .btn-primary:hover:not(:disabled) { background-color: var(--accent-hover); color: white; }
+
+  .btn-danger {
+    background-color: rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+  }
+  .btn-danger:hover:not(:disabled) { background-color: rgba(239, 68, 68, 0.4); }
+
+  .main-controls {
+    display: flex;
+    /* gap: 16px; */
+    justify-content: center;
+    width: calc(100% - 20px);
+    max-width: 960px;
+    margin: 14px auto;
+    /* flex-wrap: wrap; */
+    row-gap: 16px;
+    flex-direction: row;
+    align-items: flex-end;
+  }  
+
+  .credit {
+    display: flex;
+    /* width: 100%; */
+    text-align: center;
+    margin: 0;
+    color: #94a3b8;
+    font-size: 12px;
+    cursor: pointer;
+    flex: 1;
+    text-align: center;
+    justify-content: center;
+    padding: 0px 5px;
+  }
+  .btn-large {
+    padding: 12px 28px!important;
+    font-size: 16px!important;
+    border-radius: 12px!important;
+  }
+
+  /* Victory Modal */
+  .modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .modal-card {
+    background: #1e293b;
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 32px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+  }
+
+  .modal-overlay.active .modal-card {
+    transform: scale(1);
+  }
+
+  .modal-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+  }
+
+  .modal-title {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--success);
+  }
+
+  .modal-body {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+
+  #confetti-canvas {
+    position: fixed;
+    top: 0; 
+	left: 0; 
+	/* width: 100vw; */	
+	/* height: 100vh; */
+	width: 100%;
+	height: 100%;
+    pointer-events: none;
+    z-index: 1001;
+  }
+
+  .hidden {
+    display: none!important;
+  }
+
+  /* Toast 容器&#65292;固定在畫面上方中央 */
+  #toast-container {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 9999;
+    pointer-events: none; /* 確保不會擋住玩家點擊下面的畫布 */
+  }
+
+  /* Toast 基礎樣式 */
+  .toast-msg {
+    min-width: 120px;
+    text-align: center;
+    color: white;
+    padding: 10px 24px;
+    border-radius: 30px; /* 圓角看起來比較有遊戲感 */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    /* 動畫初始狀態 */
+    opacity: 0;
+    transform: translateY(-20px) scale(0.9);
+    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  /* 顯示時的動畫狀態 */
+  .toast-msg.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* 不同的情境顏色 */
+  .toast-msg.info { background-color: #3b82f6; border: 2px solid #60a5fa; }
+  .toast-msg.success { background-color: #22c55e; border: 2px solid #4ade80; }
+  .toast-msg.warning { background-color: #f59e0b; border: 2px solid #fbbf24; }
+  .toast-msg.error { background-color: #ef4444; border: 2px solid #f87171; }		
+
+  .gameLogo {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-image: url("https://gsyan888.github.io/html5_fun/assets/icon-gsyan-bear.svg");
+    background-repeat: no-repeat;
+    background-size: contain;
+    color: #22C108;
+    width: 120px;
+    height: 120px;
+  }
+  .gameLogoLabel {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translate(-50%, -75%);
+    width: 60px;
+    height: 48px;	
+    font-size: 48px;
+    line-height: 1;
+    margin: 0px;
+    padding: 0px;
+    text-align: center;	
+  }
+  .gameLogo img {  
+    border: unset;
+  }  
+  /* loading ring */
+  .loading-ring {
+    color: #00A4E4;
+    display: block;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, calc(-50% - 3px));
+    text-shadow: -1px 0 white, 0 1px white, 1px 0 white, 0 -1px white;
+    z-index: 9999;
+    opacity: 0.85;
+  }
+  .loading-ring label {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    font-size: 10vmin;
+    color: #C1D82F;
+    color: #259D59;
+    font-weight: 900;
+    text-shadow: 0 0 4px white, 0 0 4px white, 0 0 4px white, 0 0 4px white, 0 0 4px white, 0 0 4px white, 0 0 4px white, 0 0 4px white, 0 0 4px white, 0 0 4px white, 0 0 4px white, 0 0 4px white, 0 0 4px white, 0 0 4px white, 0 0 4px white;
+    transform: translate(-50%, -50%);  
+  }
+  .loading-ring,
+  .loading-ring:after {
+    box-sizing: border-box;
+  }
+  .loading-ring {
+    display: inline-block;
+    width: 200px;
+    height: 200px;
+  }
+  .loading-ring:after {
+    content: " ";
+    display: block;
+    width: 180px;
+    height: 180px;
+    margin: 10px;
+    border: 15px solid currentColor;
+    border-color: currentColor transparent currentColor transparent;
+    border-radius: 50%;
+    animation: loading-ring 1.2s linear infinite;
+  }
+  @keyframes loading-ring {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+  .loading-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+  .gold-ring {
+    z-index: 1001;
+    color: gold;
+  }		
+  .builder-container {
+    max-width: 600px;
+    margin: 20px auto;
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    color: #333;
+  }
+  .tabs { display: flex; gap: 4px; margin-bottom: 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
+  .tab-btn {
+    padding: 8px 12px; border: none; background: #e2e8f0;
+    border-radius: 6px; cursor: pointer; font-weight: bold;
+  }
+  .tab-btn.active { background: #3b82f6; color: white; }
+  .tab-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .step-content { display: none; }
+  .step-content.active { display: block; animation: fadeIn 0.3s ease; }
+  .btn-next {
+    margin-top: 15px; padding: 10px 20px; background: #3b82f6;
+    color: white; border: none; border-radius: 6px; cursor: pointer;
+  }
+  .table-preview-container {
+    margin-top: 15px; max-height: 200px; overflow: auto;
+    border: 1px solid #ccc; background: white;
+  }
+  .preview-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .preview-table th, .preview-table td { 
+    border: 1px solid #ddd; 
+    padding: 6px; 
+    text-align: left; 
+    cursor: pointer; /* 讓滑鼠變成手指&#65292;提示可點擊 */
+    transition: background-color 0.2s;
+  }
+  .preview-table th { background: #f1f5f9; position: sticky; top: 0; }
+  /* 滑過時顯示淡淡的藍色 */
+  .preview-table th:hover, .preview-table td:hover { 
+    background-color: #f0f9ff; 
+  }
+  /* 高亮被選取的欄位 */
+  .preview-table td.highlight, .preview-table th.highlight { background-color: #dbeafe; }
+  /* 被選取的欄位高亮 (維持不變&#65292;或稍微加深) */
+  .preview-table td.highlight, .preview-table th.highlight { 
+    background-color: #bfdbfe; 
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* 左上角選單按鈕 */
+  #menu-btn {
+    position: fixed;
+    top: 12px;
+    left: 10px;
+    z-index: 900;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: background 0.2s;
+  }
+  #menu-btn:hover { background: #2563eb; }
+
+  /* 側邊欄背景遮罩 */
+  #sidebar-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 998;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+  #sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* 側邊欄主體 */
+  #sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: 280px;
+    /* height: 100vh; */
+	height: 100%;
+    background: #f8fafc;
+    z-index: 999;
+    /* 初始狀態隱藏在畫面左側之外 */
+    transform: translateX(-100%); 
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 4px 0 15px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+  }
+  /* 展開時的狀態 */
+  #sidebar.open {
+    transform: translateX(0); 
+  }
+
+  /* 側邊欄標題區 */
+  .sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .sidebar-header h3 { margin: 0; color: #1e293b; font-size: 18px; }
+  #close-sidebar-btn {
+    background: none; 
+    border: none; 
+    font-size: 18px;
+    cursor: pointer; color: #94a3b8; transition: color 0.2s;
+  }
+  #close-sidebar-btn:hover { color: #ef4444; }
+
+  /* 側邊欄選項區 */
+  .sidebar-content { 
+    padding: 20px; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 12px; 
+    flex: 1; /* 讓內容區塊自動撐滿剩餘空間 */
+  }
+  .sidebar-item {
+    background: white; 
+    border: 1px solid #e2e8f0!important;
+    border-radius: 8px!important;
+    padding: 14px 16px!important;
+    text-align: left!important; 
+    font-size: 16px; 
+    font-weight: bold!important;
+    cursor: pointer; 
+    transition: all 0.2s!important; 
+    color: #334155!important;
+    justify-content: left !important;
+  }
+  .sidebar-item:hover { 
+    background: #e0f2fe!important; 
+    border-color: #bae6fd!important; 
+    color: #0369a1!important;
+  }
+  .sidebar-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    color: #0369a1;
+  }
+  .sidebar-footer-content {
+    margin: auto;
+    cursor: pointer;
+  }
+  .sidebar-footer-content:hover { 
+    background: #e0f2fe; 
+    border-color: #bae6fd; 
+    color: #0369a1;
+  }
+
+
+  /* 題庫選單背景遮罩 */
+  #bank-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(2px); /* 背景微微模糊化 */
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+  #bank-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* 題庫選單主體 */
+  #bank-modal {
+    background: white;
+    width: 90%;
+    max-width: 430px;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .icon-bear {
+    width: 36px;
+    height: 36px;
+    vertical-align: middle;
+    border: unset;
+  }
+  #bank-modal-overlay.active #bank-modal {
+    transform: scale(1);
+  }
+  /* QR Code 專屬遮罩 */
+  #qrcode-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.7); /* 背景稍微再暗一點 */
+    backdrop-filter: blur(4px);
+    z-index: 1010; /* 比 bank-modal (1000) 高 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+  #qrcode-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* QR Code 主體視窗 */
+  #qrcode-modal {
+    background: white;
+    width: 90%;
+    max-width: 400px; /* 給予更大的空間放 250px 的條碼 */
+    border-radius: 16px;
+    padding: 30px 24px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+    transform: translateY(20px) scale(0.95);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  #qrcode-modal-overlay.active #qrcode-modal {
+    transform: translateY(0) scale(1);
+  }
+  /* 表單排版 */
+  .bank-form { display: flex; flex-direction: column; gap: 12px; }
+  .bank-form-group { display: flex; align-items: center; justify-content: space-between; }
+  .bank-form-group label { font-weight: bold; color: #475569; width: 60px; }
+  .bank-form-group select {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    cursor: pointer;
+    background-color: #f8fafc;
+  }
+  .bank-form-group select:focus { border-color: #3b82f6; }
+
+  /* 底部按鈕排版 */
+  .bank-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .btn-bank {
+    flex: 1;
+    padding: 12px 0;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    color: white;
+  }
+  .btn-bank:hover { opacity: 0.8; }
+  .btn-close { background-color: #64748b; }
+  .btn-qr { background-color: #8b5cf6; }
+  .btn-start { background-color: #22c55e; }
+
+
+  /* Header 基礎排版 */
+  .app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    /* background-color: #0f172a; */ /* 深色背景&#65292;讓遊戲感更強 */
+    color: white;
+    /* box-shadow: 0 4px 6px rgba(0,0,0,0.2); */
+    max-width: 900px;
+  }
+
+  /* 左右兩側的容器 (使用 flex: 1 確保中央絕對置中) */
+  .header-side {
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+  .header-left {
+    justify-content: flex-start;
+    gap: 15px; /* 選單按鈕與計時器的間距 */
+  }
+  .header-right {
+    justify-content: flex-end;
+  }
+
+  /* 中央標題區 */
+  .header-center {
+    flex: 1.5; /* 中央稍微給多一點空間 */
+    text-align: center;
+  }
+  .app-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #e2e8f0;
+  }
+  .app-subtitle {
+    margin: 4px 0 0 0;
+    font-size: 13px;
+    color: #94a3b8;
+  }
+
+  /* 狀態列元素 (計時與分數) */
+  .status-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: monospace;
+    font-size: 18px;
+    font-weight: bold;
+    background: rgba(255,255,255,0.1); /* 給數字一個淡淡的底色框 */
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .status-item .icon { font-size: 18px; }
+
+  /* 手機直拿的設定: 卡片不分字數通通放大 */
+  /* @media screen and (max-width: 767px) and (orientation: portrait) { */
+  @media screen and (orientation: portrait) {
+    .cards-container {
+      flex-direction: column;  /* 關鍵 1&#65306;卡片改為由上往下垂直排列 */
+      overflow-x: hidden;      /* 關閉橫向捲軸 */
+      overflow-y: auto;        /* 關鍵 2&#65306;開啟垂直捲動 */
+      scroll-snap-type: y mandatory; /* 關鍵 3&#65306;改成垂直吸附&#65292;滑動時自動對齊卡片 */
+      padding: 20px 0; 
+    }
+
+    /* 將原本的水平彈簧改為垂直彈簧&#65292;讓字數少時也能在畫面上垂直置中 */
+    .cards-container::before,
+    .cards-container::after {
+      margin: auto 0;
+    }
+
+    .char-card {
+      /* 在直向模式下&#65292;放寬卡片尺寸讓書寫區變大 */
+      width: 90vw;
+      width: 280px;
+      max-width: 280px;       /* 畫布可放大至 300px&#65292;更好寫字 */
+      margin: 0 auto;          /* 確保卡片在畫面正中間 */
+      scroll-snap-align: center; /* 捲動停止時&#65292;卡片會自動停在畫面中央 */
+    }
+    .app-header {
+      margin: 0 auto;
+    }
+    .game-bar {
+      padding: 12px 20px;
+      gap: 12px;
+      margin: 0 auto;
+
+      flex-direction: column;
+    }
+    .hint-badge{
+      width: 100%;
+    }
+    .btn-large {
+      padding: 8px 20px!important;
+      font-size: 14px!important;
+    }
+    .main-controls {    
+      width: calc(100% - 5px);
+      margin: 5px auto;
+    }
+    .main-controls button{    
+      margin-bottom: 5px;
+    }
+	
+    /*
+    #myOuterWrapper.fullscreen-mode {
+      padding-bottom: calc( 54px + env(safe-area-inset-bottom, 0px) );
+    }
+    */
+	
+    .app-title { font-size: 18px; }
+    /* .app-subtitle { display: none; } */ /* 螢幕太小時隱藏副標 */
+    .status-item { font-size: 14px; padding: 2px 6px; }
+    .header-left { gap: 8px; }
+    .app-header { margin-top: 0px;} /* 稍往下一點, 避開左上角選單按鈕 */	
+    #close-sidebar-btn {font-size: 14px;}
+    #menu-btn  {font-size: 14px; top: 8px; left: 5px;}
+
+  }
+  /* 涵蓋所有 iPad&#65288;含 Pro 12.9"&#65289;的直式範圍 */
+  @media screen and (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+    .char-card {
+      max-width: 400px;
+    }
+    .canvas-wrapper {
+      width: 300px;
+    }
+  }
+  /* 適用所有 iPad&#65288;直式 + 橫式&#65289;*/
+  /*
+  @media only screen 
+    and (min-width: 768px) 
+    and (max-width: 1024px),
+    screen and (min-device-width: 768px) 
+    and (max-device-width: 1024px) {
+
+      #myOuterWrapper.fullscreen-mode {
+        padding-bottom: calc( 32px + env(safe-area-inset-bottom, 0px) );		
+      }    
+
+  }
+  */
+
+  /* 加分時的數字彈跳動畫 */
+  .score-text { display: inline-block; transition: transform 0.1s; }
+  .score-text.pop { transform: scale(1.5); color: #fbbf24; }
