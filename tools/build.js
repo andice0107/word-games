@@ -195,29 +195,57 @@ function makeBingoLines(b) {
 }
 
 // 填字：把有共同字的語詞串成一組（每組 2~5 個）
+// 用遊戲本身的排版程式（engine/html5_crossword/crossword_generator.js）實際試排，
+// 排得進去才放進同一組，避免遊戲出現「抱歉！這些無法做成字謎」。
+let _CWGen = null;
+function crosswordGen() {
+  if (_CWGen !== null) return _CWGen;
+  _CWGen = false;
+  try {
+    const vm = require('vm');
+    const src = fs.readFileSync(path.join(HERE, '..', 'engine', 'html5_crossword', 'crossword_generator.js'), 'utf8');
+    const ctx = { Math, console };
+    vm.createContext(ctx);
+    vm.runInContext(src + '\n;this.__G = CrosswordGenerator;', ctx);
+    _CWGen = ctx.__G;
+  } catch (e) { warnings.push('填字：找不到排版程式，改用簡易分組（' + e.message + '）'); }
+  return _CWGen;
+}
+// 遊戲每次開始會試排 10 次；這裡模擬 40 次開局，每次都要排得出來才算可以
+function crosswordOK(words) {
+  const G = crosswordGen();
+  if (!G) return true;
+  for (let t = 0; t < 40; t++) {
+    const g = new G(words.slice(), words.map(() => ''));
+    if (g.getSquareGrid(10) == null) return false;
+  }
+  return true;
+}
 function makeCrosswordLines(b) {
   const V = vocab(b).filter(x => Array.from(x.w).length >= 2 && Array.from(x.w).length <= 6);
-  // 規則：新加入的詞跟這一組只能有「一個」共同字，而且那個字還沒被別的詞交叉用過（不然排不出字謎）
   const used = new Set(), groups = [];
-  V.forEach(x => {
-    if (used.has(x.w)) return;
-    const g = [x], cross = new Set(); used.add(x.w);
+  const tryGrow = (g) => {
     let grew = true;
     while (grew && g.length < 5) {
       grew = false;
       for (const y of V) {
         if (used.has(y.w)) continue;
         const gChars = new Set(g.flatMap(z => Array.from(z.w)));
-        const shared = uniq(Array.from(y.w).filter(c => gChars.has(c)));
-        if (shared.length !== 1 || cross.has(shared[0])) continue;
-        if (Array.from(y.w).filter(c => c === shared[0]).length > 1) continue;
-        if (g.filter(z => z.w.indexOf(shared[0]) >= 0).length !== 1) continue;
-        g.push(y); used.add(y.w); cross.add(shared[0]); grew = true;
+        if (!Array.from(y.w).some(c => gChars.has(c))) continue;   // 至少要有一個共同字才接得上
+        if (!crosswordOK(g.map(z => z.w).concat(y.w))) continue;   // 實際排排看
+        g.push(y); used.add(y.w); grew = true;
         if (g.length >= 5) break;
       }
     }
+  };
+  V.forEach(x => {
+    if (used.has(x.w)) return;
+    const g = [x]; used.add(x.w);
+    tryGrow(g);
     if (g.length >= 2) groups.push(g); else used.delete(x.w);
   });
+  const left = V.filter(x => !used.has(x.w)).map(x => x.w);
+  if (left.length) warnings.push('填字：這些語詞排不進字謎（跟別的詞沒有共同字，或交叉時會撞在一起），填字遊戲先不放，其他遊戲照常有：' + left.join('、'));
   const out = [];
   groups.forEach(g => { g.forEach(x => out.push(`${x.w}##${x.mean || x.sens[0] || ''}`)); out.push('=====本題結束####'); });
   return out;
