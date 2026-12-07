@@ -15,7 +15,7 @@ H.scan(src).forEach(l => {
   fs.mkdirSync(to, { recursive: true });
   fs.readdirSync(path.join(src, l.dir)).forEach(f => {
     let t = fs.readFileSync(path.join(src, l.dir, f));
-    if (/\.html$/.test(f)) t = t.toString('utf8').split('../engine/').join('../../../engine/').split('href="../index.html"').join('href="../../../index.html"');
+    if (/\.html$/.test(f)) t = t.toString('utf8').split('../engine/').join('../../../engine/').split('href="../index.html').join('href="../../../index.html');
     fs.writeFileSync(path.join(to, f), t);
   });
   out.push(Object.assign(l, { href: rel.map(encodeURIComponent).join('/') + '/index.html' }));
