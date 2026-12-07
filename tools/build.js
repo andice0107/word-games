@@ -503,20 +503,13 @@ if (bank.chars) {
   }
 }
 
-// 第 15 款：遮字猜猜看（我們自己做的全班大螢幕遊戲，題庫放在 zhezi/banks/<這一課的資料夾名>.txt）
+// 遮字猜猜看：不放進這一課的遊戲清單（「雄」厲害國語遊戲庫只放從雄網站借來的遊戲），
+// 只把這一課的題庫做成 zhezi/banks/<這一課的資料夾名>.txt，讓大廳上獨立的「遮字猜猜看」可以選這一課。
 if (!only || only.includes('zhezi')) {
   const Z = require('./zhezi-banks.js'), id = path.basename(outDir);
   const zr = Z.makeZheziBank(path.resolve(args.bank), id);
-  if (zr && zr.n) {
-    const url = 'https://andice0107.github.io/word-games/zhezi/?bank=' + encodeURIComponent(id);
-    const file = '15_遮字猜猜看.html';
-    fs.writeFileSync(path.join(outDir, file), `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>遮字猜猜看｜${esc(title)}</title>
-<style>html,body{margin:0;height:100%;overflow:hidden;font-family:"PingFang TC","Microsoft JhengHei",sans-serif}iframe{border:0;width:100%;height:100%;display:block}
-#gameBar{position:fixed;left:6px;bottom:6px;z-index:10;display:flex;gap:6px}#gameBar a{font-size:22px;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.85);color:#3a2a10;text-decoration:none;box-shadow:0 1px 4px #0003}</style></head>
-<body><iframe src="${esc(url)}" allow="fullscreen" title="遮字猜猜看 ${esc(title)}"></iframe>
-<div id="gameBar"><a href="index.html">🏠 遊戲選單</a><a href="${esc(url)}" target="_blank">↗ 全螢幕開</a></div></body></html>\n`);
-    made.push({ g: { name: '遮字猜猜看', no: '15', key: 'zhezi' }, file, note: `${zr.n} 題（生字、語詞、成語），全班大螢幕搶答＋寫字` });
-  } else if (!zr) skipped.push('遮字猜猜看：找不到 zhezi 資料夾');
+  if (!zr) skipped.push('遮字猜猜看題庫：找不到 zhezi 資料夾');
+  try { fs.unlinkSync(path.join(outDir, '15_遮字猜猜看.html')); } catch (e) {}
 }
 
 // 目錄頁（滿版）
