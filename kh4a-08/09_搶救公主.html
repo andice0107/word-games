@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="referrer" content="no-referrer">
+<title>搶救公主｜康軒版國語四上　第八課　建築界的長頸鹿</title>
+<style>html,body{margin:0;height:100%;background:#00bbff;font-family:"PingFang TC","Microsoft JhengHei",sans-serif}
+#loading{position:fixed;inset:0;display:none;align-items:center;justify-content:center;font-size:28px;color:#fff;text-shadow:0 2px 4px #0006}</style>
+</head><body>
+<div id="loading">搶救公主 載入中…</div>
+<!-- 題庫原文：按「開始遊戲」後，依設定頁的選擇改好，才變成 id="settingJS" 交給雄老師的遊戲 -->
+<script id="settingSrc" type="text/plain">
+/**
+ * modulename: shark
+ * template: editor/templates/shark-q-set-1.js
+ * 教材：康軒版國語四上　第八課　建築界的長頸鹿
+ * 產生工具：雄網站遊戲套教材（遊戲程式來自 HTML5 FUN by 顏國雄 gsyan）
+ */
+//=======================================================
+// HTML5 FUN 題庫設定檔 搶救公主 (出題光碟格式)
+//=======================================================
+
+//基本設定
+//------------------------------
+//共有幾個選項
+//------------------------------
+optionsTotal = 4;
+
+//------------------------------
+//一回合要回答幾題
+//------------------------------
+questionsToAnswer = 10;	
+
+//------------------------------
+//一回合的答題秒數
+//------------------------------
+timerDefault = 120;
+
+//------------------------------
+//是否用虛擬數字鍵盤輸入答案
+//true: 使用虛擬鍵盤 false: 隱藏虛擬鍵盤
+//------------------------------
+numberKeyPadEnabled = false;	
+
+//
+//---------------------------------------------------
+//【題庫設定】
+//---------------------------------------------------
+//
+//欄位分隔符號為兩個井字號(##)
+seperator = '##';
+
+//------------------------------
+//多個選項的分隔符號
+//------------------------------
+seperator2 = '~~';
+
+//
+//[題目設定]
+//  一行一題, 
+//  依出題光碟的格式, 欄位左起
+//    第一欄為題幹
+//    第二欄為答案(數字, 選項的第幾個)
+//    第3,4,5,6欄為4個選項，包括對的跟錯的
+//
+//  支援的素材: (不能混合使用)
+//    * 文字: 一般文字, 國字加注音, 分數格式
+//    * 圖片: .png .jpg .gif .svg
+//
+questionLines = function(){/*--這一行請勿更改--
+「用酥皮包著雞蛋內餡烤成的點心」是哪一個語詞？##2##連通橋##蛋塔##吉隆坡##晴天
+剛出爐的（　　）香噴噴的。##2##尼龍繩##蛋塔##樓梯##大樓
+「用尼龍做成的繩子，輕巧又堅固」是哪一個語詞？##2##橋梁##尼龍繩##燈塔##通訊
+我將（　　）捆綁的義賣品拆開分類。##2##代理人##尼龍繩##天橋##長頸鹿
+「天空晴朗、沒有雲雨的天氣」是哪一個語詞？##1##晴天##喜訊##臨時##震驚
+（　　）的時候，我們到公園散步。##3##通訊##阻止##晴天##經濟
+「連接兩棟建築物的橋」是哪一個語詞？##1##連通橋##燈塔##天橋##吉隆坡
+雙峰塔的兩棟大樓之間，有一座（　　）連接。##3##代表##經濟##連通橋##長頸鹿
+「馬來西亞的首都」是哪一個語詞？##3##天橋##喜訊##吉隆坡##京城
+（　　）的雙峰塔是一座雙生大樓。##2##阻止##吉隆坡##橋梁##阻尼器
+「非常吃驚」是哪一個語詞？##3##吉祥##連通橋##震驚##橋梁
+這個意外的消息讓全班都很（　　）。##2##大樓##震驚##代理人##喜訊
+「信件、訊息或信號的傳遞」是哪一個語詞？##2##代理人##通訊##肩頸##尼龍繩
+由於電信（　　）系統受到地震的影響，因此暫時無法通話。##1##通訊##燈塔##肩頸##阻尼器
+「脖子很長、身上有斑紋的動物」是哪一個語詞？##1##長頸鹿##通訊##連通橋##代表
+（　　）伸長脖子吃樹上的葉子。##1##長頸鹿##燈塔##橋梁##樓梯
+「由地球內部變動所引起的地殼位移」是哪一個語詞？##1##地震##長頸鹿##京城##大樓
+研究人員分析（　　）儀器，以獲取（　　）的相關資訊。##3##樓梯##天橋##地震##通訊
+「可以裝東西的器具」是哪一個語詞？##4##橋梁##地震##蛋塔##容器
+露營時，我們帶著裝水的（　　）。##3##經濟##地震##容器##蛋塔
+「高大的樓房」是哪一個語詞？##4##代表##容器##震驚##大樓
+這一棟建築物是經濟部的辦公（　　）。##2##臨時##大樓##代理人##代表
+「上下樓走的階梯」是哪一個語詞？##4##代表##長頸鹿##蛋塔##樓梯
+走（　　）時不可以奔跑。##1##樓梯##阻止##吉隆坡##地震
+「受別人委託，代替他辦事的人」是哪一個語詞？##4##長頸鹿##代表##連通橋##代理人
+爸爸出國時，請叔叔當他的（　　）。##1##代理人##阻止##喜訊##容器
+「象徵某種意思」是哪一個語詞？##4##吉隆坡##代理人##臨時##代表
+不同花朵有不同的花語，例如：紅色康乃馨（　　）母愛。##1##代表##地震##容器##代理人
+「和金錢、生產、消費有關的事」是哪一個語詞？##4##橋梁##喜訊##天橋##經濟
+最近的（　　）不景氣，常聽聞公司或工廠裁員的消息。##4##阻尼器##大樓##樓梯##經濟
+「架在河上或路上方便通行的建築」是哪一個語詞？##4##代表##蛋塔##大樓##橋梁
+這座（　　）是當地居民仰賴的交通要道。##4##代理人##地震##震驚##橋梁
+「架在馬路上方給行人通過的橋」是哪一個語詞？##3##臨時##大樓##天橋##尼龍繩
+警察吹哨阻止行人在（　　）上做危險動作。##4##尼龍繩##蛋塔##地震##天橋
+「令人高興的消息」是哪一個語詞？##3##臨時##長頸鹿##喜訊##燈塔
+姐姐考上大學的（　　）傳來，全家都很開心。##4##吉祥##容器##阻止##喜訊
+「肩膀和脖子」是哪一個語詞？##1##肩頸##大樓##蛋塔##容器
+長時間低頭寫字，讓我（　　）痠痛。##4##天橋##橋梁##尼龍繩##肩頸
+「事情發生的時候；短時間的」是哪一個語詞？##2##橋梁##臨時##樓梯##通訊
+他（　　）有事，不能參加我們的聚會。##4##通訊##吉隆坡##喜訊##臨時
+「裝在高樓裡，用來減少搖晃的裝置」是哪一個語詞？##2##代表##阻尼器##震驚##阻止
+台北一○一大樓裡面安裝了一座（　　），能減少地震與強風造成的搖晃。##4##吉隆坡##蛋塔##肩頸##阻尼器
+「使停止；不讓進行」是哪一個語詞？##2##通訊##阻止##代理人##代表
+科學家們持續研究（　　）冰山快速融化的方法。##3##震驚##長頸鹿##阻止##晴天
+「好運、順利」是哪一個語詞？##3##經濟##阻尼器##吉祥##臨時
+過年時，大家互相說（　　）話。##3##肩頸##阻止##吉祥##臨時
+「建在海邊，夜晚發光指引船隻的高塔」是哪一個語詞？##3##樓梯##容器##燈塔##天橋
+堤防上矗立著一座白色的（　　）。##1##燈塔##晴天##臨時##經濟
+「國家的首都」是哪一個語詞？##2##喜訊##京城##吉祥##臨時
+古時候，許多讀書人到（　　）參加考試。##2##經濟##京城##樓梯##容器
+「比喻同心協力，戰勝困難」是哪一個成語？##2##居高臨下##同舟共濟##震耳欲聾##聚沙成塔
+這場比賽十分驚險，多虧所有球員發揮了（　　）的團隊精神，終於贏得勝利。##2##器宇軒昂##同舟共濟##聚沙成塔##積少成多
+「不論發生何種情況，心意或行動依舊不變」是哪一個成語？##1##風雨無阻##同舟共濟##居高臨下##聚沙成塔
+他每天接送父親到醫院做復健，（　　），數十年如一日。##1##風雨無阻##吉人天相##居高臨下##聚沙成塔
+「比喻積少成多」是哪一個成語？##1##聚沙成塔##器宇軒昂##震耳欲聾##風雨無阻
+就算每天只背五個英文單字，時間久了就有（　　）的功效，必能收穫良多。##3##震耳欲聾##風雨無阻##聚沙成塔##吉人天相
+「吉善的人自有上天的幫助」是哪一個成語？##3##聚沙成塔##震耳欲聾##吉人天相##同舟共濟
+叔叔在森林裡迷了路，幸好遇到熱心的登山客指引方向，果然是（　　）。##3##器宇軒昂##同舟共濟##吉人天相##震耳欲聾
+「形容人的神采奕奕，氣度不凡」是哪一個成語？##3##風雨無阻##居高臨下##器宇軒昂##積少成多
+班長代表學校上臺領獎，表現的大方自然、（　　），讓老師和同學都感到非常自豪。##2##震耳欲聾##器宇軒昂##同舟共濟##聚沙成塔
+「累積少量而成多數」是哪一個成語？##2##震耳欲聾##積少成多##聚沙成塔##同舟共濟
+每天存下一點零用錢，（　　），就能買想要的書。##2##居高臨下##積少成多##器宇軒昂##吉人天相
+「形容聲音很大，幾乎要將耳朵震聾」是哪一個成語？##1##震耳欲聾##風雨無阻##居高臨下##器宇軒昂
+瀑布的水流從高處傾瀉而下，撞擊岩石的聲音（　　），展現了大自然的驚人力量。##1##震耳欲聾##同舟共濟##積少成多##聚沙成塔
+「位在高處，可向下俯視」是哪一個成語？##1##居高臨下##同舟共濟##吉人天相##聚沙成塔
+站在這座陡峭的山頭上，（　　）的看著腳下的雲海，感覺自己好像踩在雲朵上面。##1##居高臨下##震耳欲聾##風雨無阻##器宇軒昂
+「站在這座陡峭的山頭上，居高臨下的看著腳下的雲海，感覺自己好像踩在雲朵上面。」句子中的「居高臨下」是什麼意思？##2##周圍各方##位在高處，可向下俯視。或比喻處於有利的地位##象徵、代替##信件、訊息或信號的傳遞
+下列哪一組詞語不是相似詞？##1##特有／共有##搖晃／搖動##著名／知名##開發／開拓
+「臺灣各地的土產，都有著濃濃的在地□□。」空格中應填入下列何者？##1##特色##特地##特有##特定
+「器重」的「器」是什麼意思？##1##重視、看重##用具的總稱##度量、胸懷##才能、能力
+下列選項中的「震」，何者有「搖動、撼動」的意思？##4##「震」怒##「震」懾##「震」驚##地「震」
+「這個健康手環具有多種□□，除了可以記錄行走的步數，還可以測量心跳。」空格中應填入下列何者？##4##功勞##功夫##功力##功能
+「這次的天文館參觀活動，□□讓我獲得許多天文知識，□對地球有深入的了解。」空格中應填入下列哪一組詞語？##4##儘管，還##雖然，但##不管，都##不但，更
+「他睡前盡量不看手機，想藉此改善睡眠品質。」句中的「改善」和下列哪一個詞語的意思相似？##4##改換##行善##改裝##改進
+「由於電信□□系統受到地震的影響，因此暫時無法通話。」空格中應填入下列何者？##4##偵訊##通過##通道##通訊
+「□□的陽光灑落在金黃色的稻穗上，農夫露出喜悅的笑容。」空格中應填入下列何者？##4##榮耀##誇耀##炫耀##耀眼
+「假如我是超級英雄，我一定會努力打擊犯罪。」句中的「假如」和下列哪一個詞語的意思相似？##4##好像##如何##如此##如果
+「平常要多留意用火安全，才能□□火災發生。」空格中應填入下列何者？##3##閃避##以免##避免##躲避
+下列「　」中的字義，何者前後不同？##3##「阻」止／「阻」隔##容「器」／「器」具##高「樓」／三「樓」##燈「塔」／水「塔」
+下列哪一個詞語的意思是「信件、訊息或信號的傳遞」？##1##通訊##簡訊##問訊##偵訊
+「政府投入可觀的經費建設交通。」句中的「可觀」和下列哪一個詞語的意思相似？##2##歷練##龐大##可行##客觀
+下列「　」中的字義，何者前後相同？##2##「頸」部／瓶「頸」##趨「吉」避凶／凶多「吉」少##同舟共「濟」／「濟」弱扶貧##大「器」晚成／露營「器」具
+「不同花朵有不同的花語，例如：紅色康乃馨□□母愛。」空格中應填入下列何者？##1##代表##代替##現象##特有
+「為期三天的音樂祭活動，吸引來自□□□□的遊客前來觀賞。」空格中應填入下列何者？##3##四分五裂##四海為家##四面八方##四面楚歌
+「最近的□□不景氣，常聽聞公司或工廠裁員的消息。」空格中應填入下列何者？##3##景觀##救濟##經濟##經歷
+「□□我們能虛心接納別人的意見，相信事情就能處理得更好。」空格中應填入下列何者？##2##為了##假如##就算##因為
+「台北一○一大樓的外形有如竹節，層層向上開展是它的□□，已經成為臺北市□□的景觀。」空格中依序應填入下列何者？##2##特色、特地##特色、特有##特別、特色##特有、特色
+下列哪一個詞語的意思和其他不同？##1##功勞##功效##功能##功用
+「今年過年，他們家三『代』同堂決定一起去森林遊樂區健行，享受難得的家族時光。」句子中的「代」是什麼意思？##1##計算輩分的單位##輪流更換##泛指時間##歷史的階段、分期
+「有利的事。」是下列哪一個字的意思？##3##塔##京##吉##尼
+下列哪一個詞語的意思是「高大的樓房」？##3##樓層##樓梯##大樓##騎樓
+「這幾棟剛□□完成的住宅大樓，可以改善市民的居住問題。」空格中應填入下列何者？##2##興致##興建##興奮##興盛
+下列哪一個選項和「阻止」的「阻」意思相同？##1##「阻」擋##路「阻」##天「阻」##險「阻」
+下列哪一個詞語的意思是「由地球內部變動所引起的地殼位移」？##1##地震##震懾##震動##震撼
+下列哪個「臨」的意思和其他不同？##2##蒞「臨」##「臨」別##光「臨」##親「臨」
+根據建築界的長頸鹿一文，台北一○一大樓內部為什麼要安裝阻尼器？##4##阻止地震發生##用來偵測地震##防範遊客跌落##避免地震和強風造成的搖晃
+根據建築界的長頸鹿一文，對於三棟高樓的介紹不包括哪一個項目？##4##外形##功能##特色##設計者
+根據建築界的長頸鹿一文，提到台北一○一大樓的外形有何特色？##4##大樓外形是層層的八角形##大樓底部是三角形##它有全世界最高的天橋##大樓外形像一節一節的竹子
+關於建築界的長頸鹿一文的寫作特色，下列何者錯誤？##4##最後一段的總結和第一段內容互相呼應##是一篇說明文##以假設法開頭##以順敘法敘寫原因、經過、結果
+根據建築界的長頸鹿一文，關於吉隆坡的雙峰塔的說明，下列何者錯誤？##4##建築形狀是八角形##大樓中間有連通橋##是座雙生大樓##跨年時會施放煙火迎接新年
+建築界的長頸鹿一文的主旨為何？##4##介紹不同高樓的參觀方式##介紹不同高樓的興建過程##介紹不同的高樓設計師##介紹不同高樓的特色及影響
+讀完建築界的長頸鹿一文後，可以將標題替換為下列何者？##4##高樓和平房的比較##如何興建一棟高樓？##台北一○一大樓的興建歷史##認識世界的高樓
+建築界的長頸鹿一文中，提到「塔身在白色裡加了一些青色，讓這融入藍天的『晴空塔白』，散發著耀眼的光芒。」關於這段話的敘述，下列何者正確？##3##東京晴空塔與藍天格格不入##東京晴空塔會發出比太陽更耀眼的光芒##東京晴空塔的塔身顏色是特製的顏色##東京晴空塔的塔身是全白色
+根據建築界的長頸鹿一文，東京晴空塔最初興建的目的是什麼？##1##改善城市收訊不良的問題##指引飛機飛行方向##發展觀光產業##改善擁擠的交通
+建築界的長頸鹿一文中，提到台北一○一大樓為了迎接新年會做什麼事？##2##開放民眾入內參觀##舉辦跨年煙火秀##停止營運一整天##舉辦大樓登高賽
+根據建築界的長頸鹿一文，下列何者不是　台北一○一大樓的特色？##2##大樓外層有古錢圖案##它是全世界最高的大樓##大樓內部安裝了一座阻尼器##大樓外形如竹節
+建築界的長頸鹿一文中，作者把「居高臨下」的大樓看成是建築界的「長頸鹿」，其理由為何？##1##「居高臨下」的大樓就像比其他動物高的長頸鹿##大樓都和長頸鹿一樣有四隻腳##大樓內可以容納許多隻長頸鹿##大樓都和真實的長頸鹿一樣高
+建築界的長頸鹿一文中，提到台北一○一大樓的外層有巨大的古錢圖案，代表它是重要的什麼中心？##3##通訊##文化##金融##政治
+建築界的長頸鹿一文中，提到哪一座建築物是雙生大樓，兩棟樓之間有「人字形」連通橋連接？##3##東京晴空塔##東京天空樹##吉隆坡的雙峰塔##台北一○一大樓
+根據建築界的長頸鹿一文，關於東京晴空塔的說明，下列何者錯誤？##2##它是一座電波通訊塔##底部為三角形，往上漸漸轉變為尖形##興建後發展出完整的都市計畫##它又名「東京天空樹」
+建築界的長頸鹿一文中，提到台北一○一大樓的外形有如一節一節的竹子，層層向上開展，代表什麼樣的意義？##2##科技水準節節高升##經濟節節高升##文化節節高升##居住品質節節高升
+根據建築界的長頸鹿一文，下列何者不是三座「長頸鹿」大樓的功能之一？##1##燈塔##商場##金融中心##電波通訊塔
+建築界的長頸鹿一文中，提到「大樓裡面安裝了一座阻尼器，使它能避免地震與強風所造成的搖晃。」從這段話的敘述可以推論臺灣可能具有何種自然特色？##1##經常發生地震災害##降雨不足經常乾旱##四季溫差大##地勢低窪容易淹水
+根據建築界的長頸鹿一文，下列何者是三棟高樓的共同特色？##3##內部都附有大型的購物商場##皆位於臺灣##具有文化特色，成為城市的亮點##建築造型極為普通沒有特色
+建築界的長頸鹿一文中，提到吉隆坡的雙峰塔的連通橋有什麼功能？##3##讓建築更穩固##改善建築收訊不穩定的問題##方便人們往來兩棟大樓##容納更多廠商進駐大樓內
+「他每天接送父親到醫院做復健，□□□□，數十年如一日。」空格中應填入下列何者？##2##同舟共濟##風雨無阻##聚沙成塔##吉人天相
+「就算每天只背五個英文單字，時間久了就有□□□□的功效，必能收穫良多。」空格中應填入下列何者？##1##聚沙成塔##同舟共濟##風雨無阻##器宇軒昂
+「同舟共濟」的意思是指同心協力，戰勝困難。下列哪一個詞語的意思和它相似？##1##同甘共苦##同床異夢##同流合汙##同病相憐
+「叔叔在森林裡迷了路，幸好遇到熱心的登山客指引方向，果然是□□□□。」空格中應填入下列何者？##1##吉人天相##器宇軒昂##風雨無阻##聚沙成塔
+「班長代表學校上臺領獎，表現的大方自然、□□□□，讓老師和同學都感到非常自豪。」空格中應填入下列何者？##3##同舟共濟##風雨無阻##器宇軒昂##聚沙成塔
+「這場比賽十分驚險，多虧所有球員發揮了□□□□的團隊精神，終於贏得勝利。」空格中應填入下列何者？##3##風雨無阻##吉人天相##同舟共濟##聚沙成塔
+「爸爸既然已經答應要帶我去圖書館，就一定會風雨無阻，絕對不會食言。」句子中的「風雨無阻」是什麼意思？##4##吉善的人自有上天的幫助##比喻同心協力，戰勝困難##形容聲音很大，幾乎要將耳朵震聾##不論發生何種情況，心意或行動依舊不變
+「吉人天相」的意思是指吉善的人自有上天的幫助。下列哪一個詞語的意思和它相反？##4##神采飛揚##積少成多##禍福與共##凶多吉少
+「瀑布的水流從高處傾瀉而下，撞擊岩石的聲音□□□□，展現了大自然的驚人力量。」空格中應填入下列何者？##4##器宇軒昂##聚沙成塔##吉人天相##震耳欲聾
+-----*/}.toString().replace(/\r/g,"").slice("function(){/*--這一行請勿更改--".length+1,-9);
+
+
+/******************************************************************
+ * 以下為程式碼, 不要更動
+ ******************************************************************/
+//去掉空的
+getValidValues = function (data) {
+  var values = [];
+  var rePattern = '\\s';
+  if(typeof(seperator)=='string') {
+    rePattern += '|'+seperator;
+  }
+  if(typeof(seperator2)=='string') {
+    rePattern += '|'+seperator2;
+  }
+  var reObj = new RegExp(rePattern, 'g');
+  for(var i=0; i<data.length; i++) {
+    if((data[i].replace(reObj, ''))!='') {
+      values.push(data[i].trim());
+    }
+  }
+  return values;
+};
+//轉換題庫為陣列，並檢查內容
+question_lines = [];
+
+if(!(typeof(questionLines)=='undefined' || questionLines==null)) {
+  var qlines;
+  //一行行分解
+  if (typeof(questionLines) == 'string') {
+    if (typeof(decodeHTML) == 'function') {
+      questionLines = decodeHTML(questionLines); //試著對文字解碼
+    }
+    qlines = questionLines.replace(/\r/g, '\n').split(/\n+/);
+  } else {
+    qlines = questionLines.slice();
+  }
+  qlines = getValidValues(qlines);
+  question_lines = [];
+  //將出題光碟格式轉為三欄式題庫(題目##答案##錯1~~錯2~~錯3)
+  for (var lineIndex = 0; lineIndex < qlines.length; lineIndex++) {
+    var qline = qlines[lineIndex];
+    //以欄位分隔符號將各欄分開
+    var fields = getValidValues(qline.split(seperator));
+    var question = [];
+    var ngArray = [];
+    if (!(fields.length < 4 || isNaN(fields[1]))) {
+      //題幹
+      question.push(fields[0]);
+      //對的答案
+      answerAt = 1 + Number(fields[1]);
+      question.push(fields[answerAt]);
+      //錯的選項
+      for (var fieldIndex = 2; fieldIndex < fields.length; fieldIndex++) {
+        if (fieldIndex !== answerAt) {
+          ngArray.push(fields[fieldIndex]);
+        }
+      }
+      question.push(ngArray.join(seperator2));
+    }
+    question_lines.push(question.join(seperator));
+  }
+  //初始亂數取題的變數
+  delete questionCurrendIndex;
+  delete questionIndexRandom;
+  //console.log(question_lines);
+}
+
+//抽取一題，並製作成遊戲需要的格式(PK系列使用)
+getOneQuestion = function (tools) {
+  //三欄式題庫使用 pk 系列內建的函數來隨選題目
+  return tools.getOneQuestion(question_lines, [seperator, seperator2]);
+};
+
+</script>
+<script>window.ENGINE_SRC = "../engine/html5_fun_embeded.js";
+window.GAME_CFG = {"key":"shark","name":"搶救公主","title":"康軒版國語四上　第八課　建築界的長頸鹿","module":"shark","bg":"#00bbff","kind":"choice","knobs":[{"id":"opts","label":"選項數量","opts":[[2,"2 個"],[3,"3 個"],[4,"4 個"]],"def":4,"hint":"選項越少越簡單（正確答案一定會留著）"},{"id":"questionsToAnswer","v":"questionsToAnswer","label":"要答對幾題才過關","opts":[[5,"5 題"],[10,"10 題"],[15,"15 題"],[20,"20 題"]],"def":10},{"id":"timerDefault","v":"timerDefault","label":"總時間","opts":[[60,"60 秒"],[90,"90 秒"],[120,"120 秒"],[180,"180 秒"],[240,"240 秒"],[300,"300 秒"]],"def":120}],"labels":["蛋塔","蛋塔","尼龍繩","尼龍繩","晴天","晴天","連通橋","連通橋","吉隆坡","吉隆坡","震驚","震驚","通訊","通訊","長頸鹿","長頸鹿","地震","地震","容器","容器","大樓","大樓","樓梯","樓梯","代理人","代理人","代表","代表","經濟","經濟","橋梁","橋梁","天橋","天橋","喜訊","喜訊","肩頸","肩頸","臨時","臨時","阻尼器","阻尼器","阻止","阻止","吉祥","吉祥","燈塔","燈塔","京城","京城","同舟共濟","同舟共濟","風雨無阻","風雨無阻","聚沙成塔","聚沙成塔","吉人天相","吉人天相","器宇軒昂","器宇軒昂","積少成多","積少成多","震耳欲聾","震耳欲聾","居高臨下","居高臨下","位在高處，可向下俯視。或比喻處於有利的地位","特有／共有","特色","重視、看重","地「震」","功能","不但，更","改進","通訊","耀眼","如果","避免","高「樓」／三「樓」","通訊","龐大","趨「吉」避凶／凶多「吉」少","代表","四面八方","經濟","假如","特色、特有","功勞","計算輩分的單位","吉","大樓","興建","「阻」擋","地震","「臨」別","避免地震和強風造成的搖晃","設計者","大樓外形像一節一節的竹子","以順敘法敘寫原因、經過、結果","跨年時會施放煙火迎接新年","介紹不同高樓的特色及影響","認識世界的高樓","東京晴空塔的塔身顏色是特製的顏色","改善城市收訊不良的問題","舉辦跨年煙火秀","它是全世界最高的大樓","「居高臨下」的大樓就像比其他動物高的長頸鹿","金融","吉隆坡的雙峰塔","底部為三角形，往上漸漸轉變為尖形","經濟節節高升","燈塔","經常發生地震災害","具有文化特色，成為城市的亮點","方便人們往來兩棟大樓","風雨無阻","聚沙成塔","同甘共苦","吉人天相","器宇軒昂","同舟共濟","不論發生何種情況，心意或行動依舊不變","凶多吉少","震耳欲聾"],"optVar":"optionsTotal"};</script>
+<script>
+/* 遊戲設定頁（進遊戲前出現）：老師可調選項數、時間、題數、要用哪些語詞。
+ * 由 build.js 內嵌到每個遊戲頁。不改雄老師的遊戲程式，只在啟動前改好這一頁的題庫與設定數字。
+ * 需要頁面上有：#settingSrc（題庫原文）、window.GAME_CFG、window.ENGINE_SRC。 */
+(function () {
+  var CFG = window.GAME_CFG, SRC = document.getElementById('settingSrc').textContent;
+  var KEY = 'wg-setup:' + location.pathname.replace(/[^\/]*$/, '') + CFG.key;
+  var RE = /(questionLines = function\(\)\{\/\*--這一行請勿更改--\n)([\s\S]*?)(\n-----\*\/\})/;
+  var m = SRC.match(RE), body = m ? m[2] : '';
+  var lines = body.split('\n').filter(function (l) { return l.trim() !== ''; });
+
+  // 題目分組：同一個語詞（答案）的題目放一起，勾選時一起開關
+  var groups = [], byLabel = {};
+  if (CFG.kind === 'crossword') {
+    var cur = [];
+    lines.forEach(function (l) {
+      if (/^=====/.test(l)) { if (cur.length) groups.push({ label: cur.map(function (x) { return x.split('##')[0]; }).join('、'), lines: cur.concat([l]) }); cur = []; }
+      else cur.push(l);
+    });
+  } else {
+    lines.forEach(function (l, i) {
+      var lab = (CFG.labels && CFG.labels[i]) || l.split('##')[0];
+      if (!byLabel[lab]) { byLabel[lab] = { label: lab, lines: [] }; groups.push(byLabel[lab]); }
+      byLabel[lab].lines.push(l);
+    });
+  }
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function defaults() {
+    var s = { off: [], knobs: {} };
+    (CFG.knobs || []).forEach(function (k) { s.knobs[k.id] = k.def; });
+    return s;
+  }
+  var st = load() || defaults();
+  (CFG.knobs || []).forEach(function (k) { if (!(k.id in st.knobs)) st.knobs[k.id] = k.def; });
+
+  var css = document.createElement('style');
+  css.textContent = '#setup{position:fixed;inset:0;z-index:99999;overflow:auto;background:#fffaf0;color:#3a2a10;font-family:"PingFang TC","Microsoft JhengHei",sans-serif;padding:16px;box-sizing:border-box}' +
+    '#setup *{box-sizing:border-box}#setup h1{margin:0 0 4px;font-size:clamp(26px,3vw,40px)}#setup .sub{font-size:clamp(16px,1.5vw,20px);color:#7a6440;margin:0 0 14px}' +
+    '#setup .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%}@media(min-width:1000px){#setup .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}' +
+    '#setup .box{background:#fff;border:3px solid #f0c060;border-radius:18px;padding:14px 16px}#setup h2{margin:0 0 10px;font-size:clamp(20px,2vw,28px)}' +
+    '#setup .row{margin:0 0 14px}#setup .row .lab{font-size:clamp(18px,1.7vw,24px);font-weight:700;margin-bottom:6px}#setup .row .hint{font-size:15px;color:#8a7a60;margin-top:4px}' +
+    '#setup .seg{display:flex;flex-wrap:wrap;gap:8px}#setup .seg button,#setup .chip,#setup .tool{font:inherit;font-size:clamp(18px,1.6vw,22px);min-height:48px;padding:6px 16px;border-radius:12px;border:2px solid #e0b060;background:#fff8e6;color:#3a2a10;cursor:pointer}' +
+    '#setup .seg button.on{background:#e07a00;border-color:#e07a00;color:#fff;font-weight:700}' +
+    '#setup .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:8px;max-height:46vh;overflow:auto;padding:2px}' +
+    '#setup .chip{text-align:left;display:flex;align-items:center;gap:8px;word-break:break-all}#setup .chip.off{background:#eee;border-color:#ccc;color:#999;text-decoration:line-through}' +
+    '#setup .chip i{font-style:normal;font-size:15px;color:#8a7a60;margin-left:auto;white-space:nowrap}#setup .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}' +
+    '#setup .count{font-size:clamp(18px,1.6vw,22px);font-weight:700}#setup .warn{color:#c0392b;font-weight:700;font-size:clamp(17px,1.5vw,21px);min-height:1.4em;margin-top:8px}' +
+    '#setup .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}#setup .start{font:inherit;font-size:clamp(26px,2.6vw,36px);font-weight:700;padding:14px 40px;border:0;border-radius:18px;background:#2e9e3e;color:#fff;cursor:pointer;flex:1 1 280px}' +
+    '#setup .start:disabled{background:#aaa;cursor:not-allowed}#setup .reset{font:inherit;font-size:clamp(18px,1.6vw,22px);padding:10px 20px;border-radius:14px;border:2px solid #c9a060;background:#fff;cursor:pointer}' +
+    '#gameBar{position:fixed;left:6px;bottom:6px;z-index:2147483647;display:flex;gap:6px}#gameBar a,#gameBar button{font-size:22px;padding:8px 14px;border-radius:12px;border:0;background:rgba(255,255,255,.85);color:#3a2a10;cursor:pointer;font-family:inherit;text-decoration:none;box-shadow:0 1px 4px #0003}' +
+    '#setup .back{display:inline-block;font-size:clamp(18px,1.6vw,22px);margin:0 0 8px;color:#1f5fa8;text-decoration:none;padding:6px 14px;border:2px solid #9cc0e8;border-radius:12px;background:#fff}';
+  document.head.appendChild(css);
+
+  var root = document.createElement('div'); root.id = 'setup';
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+  function render() {
+    root.innerHTML = '';
+    var back = el('a', 'back', '← 回遊戲選單'); back.href = 'index.html'; root.appendChild(back);
+    root.appendChild(el('h1', null, '⚙️ ' + CFG.name + '　遊戲設定'));
+    root.appendChild(el('p', 'sub', CFG.title + '　｜　調好後按「開始遊戲」。設定會記在這台電腦／平板，下次打開還是一樣。'));
+    var wrap = el('div', 'wrap');
+    // 左：數字設定
+    var left = el('div', 'box'); left.appendChild(el('h2', null, '難易度'));
+    (CFG.knobs || []).forEach(function (k) {
+      var row = el('div', 'row'); row.appendChild(el('div', 'lab', k.label));
+      var seg = el('div', 'seg');
+      k.opts.forEach(function (o) {
+        var b = el('button', st.knobs[k.id] === o[0] ? 'on' : '', o[1]);
+        b.type = 'button';
+        b.onclick = function () { st.knobs[k.id] = o[0]; save(st); render(); };
+        seg.appendChild(b);
+      });
+      row.appendChild(seg); if (k.hint) row.appendChild(el('div', 'hint', k.hint));
+      left.appendChild(row);
+    });
+    if (!(CFG.knobs || []).length) left.appendChild(el('div', 'hint', '這款遊戲沒有可調的數字，可以在右邊減少題目。'));
+    wrap.appendChild(left);
+    // 右：題目／語詞
+    var right = el('div', 'box'); right.appendChild(el('h2', null, CFG.kind === 'crossword' ? '要玩哪幾組' : '要用哪些語詞（按一下可取消）'));
+    var on = groups.filter(function (g) { return st.off.indexOf(g.label) < 0; });
+    var tools = el('div', 'tools');
+    var cnt = el('span', 'count', '已選 ' + on.length + ' / ' + groups.length + (CFG.kind === 'crossword' ? ' 組' : ' 個'));
+    var all = el('button', 'tool', '全選'); all.type = 'button'; all.onclick = function () { st.off = []; save(st); render(); };
+    var none = el('button', 'tool', '全不選'); none.type = 'button'; none.onclick = function () { st.off = groups.map(function (g) { return g.label; }); save(st); render(); };
+    tools.appendChild(cnt); tools.appendChild(all); tools.appendChild(none); right.appendChild(tools);
+    var chips = el('div', 'chips');
+    groups.forEach(function (g) {
+      var off = st.off.indexOf(g.label) >= 0;
+      var c = el('button', 'chip' + (off ? ' off' : '')); c.type = 'button';
+      c.appendChild(document.createTextNode((off ? '☐ ' : '☑ ') + g.label));
+      if (CFG.kind !== 'crossword' && g.lines.length > 1) c.appendChild(el('i', null, g.lines.length + ' 題'));
+      c.onclick = function () { var i = st.off.indexOf(g.label); if (i >= 0) st.off.splice(i, 1); else st.off.push(g.label); save(st); render(); };
+      chips.appendChild(c);
+    });
+    right.appendChild(chips);
+    var warn = el('div', 'warn', problem(on));
+    right.appendChild(warn);
+    wrap.appendChild(right);
+    root.appendChild(wrap);
+    var go = el('div', 'go');
+    var start = el('button', 'start', '▶ 開始遊戲'); start.type = 'button'; start.disabled = !!problem(on);
+    start.onclick = function () { launch(on); };
+    var reset = el('button', 'reset', '↺ 恢復預設'); reset.type = 'button';
+    reset.onclick = function () { st = defaults(); save(st); render(); };
+    go.appendChild(start); go.appendChild(reset); root.appendChild(go);
+  }
+
+  function problem(on) {
+    var n = on.length;
+    if (!n) return '至少要選 1 個。';
+    if (CFG.kind === 'bingo') { var c = st.knobs.optionColTotal, need = c * c - 1; if (n < need) return c + '×' + c + ' 賓果至少要選 ' + need + ' 個語詞（現在 ' + n + ' 個），請多選幾個或改小格數。'; }
+    if (CFG.kind === 'choice' && n < 2) return '至少要選 2 個。';
+    return '';
+  }
+
+  // 每題只留 N 個選項（正確答案一定留著）
+  function trimChoice(l, n) {
+    var f = l.split('##'), q = f[0], ans = f[Number(f[1]) + 1], opts = f.slice(2).filter(function (x) { return x !== ans && x.trim() !== ''; });
+    var keep = opts.slice(0, n - 1), pos = Math.floor(Math.random() * (keep.length + 1));
+    keep.splice(pos, 0, ans);
+    return q + '##' + (pos + 1) + '##' + keep.join('##');
+  }
+  function trimMonster(l, n) {
+    var f = l.split('##'); if (f.length < 3) return l;
+    f[2] = f[2].split('~~').slice(0, Math.max(1, n - 1)).join('~~');
+    return f.join('##');
+  }
+
+  function launch(on) {
+    var keep = [];
+    on.forEach(function (g) { keep = keep.concat(g.lines); });
+    var kn = st.knobs;
+    if (CFG.kind === 'choice' && kn.opts) keep = keep.map(function (l) { return trimChoice(l, kn.opts); });
+    if (CFG.kind === 'monster' && kn.opts) keep = keep.map(function (l) { return trimMonster(l, kn.opts); });
+    var text = m ? SRC.replace(RE, function (a, p1, p2, p3) { return p1 + keep.join('\n') + p3; }) : SRC;
+    var extra = [];
+    (CFG.knobs || []).forEach(function (k) { if (k.v) { var v = kn[k.id]; extra.push(k.v + ' = ' + (typeof v === 'string' ? JSON.stringify(v) : v) + ';'); } });
+    if (CFG.kind === 'choice' && kn.opts && CFG.optVar) extra.push(CFG.optVar + ' = ' + kn.opts + ';');
+    text += '\n' + extra.join('\n') + '\n';
+    root.remove();
+    // 部落格版遊戲（PARTDLE、Stroke Quest）：頁面自己提供 WG_LAUNCH，直接把勾選的題目交給它
+    if (typeof window.WG_LAUNCH === 'function') { window.WG_LAUNCH(keep, kn); addBar(); return; }
+    var s = document.createElement('script'); s.id = 'settingJS'; s.type = 'text/javascript'; s.text = text;
+    document.body.appendChild(s);
+    var j = document.createElement('script'); j.id = 'injectionJS'; j.type = 'text/javascript'; j.charset = 'utf-8';
+    j.setAttribute('modulename', CFG.module); j.setAttribute('autostart', 'true'); j.setAttribute('background', CFG.bg);
+    j.onerror = function () { var l = document.getElementById('loading'); if (l) l.textContent = '找不到遊戲程式，請確認資料夾完整或網路正常後重新整理'; };
+    j.src = window.ENGINE_SRC;
+    document.body.appendChild(j);
+    var ld = document.getElementById('loading'); if (ld) { ld.style.display = 'flex'; setTimeout(function () { ld.remove(); }, 2500); }
+    addBar();
+  }
+
+  function addBar() {
+    var bar = el('div'); bar.id = 'gameBar';
+    var menu = el('a', null, '🏠 遊戲選單'); menu.href = 'index.html'; menu.title = '回到這一課的遊戲選單';
+    var gear = el('button', null, '⚙️ 設定'); gear.type = 'button'; gear.title = '回到遊戲設定';
+    gear.onclick = function () { location.reload(); };
+    bar.appendChild(menu); bar.appendChild(gear);
+    document.body.appendChild(bar);
+  }
+
+  render();
+  document.body.appendChild(root);
+})();
+
+</script>
+</body></html>

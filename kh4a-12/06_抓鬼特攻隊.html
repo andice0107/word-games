@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="referrer" content="no-referrer">
+<title>抓鬼特攻隊｜康軒版國語四上　第十二課　老鞋匠和小精靈</title>
+<style>html,body{margin:0;height:100%;background:#5aa02c;font-family:"PingFang TC","Microsoft JhengHei",sans-serif}
+#loading{position:fixed;inset:0;display:none;align-items:center;justify-content:center;font-size:28px;color:#fff;text-shadow:0 2px 4px #0006}</style>
+</head><body>
+<div id="loading">抓鬼特攻隊 載入中…</div>
+<!-- 題庫原文：按「開始遊戲」後，依設定頁的選擇改好，才變成 id="settingJS" 交給雄老師的遊戲 -->
+<script id="settingSrc" type="text/plain">
+/**
+ * modulename: ghost
+ * template: editor/templates/ghost-q-set-1.js
+ * 教材：康軒版國語四上　第十二課　老鞋匠和小精靈
+ * 產生工具：雄網站遊戲套教材（遊戲程式來自 HTML5 FUN by 顏國雄 gsyan）
+ */
+//=======================================================
+// HTML5 FUN 題庫設定檔 ghost (出題光碟格式)
+//=======================================================
+
+//基本設定
+
+//------------------------------
+//答對時加幾分
+//------------------------------
+scoreToAdd = 10;		
+
+//------------------------------
+//答錯時扣幾分
+//------------------------------
+scoreToMinus = -5;	
+
+//------------------------------
+//選項出現後,停留的秒數
+//------------------------------
+holdTime = 2;
+
+//------------------------------
+//一題或一關必須在幾秒鐘內找到答案
+//複選題需要的時間較長，單選題可設短一點
+//------------------------------
+timerStartSeconds = 30;
+
+//------------------------------
+//Google TTS 文字轉語音的設定
+//------------------------------
+//念[題目]時用的語言代碼:  'en-US' 'zh-TW'
+//------------------------------
+tts_language = 'zh-TW';
+
+//語音的速度 0 ~ 1 (可用小數)
+tts_speed = 0.75;  
+
+//------------------------------
+//題幹是文字題時，是否用 TTS 念出文字
+//  true :念出文字   false :不使用此功能
+//------------------------------
+question_text_speaking_enabled = false;
+
+//------------------------------
+//念[答案]時，使用的 TTS 語言代碼
+//語言代碼:  'en-US' 'zh-TW'
+//------------------------------
+tts_language_of_answer = 'en-US';
+
+//------------------------------
+//答案是文字題時，是否用 TTS 念出文字
+//  true :念出文字   false :不使用此功能
+//------------------------------
+answer_text_speaking_enabled = false;
+
+//
+//---------------------------------------------------
+//【題庫設定】
+//---------------------------------------------------
+//
+//欄位分隔符號為兩個井字號(##)
+seperator = '##';
+
+//------------------------------
+//多個選項的分隔符號
+//------------------------------
+seperator2 = '~~';
+
+//
+//[題目設定]
+//  一行一題, 
+//  依出題光碟的格式, 欄位左起
+//    第一欄為題幹
+//    第二欄為答案(數字, 選項的第幾個)
+//    第3,4,5,6欄為4個選項，包括對的跟錯的
+//
+questionLines = function(){/*--這一行請勿更改--
+「能夠設定時間，使其發出聲響提醒人的時鐘」是哪一個語詞？##2##內心##鬧鐘##買賣##鐵鎚
+（　　）每天六點作響，叫醒我們起床上學。##2##夫妻##鬧鐘##耐心##機靈
+「買進和賣出的生意」是哪一個語詞？##2##妻子##買賣##國內##夫妻
+他到城裡做一點小（　　），生活越過越好。##2##小精靈##買賣##夫妻##賣貨
+「用鐵做成、用來敲打東西的工具」是哪一個語詞？##1##鐵鎚##舞蹈##燈謎##夫妻
+圖片中拿著（　　）的小精靈是故事裡的主角。##3##耐心##敲鼓##鐵鎚##國內
+「丈夫和妻子」是哪一個語詞？##1##夫妻##耐心##買賣##鐵鎚
+這對（　　）十分勤奮，一個用皮革製作手工皮包，一個拿到市場販賣。##3##機靈##謎團##夫妻##燈謎
+「用鼓棒打鼓」是哪一個語詞？##3##妻子##賣貨##敲鼓##敲打
+廟會時，有人在前面（　　），好熱鬧。##2##機靈##敲鼓##鐵鎚##鐘聲
+「用東西打」是哪一個語詞？##3##鐵鎚##舞蹈##敲打##耐心
+爺爺用鐵鎚（　　）牆面，想要釘個釘子掛時鐘。##2##耐心##敲打##鐘聲##國內
+「兩倍」是哪一個語詞？##2##鬧鐘##雙倍##鐘聲##鐵鎚
+只要多練習，就能得到（　　）的進步。##1##雙倍##皮革##鐵鎚##夫妻
+「寫在燈籠上讓人猜的謎語」是哪一個語詞？##1##燈謎##國內##謎團##耐心
+遠處傳來一聲敲鑼聲，原來是猜（　　）的活動開始了。##1##燈謎##機靈##夫妻##鐘聲
+「男子的配偶，太太」是哪一個語詞？##1##妻子##鬧鐘##燈謎##賣貨
+企業家把他的成就歸功給刻苦耐勞的（　　）。##3##機靈##敲打##妻子##敲鼓
+「心裡面」是哪一個語詞？##4##燈謎##耐心##鬧鐘##內心
+看著病倒的妻子，林叔叔（　　）十分不捨。##3##敲鼓##買賣##內心##謎團
+「童話裡身材小小、有魔法的人物」是哪一個語詞？##4##機靈##國內##敲打##小精靈
+圖片中拿著鐵鎚的（　　）是故事裡的主角。##2##敲打##小精靈##賣貨##敲鼓
+「隨著音樂跳舞的表演」是哪一個語詞？##4##機靈##國內##夫妻##舞蹈
+這次的（　　）比賽有許多強勁的對手，讓我非常緊張。##1##舞蹈##敲打##國內##鐵鎚
+「心情平和而不厭煩、急躁」是哪一個語詞？##4##小精靈##敲打##舞蹈##耐心
+想要在各方面獲得成就，必須要有足夠的（　　）和毅力。##1##耐心##國內##雙倍##皮革
+「把貨物賣出去」是哪一個語詞？##4##內心##敲打##國內##賣貨
+老闆一早就在市場（　　）。##1##賣貨##謎團##舞蹈##夫妻
+「加工處理過的動物皮」是哪一個語詞？##4##小精靈##舞蹈##夫妻##皮革
+這個工匠心靈手巧，利用（　　）做出各式各樣的皮件。##4##謎團##耐心##鐵鎚##皮革
+「敲鐘發出的聲音」是哪一個語詞？##4##機靈##皮革##謎團##鐘聲
+遠方傳來新年的（　　），讓人心裡燃起了一股新希望。##4##謎團##國內##鬧鐘##鐘聲
+「比喻事物隱晦不清，讓人難以明白、理解」是哪一個語詞？##3##敲鼓##妻子##謎團##鬧鐘
+埃及人如何建造宏偉的金字塔，至今仍然是一個（　　）。##4##夫妻##鬧鐘##鐵鎚##謎團
+「國家的境內」是哪一個語詞？##3##夫妻##敲打##國內##妻子
+暑假我們打算在（　　）旅行。##4##內心##皮革##謎團##國內
+「聰明、反應快」是哪一個語詞？##1##機靈##舞蹈##鐵鎚##國內
+姐姐聰明（　　），做事常常事半功倍。##4##鐘聲##國內##耐心##機靈
+「遵守禮法，不踰越法度」是哪一個成語？##2##旁敲側擊##循規蹈矩##嘖嘖稱奇##手舞足蹈
+爸爸常教導我做人要（　　），不能為了貪圖方便而違反交通規則。##4##手舞足蹈##福至心靈##嘖嘖稱奇##循規蹈矩
+「形容運氣來時，心思突然變得靈敏起來」是哪一個成語？##2##循規蹈矩##福至心靈##勇氣倍增##吃苦耐勞
+正當大家為了校慶海報的主題發愁時，班長（　　），想到一個好點子。##4##吃苦耐勞##洗心革面##手舞足蹈##福至心靈
+「說話或寫文章不從正面直接說，而是用從旁比喻或暗示來表達」是哪一個成語？##2##吃苦耐勞##旁敲側擊##事半功倍##勇氣倍增
+經過哥哥（　　）的打聽後，事情的來龍去脈總算弄清楚了。##3##福至心靈##手舞足蹈##旁敲側擊##蹦蹦跳跳
+「比喻徹底悔悟，改過遷善」是哪一個成語？##3##蹦蹦跳跳##事半功倍##洗心革面##勇氣倍增
+經過這次教訓，他發誓要（　　），再也不隨便說謊欺騙身邊的人了。##3##旁敲側擊##福至心靈##洗心革面##手舞足蹈
+「心中非常滿足」是哪一個成語？##3##嘖嘖稱奇##洗心革面##心滿意足##手舞足蹈
+妹妹抱著心愛的絨毛玩偶，（　　）的進入夢鄉。##1##心滿意足##循規蹈矩##蹦蹦跳跳##旁敲側擊
+「形容費力少而收效大」是哪一個成語？##2##嘖嘖稱奇##事半功倍##福至心靈##手舞足蹈
+自從使用自動化設備後，工廠裡的生產收到了（　　）的效果。##2##心滿意足##事半功倍##福至心靈##蹦蹦跳跳
+「手、腳舞動跳躍，形容非常高興」是哪一個成語？##2##吃苦耐勞##手舞足蹈##微不足道##心滿意足
+當逃脫密室的那一剎那，大家都（　　），感到很有成就感。##2##吃苦耐勞##手舞足蹈##心滿意足##勇氣倍增
+「對事物的奇妙讚嘆不已」是哪一個成語？##1##嘖嘖稱奇##循規蹈矩##手舞足蹈##旁敲側擊
+這個古老的大鐘設計精細，令人（　　）。##1##嘖嘖稱奇##洗心革面##蹦蹦跳跳##事半功倍
+「一跳一跳的，形容活潑開心」是哪一個成語？##1##蹦蹦跳跳##循規蹈矩##吃苦耐勞##勇氣倍增
+妹妹換上新買的洋裝，開心的在鏡子前（　　）。##3##微不足道##心滿意足##蹦蹦跳跳##旁敲側擊
+「能忍受辛苦和勞累」是哪一個成語？##3##微不足道##事半功倍##吃苦耐勞##勇氣倍增
+老鞋匠（　　），每天認真做鞋子。##3##嘖嘖稱奇##洗心革面##吃苦耐勞##蹦蹦跳跳
+「非常小，不值得一提」是哪一個成語？##3##勇氣倍增##洗心革面##微不足道##旁敲側擊
+這只是（　　）的小事，你不用放在心上。##2##蹦蹦跳跳##微不足道##手舞足蹈##吃苦耐勞
+「勇氣增加了好幾倍」是哪一個成語？##2##微不足道##勇氣倍增##吃苦耐勞##洗心革面
+聽到大家的加油聲，我（　　）。##2##手舞足蹈##勇氣倍增##微不足道##心滿意足
+下列選項中的「靈」，何者有「機敏、不呆滯」的意思？##2##「靈」魂##機「靈」##「靈」驗##神「靈」
+「贏得冠軍的隊員開心得□□□□，激動不已。」空格中應填入哪個詞語？##1##手舞足蹈##循規蹈矩##舉手投足##手忙腳亂
+下列哪一個情境不能用「嘖嘖稱奇」來形容？##1##一群人聊天說笑##幼小的孩子就能把唐詩三百首倒背如流##看了神奇的魔術表演##博物館裡栩栩如生的雕刻
+「時鐘□□□□的響，提醒我們要珍惜光陰。」空格中應該填入哪個摹聲詞？##1##滴答滴答##嘰哩呱啦##吱吱喳喳##叮叮噹噹
+下列哪個「革」的意思和其他不同？##4##改「革」##洗心「革」面##「革」新##皮「革」
+「小朋友一看到彈跳床，禁不住□心的喜悅，馬上在上面□□跳跳。」空格中依序應填入哪些字？##4##肉、崩崩##內、繃繃##穴、朋朋##內、蹦蹦
+下列哪一個詞語的意思是「心情平和而不厭煩、急躁」？##4##灰心##恆心##愛心##耐心
+「埃及人如何建造宏偉的金字塔，至今仍然是一個□□。」空格中應填入哪個哪個詞語？##4##謎底##答案##陰影##謎團
+「林叔叔看著病倒的□子，□心十分不捨。」空格中依序應填入哪些字？##4##淒、穴##棲、內##妻、肉##妻、內
+下列哪組詞語的關係和「妻子／老婆」相同？##4##雙倍／減半##內心／外表##答案／謎團##販賣／銷售
+下列句子中的摹聲詞，何者使用錯誤？##4##「撲通」一聲，一隻青蛙跳下水##時間「滴答滴答」，一分一秒往前走##麻雀在樹上「吱吱喳喳」叫個不停##我們幾個好朋友一見面就「嘖嘖稱奇」的說個不停
+「奶奶一針一線，耐心的為我織毛衣。」句中的「耐心」和哪個詞語的意思相反？##3##害怕##毅力##厭煩##愛心
+下列哪個「賣」的意思和其他不同？##3##「賣」花##買「賣」##「賣」弄##「賣」貨
+「中了特獎的男子高興得手舞足蹈。」句中「足」的意思為何？##1##腳##值得##富裕##整整的、完全的
+「麵包店師傅的技術□□□□，顧客都慕名而來。」空格中應填入哪個詞語？##2##不絕於耳##遠近知名##半生不熟##惡名昭彰
+下列哪一個詞語的意思是「名聲響亮、眾人皆知」？##2##源遠流長##遠近知名##名副其實##沒沒無聞
+下列哪組詞語的關係和「嘖嘖稱奇／平淡無奇」相同？##1##手舞足蹈／悶悶不樂##內心／心裡##耐心／耐性##鐘聲／鐘響
+「□□不明就裡的猜想，不如設法找出真相。」空格中適合填入哪個詞語？##3##即時##馬上##與其##立刻
+「師傅做鐵□的傳統技藝讓人□□稱奇。」空格中依序應填入哪些字？##3##追、簀簀##槌、漬漬##鎚、嘖嘖##鎚、責責
+「□□他身體不舒服，因此今天在家休息。」空格中應填入哪個詞語？##2##既然##由於##雖然##但是
+「手舞足蹈」是形容非常高興喜悅的樣子。下列哪個詞語和它的意思相反？##2##歡欣鼓舞##悶悶不樂##歡天喜地##喜出望外
+「他常常和妻子一起到公園散步。」句中的「妻子」可以替換成哪個詞語？##1##太太##朋友##兒子##弟子
+「媽媽整理櫥櫃時，竟然發現遺失很久的手錶，讓她□□□□。」空格中應填入哪個詞語？##1##喜出望外##喜怒無常##悲喜交加##皆大歡喜
+「已經晚上十點□了，請不要□打牆壁，以免引起鄰居的抗議。」空格中依序應填入哪些字？##3##中、橇##鍾、敲##鐘、敲##鐘、悄
+「這雙皮□製作的靴子非常□穿，受到消費者的喜愛。」空格中依序應填入哪些字？##3##堇、封##勒、耐##革、耐##革、奈
+「謎團」是什麼意思？##2##答案##比喻事物隱晦不清，讓人難以明白、理解##圓形的物體##有組織的一群人，可以一起運作或活動
+下列哪個「耐」的意思和其他不同？##1##「耐」用##「耐」心##忍「耐」##吃苦「耐」勞
+「放假時，我們□□到山中健行，□□去海邊玩。」空格中應填入哪組關聯詞？##1##不是，就是##雖然，卻是##只要，就會##如果，就是
+「精□到底存不存在，對人類來說一直是個□。」空格中依序應填入哪些字？##2##鈴、謎##靈、謎##靈、迷##玲、咪
+「嘖嘖稱奇」是什麼意思？##4##說大話，把事實誇張的描述##一時興起而產生的奇妙想法##物體碰撞或摩擦發出的聲音##對事物的奇妙讚嘆不已
+「這種奇怪的打扮為什麼大受歡迎？我實在是□□□□。」空格中應該填入哪個詞語？##4##百看不厭##胡思亂想##嘖嘖稱好##百思不解
+「□□他跟往常一樣認真工作，製鞋的速度□大不如前。」空格中應填入哪組關聯詞？##4##既然，就##只有，才##不僅，還##雖然，卻
+「店裡擺滿各式各樣的鞋子。」句中的「各式各樣」不能替換成哪個詞語？##4##形形色色##許許多多##林林總總##各行各業
+「遠方傳來新年的□□，讓人心裡燃起了一股新希望。」空格中應該填入哪個詞語？##4##鬧鐘##鐘頭##鍾愛##鐘聲
+根據老鞋匠和小精靈一課，小精靈有什麼能力？##4##可以表演吸引顧客上門##可以變出金銀財寶##可以完成任何願望##可以用皮革製成鞋子
+老鞋匠和小精靈一課中，小精靈發現沒有皮革，反而有適合他們穿的衣物時，心情出現什麼樣的變化？##4##高興→生氣##放鬆→不安##難過→絕望##擔心→開心
+老鞋匠和小精靈一課中，提到老鞋匠年輕時鞋店的生意很好，下列哪一個不是原因？##3##鞋子製作的很精美##妻子招呼客人很親切##小精靈暗中幫忙##鞋匠的技術遠近知名
+老鞋匠和小精靈的內容是屬於什麼類型的故事？##1##奇幻故事##冒險故事##歷史故事##真實故事
+老鞋匠和小精靈一課中，小精靈以什麼身分出現在鞋匠家裡？##2##乞討者##助人者##掠奪者##侵占者
+根據老鞋匠和小精靈一課，下列有關小精靈的敘述，何者正確？##2##他們只會在白天出現##他們很樂於助人##他們只會玩樂##他們身材很高大
+老鞋匠和小精靈一課中，沒有出現哪一個角色？##1##巫婆##老鞋匠##精靈##老鞋匠的妻子
+老鞋匠和小精靈一課中，提到老鞋匠的妻子是一個什麼樣的人？##3##好吃懶做的人##會魔法的人##懂得感恩的人##貪心的人
+讀完老鞋匠和小精靈一課後，可以將標題替換為下列何者？##3##格林童話選：青蛙王子##賣不出去的皮鞋##善意的循環##如何製作一雙皮鞋
+老鞋匠和小精靈一課中，老鞋匠夫婦半夜躲起來後發生什麼事？##2##皮革被貓咪叼出店裡##有小精靈在幫忙製鞋##附近鄰居來協助製鞋##有小偷闖入偷走皮革
+老鞋匠和小精靈一課中，主角從事什麼行業？##2##鐵匠##鞋匠##花匠##木匠
+老鞋匠和小精靈一課主要告訴我們什麼道理？##1##懂得感恩與回饋##小精靈可以幫忙解決所有問題##遇到危機要冷靜處理##凡事要預留後路
+老鞋匠和小精靈一課主要在描寫什麼方面的故事？##1##互助感恩##學校生活##冒險旅程##家人情感
+根據老鞋匠和小精靈一課，為什麼老鞋匠會嘆氣？##3##不會做小衣服和小鞋子##鞋子太多賣不完##賣了鞋只夠買食物，無法再買皮革製作鞋子##技術不好，鞋子賣不出去
+老鞋匠和小精靈一課中，老鞋匠夫婦看到小精靈蹦蹦跳跳的模樣，為什麼會感到幸福與喜悅？##3##他們很喜歡小孩子，看到小精靈很開心##代表小衣服和小鞋子製作得很好##他們感謝的心意已經傳達給小精靈了##小精靈答應繼續幫鞋匠製作鞋子
+「正當大家為了校慶海報的主題發愁時，班長□□□□，想到一個好點子。」空格中應填入下列何者？##2##循規蹈矩##福至心靈##旁敲側擊##洗心革面
+下列哪一個詞語的意思是「心中非常滿足」？##1##心滿意足##事半功倍##循規蹈矩##旁敲側擊
+下列哪一個詞語的意思是「說話或寫文章不從正面直接說，而是用從旁比喻或暗示來表達」？##1##旁敲側擊##福至心靈##循規蹈矩##洗心革面
+「妹妹抱著心愛的絨毛玩偶，□□□□的進入夢鄉。」空格中應填入下列何者？##1##心滿意足##刻骨銘心##福至心靈##循規蹈矩
+「經過哥哥□□□□的打聽後，事情的來龍去脈總算弄清楚了。」空格中應填入下列何者？##3##心滿意足##洗心革面##旁敲側擊##福至心靈
+「循規蹈矩」是遵守禮法，不踰越法度。下列哪個詞語和它的意思相近？##3##心滿意足##福至心靈##安分守己##洗心革面
+「經過這次教訓，他發誓要□□□□，再也不隨便說謊欺騙身邊的人了。」空格中應填入下列何者？##4##事半功倍##心滿意足##福至心靈##洗心革面
+「自從使用自動化設備後，工廠裡的生產收到了□□□□的效果。」空格中應填入下列何者？##4##旁敲側擊##洗心革面##福至心靈##事半功倍
+下列哪一個詞語的意思是「形容運氣來時，心思突然變得靈敏起來」？##4##心滿意足##洗心革面##事半功倍##福至心靈
+「爸爸常教導我做人要□□□□，不能為了貪圖方便而違反交通規則。」空格中應填入下列何者？##4##旁敲側擊##心滿意足##事半功倍##循規蹈矩
+-----*/}.toString().replace(/\r/g,"").slice("function(){/*--這一行請勿更改--".length+1,-9);
+
+
+/******************************************************************
+ * 以下為程式碼, 不要更動
+ ******************************************************************/
+//去掉空的
+getValidValues = function (data) {
+  var values = [];
+  var rePattern = '\\s';
+  if(typeof(seperator)=='string') {
+    rePattern += '|'+seperator;
+  }
+  if(typeof(seperator2)=='string') {
+    rePattern += '|'+seperator2;
+  }
+  var reObj = new RegExp(rePattern, 'g');
+  for(var i=0; i<data.length; i++) {
+    if((data[i].replace(reObj, ''))!='') {
+      values.push(data[i].trim());
+    }
+  }
+  return values;
+};
+//轉換題庫為陣列，並檢查內容
+question_lines = [];
+
+if(!(typeof(questionLines)=='undefined' || questionLines==null)) {
+  var qlines;
+  //一行行分解
+  if (typeof(questionLines) == 'string') {
+    if (typeof(decodeHTML) == 'function') {
+      questionLines = decodeHTML(questionLines); //試著對文字解碼
+    }
+    qlines = questionLines.replace(/\r/g, '\n').split(/\n+/);
+  } else {
+    qlines = questionLines.slice();
+  }
+  qlines = getValidValues(qlines);
+  question_lines = [];
+  //將出題光碟格式轉為三欄式題庫(題目##答案##錯1~~錯2~~錯3)
+  for (var lineIndex = 0; lineIndex < qlines.length; lineIndex++) {
+    var qline = qlines[lineIndex];
+    //以欄位分隔符號將各欄分開
+    var fields = getValidValues(qline.split(seperator));
+    var question = [];
+    var ngArray = [];
+    if (!(fields.length < 4 || isNaN(fields[1]))) {
+      //題幹
+      question.push(fields[0]);
+      //對的答案
+      answerAt = 1 + Number(fields[1]);
+      question.push(fields[answerAt]);
+      //錯的選項
+      for (var fieldIndex = 2; fieldIndex < fields.length; fieldIndex++) {
+        if (fieldIndex !== answerAt) {
+          ngArray.push(fields[fieldIndex]);
+        }
+      }
+      question.push(ngArray.join(seperator2));
+    }
+    question_lines.push(question.join(seperator));
+  }
+  //初始亂數取題的變數
+  delete questionCurrendIndex;
+  delete questionIndexRandom;
+  //console.log(question_lines);
+}
+
+//抽取一題，並製作成遊戲需要的格式(PK系列使用)
+getOneQuestion = function (tools) {
+  //三欄式題庫使用 pk 系列內建的函數來隨選題目
+  return tools.getOneQuestion(question_lines, [seperator, seperator2]);
+};
+
+
+</script>
+<script>window.ENGINE_SRC = "../engine/html5_fun_embeded.js";
+window.GAME_CFG = {"key":"ghost","name":"抓鬼特攻隊","title":"康軒版國語四上　第十二課　老鞋匠和小精靈","module":"ghost","bg":"#5aa02c","kind":"choice","knobs":[{"id":"opts","label":"選項數量","opts":[[2,"2 個"],[3,"3 個"],[4,"4 個"]],"def":4,"hint":"選項越少越簡單（正確答案一定會留著）"},{"id":"timerStartSeconds","v":"timerStartSeconds","label":"每關時間","opts":[[20,"20 秒"],[30,"30 秒"],[45,"45 秒"],[60,"60 秒"],[90,"90 秒"],[120,"120 秒"]],"def":30},{"id":"holdTime","v":"holdTime","label":"鬼出現多久","opts":[[1,"1 秒"],[2,"2 秒"],[3,"3 秒"],[4,"4 秒"],[5,"5 秒"]],"def":2,"hint":"秒數越多越容易打到"}],"labels":["鬧鐘","鬧鐘","買賣","買賣","鐵鎚","鐵鎚","夫妻","夫妻","敲鼓","敲鼓","敲打","敲打","雙倍","雙倍","燈謎","燈謎","妻子","妻子","內心","內心","小精靈","小精靈","舞蹈","舞蹈","耐心","耐心","賣貨","賣貨","皮革","皮革","鐘聲","鐘聲","謎團","謎團","國內","國內","機靈","機靈","循規蹈矩","循規蹈矩","福至心靈","福至心靈","旁敲側擊","旁敲側擊","洗心革面","洗心革面","心滿意足","心滿意足","事半功倍","事半功倍","手舞足蹈","手舞足蹈","嘖嘖稱奇","嘖嘖稱奇","蹦蹦跳跳","蹦蹦跳跳","吃苦耐勞","吃苦耐勞","微不足道","微不足道","勇氣倍增","勇氣倍增","機「靈」","手舞足蹈","一群人聊天說笑","滴答滴答","皮「革」","內、蹦蹦","耐心","謎團","妻、內","販賣／銷售","我們幾個好朋友一見面就「嘖嘖稱奇」的說個不停","厭煩","「賣」弄","腳","遠近知名","遠近知名","手舞足蹈／悶悶不樂","與其","鎚、嘖嘖","由於","悶悶不樂","太太","喜出望外","鐘、敲","革、耐","比喻事物隱晦不清，讓人難以明白、理解","「耐」用","不是，就是","靈、謎","對事物的奇妙讚嘆不已","百思不解","雖然，卻","各行各業","鐘聲","可以用皮革製成鞋子","擔心→開心","小精靈暗中幫忙","奇幻故事","助人者","他們很樂於助人","巫婆","懂得感恩的人","善意的循環","有小精靈在幫忙製鞋","鞋匠","懂得感恩與回饋","互助感恩","賣了鞋只夠買食物，無法再買皮革製作鞋子","他們感謝的心意已經傳達給小精靈了","福至心靈","心滿意足","旁敲側擊","心滿意足","旁敲側擊","安分守己","洗心革面","事半功倍","福至心靈","循規蹈矩"],"optVar":""};</script>
+<script>
+/* 遊戲設定頁（進遊戲前出現）：老師可調選項數、時間、題數、要用哪些語詞。
+ * 由 build.js 內嵌到每個遊戲頁。不改雄老師的遊戲程式，只在啟動前改好這一頁的題庫與設定數字。
+ * 需要頁面上有：#settingSrc（題庫原文）、window.GAME_CFG、window.ENGINE_SRC。 */
+(function () {
+  var CFG = window.GAME_CFG, SRC = document.getElementById('settingSrc').textContent;
+  var KEY = 'wg-setup:' + location.pathname.replace(/[^\/]*$/, '') + CFG.key;
+  var RE = /(questionLines = function\(\)\{\/\*--這一行請勿更改--\n)([\s\S]*?)(\n-----\*\/\})/;
+  var m = SRC.match(RE), body = m ? m[2] : '';
+  var lines = body.split('\n').filter(function (l) { return l.trim() !== ''; });
+
+  // 題目分組：同一個語詞（答案）的題目放一起，勾選時一起開關
+  var groups = [], byLabel = {};
+  if (CFG.kind === 'crossword') {
+    var cur = [];
+    lines.forEach(function (l) {
+      if (/^=====/.test(l)) { if (cur.length) groups.push({ label: cur.map(function (x) { return x.split('##')[0]; }).join('、'), lines: cur.concat([l]) }); cur = []; }
+      else cur.push(l);
+    });
+  } else {
+    lines.forEach(function (l, i) {
+      var lab = (CFG.labels && CFG.labels[i]) || l.split('##')[0];
+      if (!byLabel[lab]) { byLabel[lab] = { label: lab, lines: [] }; groups.push(byLabel[lab]); }
+      byLabel[lab].lines.push(l);
+    });
+  }
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function defaults() {
+    var s = { off: [], knobs: {} };
+    (CFG.knobs || []).forEach(function (k) { s.knobs[k.id] = k.def; });
+    return s;
+  }
+  var st = load() || defaults();
+  (CFG.knobs || []).forEach(function (k) { if (!(k.id in st.knobs)) st.knobs[k.id] = k.def; });
+
+  var css = document.createElement('style');
+  css.textContent = '#setup{position:fixed;inset:0;z-index:99999;overflow:auto;background:#fffaf0;color:#3a2a10;font-family:"PingFang TC","Microsoft JhengHei",sans-serif;padding:16px;box-sizing:border-box}' +
+    '#setup *{box-sizing:border-box}#setup h1{margin:0 0 4px;font-size:clamp(26px,3vw,40px)}#setup .sub{font-size:clamp(16px,1.5vw,20px);color:#7a6440;margin:0 0 14px}' +
+    '#setup .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%}@media(min-width:1000px){#setup .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}' +
+    '#setup .box{background:#fff;border:3px solid #f0c060;border-radius:18px;padding:14px 16px}#setup h2{margin:0 0 10px;font-size:clamp(20px,2vw,28px)}' +
+    '#setup .row{margin:0 0 14px}#setup .row .lab{font-size:clamp(18px,1.7vw,24px);font-weight:700;margin-bottom:6px}#setup .row .hint{font-size:15px;color:#8a7a60;margin-top:4px}' +
+    '#setup .seg{display:flex;flex-wrap:wrap;gap:8px}#setup .seg button,#setup .chip,#setup .tool{font:inherit;font-size:clamp(18px,1.6vw,22px);min-height:48px;padding:6px 16px;border-radius:12px;border:2px solid #e0b060;background:#fff8e6;color:#3a2a10;cursor:pointer}' +
+    '#setup .seg button.on{background:#e07a00;border-color:#e07a00;color:#fff;font-weight:700}' +
+    '#setup .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:8px;max-height:46vh;overflow:auto;padding:2px}' +
+    '#setup .chip{text-align:left;display:flex;align-items:center;gap:8px;word-break:break-all}#setup .chip.off{background:#eee;border-color:#ccc;color:#999;text-decoration:line-through}' +
+    '#setup .chip i{font-style:normal;font-size:15px;color:#8a7a60;margin-left:auto;white-space:nowrap}#setup .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}' +
+    '#setup .count{font-size:clamp(18px,1.6vw,22px);font-weight:700}#setup .warn{color:#c0392b;font-weight:700;font-size:clamp(17px,1.5vw,21px);min-height:1.4em;margin-top:8px}' +
+    '#setup .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}#setup .start{font:inherit;font-size:clamp(26px,2.6vw,36px);font-weight:700;padding:14px 40px;border:0;border-radius:18px;background:#2e9e3e;color:#fff;cursor:pointer;flex:1 1 280px}' +
+    '#setup .start:disabled{background:#aaa;cursor:not-allowed}#setup .reset{font:inherit;font-size:clamp(18px,1.6vw,22px);padding:10px 20px;border-radius:14px;border:2px solid #c9a060;background:#fff;cursor:pointer}' +
+    '#gameBar{position:fixed;left:6px;bottom:6px;z-index:2147483647;display:flex;gap:6px}#gameBar a,#gameBar button{font-size:22px;padding:8px 14px;border-radius:12px;border:0;background:rgba(255,255,255,.85);color:#3a2a10;cursor:pointer;font-family:inherit;text-decoration:none;box-shadow:0 1px 4px #0003}' +
+    '#setup .back{display:inline-block;font-size:clamp(18px,1.6vw,22px);margin:0 0 8px;color:#1f5fa8;text-decoration:none;padding:6px 14px;border:2px solid #9cc0e8;border-radius:12px;background:#fff}';
+  document.head.appendChild(css);
+
+  var root = document.createElement('div'); root.id = 'setup';
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+  function render() {
+    root.innerHTML = '';
+    var back = el('a', 'back', '← 回遊戲選單'); back.href = 'index.html'; root.appendChild(back);
+    root.appendChild(el('h1', null, '⚙️ ' + CFG.name + '　遊戲設定'));
+    root.appendChild(el('p', 'sub', CFG.title + '　｜　調好後按「開始遊戲」。設定會記在這台電腦／平板，下次打開還是一樣。'));
+    var wrap = el('div', 'wrap');
+    // 左：數字設定
+    var left = el('div', 'box'); left.appendChild(el('h2', null, '難易度'));
+    (CFG.knobs || []).forEach(function (k) {
+      var row = el('div', 'row'); row.appendChild(el('div', 'lab', k.label));
+      var seg = el('div', 'seg');
+      k.opts.forEach(function (o) {
+        var b = el('button', st.knobs[k.id] === o[0] ? 'on' : '', o[1]);
+        b.type = 'button';
+        b.onclick = function () { st.knobs[k.id] = o[0]; save(st); render(); };
+        seg.appendChild(b);
+      });
+      row.appendChild(seg); if (k.hint) row.appendChild(el('div', 'hint', k.hint));
+      left.appendChild(row);
+    });
+    if (!(CFG.knobs || []).length) left.appendChild(el('div', 'hint', '這款遊戲沒有可調的數字，可以在右邊減少題目。'));
+    wrap.appendChild(left);
+    // 右：題目／語詞
+    var right = el('div', 'box'); right.appendChild(el('h2', null, CFG.kind === 'crossword' ? '要玩哪幾組' : '要用哪些語詞（按一下可取消）'));
+    var on = groups.filter(function (g) { return st.off.indexOf(g.label) < 0; });
+    var tools = el('div', 'tools');
+    var cnt = el('span', 'count', '已選 ' + on.length + ' / ' + groups.length + (CFG.kind === 'crossword' ? ' 組' : ' 個'));
+    var all = el('button', 'tool', '全選'); all.type = 'button'; all.onclick = function () { st.off = []; save(st); render(); };
+    var none = el('button', 'tool', '全不選'); none.type = 'button'; none.onclick = function () { st.off = groups.map(function (g) { return g.label; }); save(st); render(); };
+    tools.appendChild(cnt); tools.appendChild(all); tools.appendChild(none); right.appendChild(tools);
+    var chips = el('div', 'chips');
+    groups.forEach(function (g) {
+      var off = st.off.indexOf(g.label) >= 0;
+      var c = el('button', 'chip' + (off ? ' off' : '')); c.type = 'button';
+      c.appendChild(document.createTextNode((off ? '☐ ' : '☑ ') + g.label));
+      if (CFG.kind !== 'crossword' && g.lines.length > 1) c.appendChild(el('i', null, g.lines.length + ' 題'));
+      c.onclick = function () { var i = st.off.indexOf(g.label); if (i >= 0) st.off.splice(i, 1); else st.off.push(g.label); save(st); render(); };
+      chips.appendChild(c);
+    });
+    right.appendChild(chips);
+    var warn = el('div', 'warn', problem(on));
+    right.appendChild(warn);
+    wrap.appendChild(right);
+    root.appendChild(wrap);
+    var go = el('div', 'go');
+    var start = el('button', 'start', '▶ 開始遊戲'); start.type = 'button'; start.disabled = !!problem(on);
+    start.onclick = function () { launch(on); };
+    var reset = el('button', 'reset', '↺ 恢復預設'); reset.type = 'button';
+    reset.onclick = function () { st = defaults(); save(st); render(); };
+    go.appendChild(start); go.appendChild(reset); root.appendChild(go);
+  }
+
+  function problem(on) {
+    var n = on.length;
+    if (!n) return '至少要選 1 個。';
+    if (CFG.kind === 'bingo') { var c = st.knobs.optionColTotal, need = c * c - 1; if (n < need) return c + '×' + c + ' 賓果至少要選 ' + need + ' 個語詞（現在 ' + n + ' 個），請多選幾個或改小格數。'; }
+    if (CFG.kind === 'choice' && n < 2) return '至少要選 2 個。';
+    return '';
+  }
+
+  // 每題只留 N 個選項（正確答案一定留著）
+  function trimChoice(l, n) {
+    var f = l.split('##'), q = f[0], ans = f[Number(f[1]) + 1], opts = f.slice(2).filter(function (x) { return x !== ans && x.trim() !== ''; });
+    var keep = opts.slice(0, n - 1), pos = Math.floor(Math.random() * (keep.length + 1));
+    keep.splice(pos, 0, ans);
+    return q + '##' + (pos + 1) + '##' + keep.join('##');
+  }
+  function trimMonster(l, n) {
+    var f = l.split('##'); if (f.length < 3) return l;
+    f[2] = f[2].split('~~').slice(0, Math.max(1, n - 1)).join('~~');
+    return f.join('##');
+  }
+
+  function launch(on) {
+    var keep = [];
+    on.forEach(function (g) { keep = keep.concat(g.lines); });
+    var kn = st.knobs;
+    if (CFG.kind === 'choice' && kn.opts) keep = keep.map(function (l) { return trimChoice(l, kn.opts); });
+    if (CFG.kind === 'monster' && kn.opts) keep = keep.map(function (l) { return trimMonster(l, kn.opts); });
+    var text = m ? SRC.replace(RE, function (a, p1, p2, p3) { return p1 + keep.join('\n') + p3; }) : SRC;
+    var extra = [];
+    (CFG.knobs || []).forEach(function (k) { if (k.v) { var v = kn[k.id]; extra.push(k.v + ' = ' + (typeof v === 'string' ? JSON.stringify(v) : v) + ';'); } });
+    if (CFG.kind === 'choice' && kn.opts && CFG.optVar) extra.push(CFG.optVar + ' = ' + kn.opts + ';');
+    text += '\n' + extra.join('\n') + '\n';
+    root.remove();
+    // 部落格版遊戲（PARTDLE、Stroke Quest）：頁面自己提供 WG_LAUNCH，直接把勾選的題目交給它
+    if (typeof window.WG_LAUNCH === 'function') { window.WG_LAUNCH(keep, kn); addBar(); return; }
+    var s = document.createElement('script'); s.id = 'settingJS'; s.type = 'text/javascript'; s.text = text;
+    document.body.appendChild(s);
+    var j = document.createElement('script'); j.id = 'injectionJS'; j.type = 'text/javascript'; j.charset = 'utf-8';
+    j.setAttribute('modulename', CFG.module); j.setAttribute('autostart', 'true'); j.setAttribute('background', CFG.bg);
+    j.onerror = function () { var l = document.getElementById('loading'); if (l) l.textContent = '找不到遊戲程式，請確認資料夾完整或網路正常後重新整理'; };
+    j.src = window.ENGINE_SRC;
+    document.body.appendChild(j);
+    var ld = document.getElementById('loading'); if (ld) { ld.style.display = 'flex'; setTimeout(function () { ld.remove(); }, 2500); }
+    addBar();
+  }
+
+  function addBar() {
+    var bar = el('div'); bar.id = 'gameBar';
+    var menu = el('a', null, '🏠 遊戲選單'); menu.href = 'index.html'; menu.title = '回到這一課的遊戲選單';
+    var gear = el('button', null, '⚙️ 設定'); gear.type = 'button'; gear.title = '回到遊戲設定';
+    gear.onclick = function () { location.reload(); };
+    bar.appendChild(menu); bar.appendChild(gear);
+    document.body.appendChild(bar);
+  }
+
+  render();
+  document.body.appendChild(root);
+})();
+
+</script>
+</body></html>

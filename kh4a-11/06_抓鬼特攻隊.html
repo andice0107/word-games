@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="referrer" content="no-referrer">
+<title>抓鬼特攻隊｜康軒版國語四上　第十一課　兔子先生等等我</title>
+<style>html,body{margin:0;height:100%;background:#5aa02c;font-family:"PingFang TC","Microsoft JhengHei",sans-serif}
+#loading{position:fixed;inset:0;display:none;align-items:center;justify-content:center;font-size:28px;color:#fff;text-shadow:0 2px 4px #0006}</style>
+</head><body>
+<div id="loading">抓鬼特攻隊 載入中…</div>
+<!-- 題庫原文：按「開始遊戲」後，依設定頁的選擇改好，才變成 id="settingJS" 交給雄老師的遊戲 -->
+<script id="settingSrc" type="text/plain">
+/**
+ * modulename: ghost
+ * template: editor/templates/ghost-q-set-1.js
+ * 教材：康軒版國語四上　第十一課　兔子先生等等我
+ * 產生工具：雄網站遊戲套教材（遊戲程式來自 HTML5 FUN by 顏國雄 gsyan）
+ */
+//=======================================================
+// HTML5 FUN 題庫設定檔 ghost (出題光碟格式)
+//=======================================================
+
+//基本設定
+
+//------------------------------
+//答對時加幾分
+//------------------------------
+scoreToAdd = 10;		
+
+//------------------------------
+//答錯時扣幾分
+//------------------------------
+scoreToMinus = -5;	
+
+//------------------------------
+//選項出現後,停留的秒數
+//------------------------------
+holdTime = 2;
+
+//------------------------------
+//一題或一關必須在幾秒鐘內找到答案
+//複選題需要的時間較長，單選題可設短一點
+//------------------------------
+timerStartSeconds = 30;
+
+//------------------------------
+//Google TTS 文字轉語音的設定
+//------------------------------
+//念[題目]時用的語言代碼:  'en-US' 'zh-TW'
+//------------------------------
+tts_language = 'zh-TW';
+
+//語音的速度 0 ~ 1 (可用小數)
+tts_speed = 0.75;  
+
+//------------------------------
+//題幹是文字題時，是否用 TTS 念出文字
+//  true :念出文字   false :不使用此功能
+//------------------------------
+question_text_speaking_enabled = false;
+
+//------------------------------
+//念[答案]時，使用的 TTS 語言代碼
+//語言代碼:  'en-US' 'zh-TW'
+//------------------------------
+tts_language_of_answer = 'en-US';
+
+//------------------------------
+//答案是文字題時，是否用 TTS 念出文字
+//  true :念出文字   false :不使用此功能
+//------------------------------
+answer_text_speaking_enabled = false;
+
+//
+//---------------------------------------------------
+//【題庫設定】
+//---------------------------------------------------
+//
+//欄位分隔符號為兩個井字號(##)
+seperator = '##';
+
+//------------------------------
+//多個選項的分隔符號
+//------------------------------
+seperator2 = '~~';
+
+//
+//[題目設定]
+//  一行一題, 
+//  依出題光碟的格式, 欄位左起
+//    第一欄為題幹
+//    第二欄為答案(數字, 選項的第幾個)
+//    第3,4,5,6欄為4個選項，包括對的跟錯的
+//
+questionLines = function(){/*--這一行請勿更改--
+「傷心的流淚出聲」是哪一個語詞？##2##壓迫##哭泣##展示##扇子
+他不停的（　　），擔心上學會遲到。##2##上鎖##哭泣##深海##電風扇
+「擺出來給大家看」是哪一個語詞？##2##遲到##展示##懷錶##上鎖
+美術館（　　）了許多學生的畫作。##2##標示##展示##上鎖##封鎖
+「搖動生風、使人涼快的用具」是哪一個語詞？##1##扇子##掉落##口袋##上鎖
+這個盒子裡裝著兩把（　　）。##3##深海##鑰匙##扇子##懷錶
+「用鎖把門或箱子鎖起來」是哪一個語詞？##1##上鎖##深海##展示##扇子
+媽媽叮嚀我出門前要將大門（　　），以防壞人闖入。##3##電風扇##盒子##上鎖##口袋
+「用來開鎖的工具」是哪一個語詞？##3##遲到##封鎖##鑰匙##手錶
+這把（　　）可以打開頂樓花園的小門，那是我們的祕密基地。##2##電風扇##鑰匙##扇子##果汁
+「戴在手腕上的錶」是哪一個語詞？##3##扇子##掉落##手錶##深海
+他看了（　　），發現時間緊迫，一口氣就把果汁喝光了。##2##深海##手錶##果汁##懷錶
+「裝鉛筆、橡皮擦等文具的盒子」是哪一個語詞？##2##哭泣##鉛筆盒##果汁##扇子
+我把新買的鉛筆放進（　　）。##1##鉛筆盒##背心##扇子##上鎖
+「縫在衣物上的袋子」是哪一個語詞？##1##口袋##懷錶##盒子##深海
+他摸摸背心的（　　），發現手錶不見了。##1##口袋##電風扇##上鎖##果汁
+「超過規定的時間才到」是哪一個語詞？##1##遲到##哭泣##口袋##封鎖
+告示上寫著不要（　　）早退。##3##電風扇##手錶##遲到##鑰匙
+「用力量逼迫別人」是哪一個語詞？##4##口袋##深海##哭泣##壓迫
+強國不應該（　　）弱小的國家。##3##鑰匙##展示##壓迫##盒子
+「標明、揭示」是哪一個語詞？##4##電風扇##懷錶##手錶##標示
+這個食品（　　）的保存期限不是很清楚，你要留意。##2##手錶##標示##封鎖##鑰匙
+「從高處落下；遺失」是哪一個語詞？##4##電風扇##懷錶##上鎖##掉落
+昨天我在公車上（　　）一個黑色皮夾。##1##掉落##手錶##懷錶##扇子
+「很深的海洋」是哪一個語詞？##4##標示##手錶##掉落##深海
+（　　）裡有很多動物還沒有被人類發現。##1##深海##懷錶##鉛筆盒##背心
+「關閉起來，不讓通行」是哪一個語詞？##4##壓迫##手錶##懷錶##封鎖
+大雨造成山路坍方，警察（　　）了道路。##1##封鎖##盒子##掉落##上鎖
+「沒有袖子的上衣」是哪一個語詞？##4##標示##掉落##上鎖##背心
+天氣變涼了，媽媽幫我加穿一件（　　）。##4##盒子##深海##扇子##背心
+「水果榨出來的汁」是哪一個語詞？##4##電風扇##背心##盒子##果汁
+他看了手錶，發現時間緊迫，一口氣就把（　　）喝光了。##4##盒子##懷錶##哭泣##果汁
+「有蓋子、用來裝東西的器具」是哪一個語詞？##3##鑰匙##遲到##盒子##哭泣
+這個（　　）裡裝著兩把扇子。##4##上鎖##哭泣##扇子##盒子
+「放在衣服口袋裡的錶」是哪一個語詞？##3##上鎖##手錶##懷錶##遲到
+這個骨董（　　）的背面刻著工匠的名字。##4##壓迫##背心##盒子##懷錶
+「用電轉動扇葉來吹風的電器」是哪一個語詞？##1##電風扇##掉落##扇子##懷錶
+天氣很熱，我一邊吹著（　　），一邊吃著果汁冰棒消暑。##4##果汁##懷錶##深海##電風扇
+「形容流很多汗，溼透了背部」是哪一個成語？##2##深思熟慮##汗流浹背##根深蒂固##迫不及待
+跑完馬拉松全程後，選手個個（　　）。##4##背水一戰##姍姍來遲##深不見底##汗流浹背
+「形容人或事物不依時出現，害人苦等」是哪一個成語？##2##汗流浹背##姍姍來遲##迫不及待##深不見底
+他每次總是（　　），讓大家苦等他一人。##4##半信半疑##深思熟慮##從容不迫##姍姍來遲
+「比喻根基堅固，不可動搖」是哪一個成語？##2##半信半疑##根深蒂固##深不見底##深思熟慮
+想要改掉（　　）的壞習慣，需要花費比平常更多的耐心與毅力。##3##姍姍來遲##汗流浹背##根深蒂固##深思熟慮
+「沉著鎮定不慌張」是哪一個成語？##3##姍姍來遲##深思熟慮##從容不迫##不由自主
+目前賽事緊張，我方隊員依然冷靜沉著，（　　）的應對。##3##姍姍來遲##根深蒂固##從容不迫##深思熟慮
+「比喻抱著必死的決心，奮戰取勝」是哪一個成語？##3##深思熟慮##迫不及待##背水一戰##半信半疑
+雖然對手的實力非常強大，但我們決定（　　），不到最後一刻絕不放棄。##1##背水一戰##從容不迫##汗流浹背##不由自主
+「指仔細而深入的考慮」是哪一個成語？##2##背水一戰##深思熟慮##半信半疑##姍姍來遲
+在做任何重大的決定之前，記得先（　　）可能產生的後果，才不會事後後悔。##2##姍姍來遲##深思熟慮##從容不迫##迫不及待
+「比喻情況或時間急切，不能再等」是哪一個成語？##2##半信半疑##迫不及待##根深蒂固##深不見底
+他一看到爸爸買了新玩具，就（　　）的打開來玩。##2##從容不迫##迫不及待##半信半疑##深不見底
+「不能自制、由不得自己」是哪一個成語？##1##不由自主##深不見底##深思熟慮##汗流浹背
+妹妹找不到小狗，（　　）的哭了起來。##1##不由自主##根深蒂固##迫不及待##從容不迫
+「有點兒相信，也有點兒懷疑」是哪一個成語？##1##半信半疑##根深蒂固##深思熟慮##虎背熊腰
+他常說大話，所以大家對他說的話都（　　）。##3##背水一戰##根深蒂固##半信半疑##虎背熊腰
+「形容人身材魁梧健壯」是哪一個成語？##3##迫不及待##深不見底##虎背熊腰##不由自主
+那位舉重選手（　　），看起來力氣很大。##3##從容不迫##不由自主##虎背熊腰##根深蒂固
+「深得看不到底部」是哪一個成語？##3##迫不及待##根深蒂固##深不見底##從容不迫
+這個地洞（　　）。##2##半信半疑##深不見底##不由自主##深思熟慮
+「我對於他的幫助萬分感謝。」句中的「萬分」和哪個詞語的意思相似？##2##萬全##非常##萬一##難得
+「妹妹不小心把手□弄丟了，忍不住□了起來。」空格中依序應填入哪些字？##1##錶、哭##俵、姑##錶、器##標、枯
+「這個食品□□的保存期限不是很清楚，你要留意。」空格中應填入哪個詞語？##1##標示##示意##表示##告示
+「昨天我在公車上掉落一個黑色皮夾。」句中的「掉落」可以替換成哪個詞語？##1##遺失##斷裂##掉換##破損
+「這個玩具竟然會讓人受傷，真是危險。」句中的「竟然」可以替換成哪個詞語？##4##當然##雖然##既然##居然
+「從懸崖邊往下看，底部是一片黑漆漆的『深』淵，讓人看了忍不住兩腿發軟。」句中的「深」和下列哪個「深」的字義相同？##4##「深」奧##「深」藍色##「深」情##「深」海
+下列哪一個詞語的意思是「不能自制、由不得自己」？##4##不請自來##自相矛盾##自由自在##不由自主
+「他常說大話，所以大家對他說的話都□□□□。」空格中應填入哪個詞語？##4##深信不疑##東張西望##不由自主##半信半疑
+下列「　」中的字，哪組的意思相同？##4##壓「迫」／「迫」害##「示」範／告「示」##「遲」到／「遲」鈍##「背」面／刀「背」
+「同學不可以在走廊上奔跑，以免跌倒受傷。」句中的「以免」可以替換成哪個詞語？##4##為了##說不定##因此##免得
+「他一看到爸爸買了新玩具，就□□□□的打開來玩。」空格中應填入哪個詞語？##4##半信半疑##拭目以待##東張西望##迫不及待
+「雲霄飛車轉來轉去，讓我覺得好難過。」句中的「難過」可以替換成哪個詞語？##3##難道##難堪##難受##難得
+下列哪個「深」的意思和其他不同？##3##「深」知##「深」得人緣##「深」海##「深」信
+「標示」是什麼意思？##1##標明、揭示##張貼的文書或通告##用圖片或表格來表示##標準、示範
+下列選項中的「背」，何者有「記憶」的意思？##2##「背」部##「背」誦##「背」對##「背」叛
+「□□煮奶奶的生日大餐，我和媽媽一起去超市採買。」空格中應填入哪個詞語？##2##竟然##為了##以免##如果
+「爸爸背起他的□色背包，準備到山林裡□險。」空格中依序應填入哪些字？##1##深、探##深、嘆##琛、深##探、深
+「這個地洞深不見底。」句中「深」的意思為何？##3##時間長##程度高##距離大##顏色濃
+「兔子先生□□走著，以免夫人等太久。」空格中不適合填入哪個詞語？##3##快快##急忙##慢慢##迅速
+「縫在衣物上的袋子。」是下列哪一個詞語的意思？##2##腦袋##口袋##睡袋##紙袋
+下列哪個選項中的「掉」字，意思和其他不同？##2##燒「掉」##漏「掉」##丟「掉」##忘「掉」
+「□□明天天氣變差，我們□不能去野餐了。」空格中應填入哪組關聯詞？##1##如果，就##只要，是##雖然，卻##就算，也
+下列哪組詞語的關係和「急忙／悠閒」相同？##1##遲到／準時##明亮／光亮##開心／愉快##居然／竟然
+「我迫不及待的打開生日禮物。」句中的「迫不及待」和哪個詞語的意思相反？##3##刻不容緩##循序漸進##從容不迫##有條有理
+「這張告□上，提醒尚□繳管理費的住戶要盡快繳納。」空格中依序應填入哪些字？##3##示、末##未、示##示、未##事、未
+「他轉頭一看發現朋友不在身後，不斷的□□□□。」空格中應填入哪個詞語？##2##不由自主##東張西望##不以為意##半信半疑
+下列哪個「迫」的意思和其他不同？##1##「迫」不及待##壓「迫」##「迫」使##被「迫」
+「我□著環保提□去超市買牛奶。」空格中依序應填入哪些字？##1##帶、袋##待、袋##袋、代##代、帶
+下列哪組詞語的關係和「快速／迅速」相同？##2##危險／安全##奇幻／神奇##出門／進門##得意／失意
+「妹妹找不到小狗，□□□□的哭了起來。」空格中應填入哪個詞語？##4##東張西望##迫不及待##半信半疑##不由自主
+下列哪組詞語的關係和「半信半疑／深信不疑」相同？##4##標示／標明##上鎖／鎖上##以免／免得##遲到／準時
+「半信半疑」是什麼意思？##4##十分確定，不須懷疑##說話不講信用##信心不足，顧慮很多##對於是非真假無法判定
+根據兔子先生等等我一課，下列有關愛麗絲的經歷，何者敘述錯誤？##4##她搖了搖扇子後變回原本的身高##她喝下果汁後變小了##她吃下蛋糕後變大了##她掉進兔子洞裡後昏迷不醒
+兔子先生等等我一課中，沒有出現哪個角色？##4##小門##三腳桌##兔子##飛天椅
+兔子先生等等我一課中，三腳桌提醒愛麗絲可以喝果汁，可以看出他具有哪種特質？##4##自私##博愛##勤快##熱心
+兔子先生等等我一課中，當三腳桌告訴愛麗絲無法幫助她時，愛麗絲的心情如何？##4##驚訝##懷疑##生氣##難過
+兔子先生等等我一課中，縮小後的愛麗絲拿不到鑰匙開門，她當時的心情如何？##3##得意##怨恨##懊悔##開心
+兔子先生等等我一課中，愛麗絲吃完蛋糕後不停長高，她最後用了什麼東西才變回原形？##1##扇子##果汁##懷錶##鑰匙
+兔子先生等等我一課中，兔子一直在做哪件事？##2##唱歌##趕路##說話##跳舞
+兔子先生等等我一課中，愛麗絲喝了果汁後出現怎樣的變化？##2##變形##縮小##變胖##長高
+有關兔子先生等等我一課，下列敘述何者錯誤？##1##是真實發生的事情##故事裡有對話##人可以和物品進行對話##是一篇劇本
+兔子先生等等我一課中，下列哪件事可以證明愛麗絲是個會評估狀況的人？##3##掉入洞中，看到一扇扇的門時，試圖打開它們##得知三腳桌無法協助後不由自主的哭了##確認果汁瓶上無毒物標示後才喝下##看到兔子先生時便好奇的追了上去
+兔子先生等等我一課中，兔子急忙趕路的原因是什麼？##3##三腳桌亂說話##小門不開門##他擔心夫人等太久##愛麗絲一直在追他
+兔子先生等等我一課主要在告訴我們什麼？##2##看到兔子一定要追上去##遇到問題要想辦法解決##尊重並欣賞世界各地的文化##要用心感受生活中的美好滋味
+兔子先生等等我一課中，小門不讓愛麗絲出去的原因是什麼？##2##怕她偷走寶物##怕她被主人發現##怕她破壞東西##怕她跟主人告狀
+兔子先生等等我一課中，小門無論如何都不輕易讓愛麗絲通過，可以看出它具有哪種特質？##1##盡忠職守##觀察敏銳##熱心助人##暴躁易怒
+兔子先生等等我一課中，愛麗絲為了追誰而掉進洞裡？##1##兔子##松鼠##小狗##小貓
+兔子先生等等我一課中，故事發生的地點在哪裡？##3##黃金洞穴##老鼠洞##兔子洞##螞蟻洞
+兔子先生等等我一課中，從下列哪個敘述不能看出它是奇幻故事？##3##拿著懷錶的兔子邊跑邊說話##小門和三腳桌會說話##三腳桌上有一把鑰匙##愛麗絲喝下果汁能變身
+根據兔子先生等等我一課，下列何者不是形容愛麗絲的特質？##2##有好奇心##缺乏責任心##謹慎小心##勇於嘗試
+下列哪一個詞語的意思是「抱著必死的決心，奮戰取勝」？##1##背水一戰##汗流浹背##根深蒂固##從容不迫
+「想要改掉□□□□的壞習慣，需要花費比平常更多的耐心與毅力。」空格中應該填入哪個詞語？##1##根深蒂固##姍姍來遲##汗流浹背##從容不迫
+下列哪一個詞語的意思是「比喻根基堅固，不可動搖」？##1##根深蒂固##背水一戰##深思熟慮##追根究柢
+「目前賽事緊張，我方隊員依然冷靜沉著，□□□□的應對。」空格中應該填入哪個詞語？##3##背水一戰##深思熟慮##從容不迫##汗流浹背
+「他每次總是□□□□，讓大家苦等他一人。」空格中應該填入哪個詞語？##3##背水一戰##從容不迫##姍姍來遲##深思熟慮
+「雖然對手的實力非常強大，但我們決定□□□□，不到最後一刻絕不放棄。」空格中應該填入哪個詞語？##4##從容不迫##根深蒂固##姍姍來遲##背水一戰
+「在做任何重大的決定之前，記得先□□□□可能產生的後果，才不會事後後悔。」空格中應該填入哪個詞語？##4##背水一戰##根深蒂固##從容不迫##深思熟慮
+下列哪一個詞語的意思是「沉著鎮定不慌張」？##4##深思熟慮##背水一戰##姍姍來遲##從容不迫
+「從容不迫」是形容沉著鎮定不慌張。下列哪個詞語和它的意思相反？##4##迫不及待##姍姍來遲##不慌不忙##手忙腳亂
+「跑完馬拉松全程後，選手個個□□□□。」空格中應該填入哪個詞語？##4##背水一戰##從容不迫##姍姍來遲##汗流浹背
+-----*/}.toString().replace(/\r/g,"").slice("function(){/*--這一行請勿更改--".length+1,-9);
+
+
+/******************************************************************
+ * 以下為程式碼, 不要更動
+ ******************************************************************/
+//去掉空的
+getValidValues = function (data) {
+  var values = [];
+  var rePattern = '\\s';
+  if(typeof(seperator)=='string') {
+    rePattern += '|'+seperator;
+  }
+  if(typeof(seperator2)=='string') {
+    rePattern += '|'+seperator2;
+  }
+  var reObj = new RegExp(rePattern, 'g');
+  for(var i=0; i<data.length; i++) {
+    if((data[i].replace(reObj, ''))!='') {
+      values.push(data[i].trim());
+    }
+  }
+  return values;
+};
+//轉換題庫為陣列，並檢查內容
+question_lines = [];
+
+if(!(typeof(questionLines)=='undefined' || questionLines==null)) {
+  var qlines;
+  //一行行分解
+  if (typeof(questionLines) == 'string') {
+    if (typeof(decodeHTML) == 'function') {
+      questionLines = decodeHTML(questionLines); //試著對文字解碼
+    }
+    qlines = questionLines.replace(/\r/g, '\n').split(/\n+/);
+  } else {
+    qlines = questionLines.slice();
+  }
+  qlines = getValidValues(qlines);
+  question_lines = [];
+  //將出題光碟格式轉為三欄式題庫(題目##答案##錯1~~錯2~~錯3)
+  for (var lineIndex = 0; lineIndex < qlines.length; lineIndex++) {
+    var qline = qlines[lineIndex];
+    //以欄位分隔符號將各欄分開
+    var fields = getValidValues(qline.split(seperator));
+    var question = [];
+    var ngArray = [];
+    if (!(fields.length < 4 || isNaN(fields[1]))) {
+      //題幹
+      question.push(fields[0]);
+      //對的答案
+      answerAt = 1 + Number(fields[1]);
+      question.push(fields[answerAt]);
+      //錯的選項
+      for (var fieldIndex = 2; fieldIndex < fields.length; fieldIndex++) {
+        if (fieldIndex !== answerAt) {
+          ngArray.push(fields[fieldIndex]);
+        }
+      }
+      question.push(ngArray.join(seperator2));
+    }
+    question_lines.push(question.join(seperator));
+  }
+  //初始亂數取題的變數
+  delete questionCurrendIndex;
+  delete questionIndexRandom;
+  //console.log(question_lines);
+}
+
+//抽取一題，並製作成遊戲需要的格式(PK系列使用)
+getOneQuestion = function (tools) {
+  //三欄式題庫使用 pk 系列內建的函數來隨選題目
+  return tools.getOneQuestion(question_lines, [seperator, seperator2]);
+};
+
+
+</script>
+<script>window.ENGINE_SRC = "../engine/html5_fun_embeded.js";
+window.GAME_CFG = {"key":"ghost","name":"抓鬼特攻隊","title":"康軒版國語四上　第十一課　兔子先生等等我","module":"ghost","bg":"#5aa02c","kind":"choice","knobs":[{"id":"opts","label":"選項數量","opts":[[2,"2 個"],[3,"3 個"],[4,"4 個"]],"def":4,"hint":"選項越少越簡單（正確答案一定會留著）"},{"id":"timerStartSeconds","v":"timerStartSeconds","label":"每關時間","opts":[[20,"20 秒"],[30,"30 秒"],[45,"45 秒"],[60,"60 秒"],[90,"90 秒"],[120,"120 秒"]],"def":30},{"id":"holdTime","v":"holdTime","label":"鬼出現多久","opts":[[1,"1 秒"],[2,"2 秒"],[3,"3 秒"],[4,"4 秒"],[5,"5 秒"]],"def":2,"hint":"秒數越多越容易打到"}],"labels":["哭泣","哭泣","展示","展示","扇子","扇子","上鎖","上鎖","鑰匙","鑰匙","手錶","手錶","鉛筆盒","鉛筆盒","口袋","口袋","遲到","遲到","壓迫","壓迫","標示","標示","掉落","掉落","深海","深海","封鎖","封鎖","背心","背心","果汁","果汁","盒子","盒子","懷錶","懷錶","電風扇","電風扇","汗流浹背","汗流浹背","姍姍來遲","姍姍來遲","根深蒂固","根深蒂固","從容不迫","從容不迫","背水一戰","背水一戰","深思熟慮","深思熟慮","迫不及待","迫不及待","不由自主","不由自主","半信半疑","半信半疑","虎背熊腰","虎背熊腰","深不見底","深不見底","非常","錶、哭","標示","遺失","居然","「深」海","不由自主","半信半疑","「背」面／刀「背」","免得","迫不及待","難受","「深」海","標明、揭示","「背」誦","為了","深、探","距離大","慢慢","口袋","漏「掉」","如果，就","遲到／準時","從容不迫","示、未","東張西望","「迫」不及待","帶、袋","奇幻／神奇","不由自主","遲到／準時","對於是非真假無法判定","她掉進兔子洞裡後昏迷不醒","飛天椅","熱心","難過","懊悔","扇子","趕路","縮小","是真實發生的事情","確認果汁瓶上無毒物標示後才喝下","他擔心夫人等太久","遇到問題要想辦法解決","怕她被主人發現","盡忠職守","兔子","兔子洞","三腳桌上有一把鑰匙","缺乏責任心","背水一戰","根深蒂固","根深蒂固","從容不迫","姍姍來遲","背水一戰","深思熟慮","從容不迫","手忙腳亂","汗流浹背"],"optVar":""};</script>
+<script>
+/* 遊戲設定頁（進遊戲前出現）：老師可調選項數、時間、題數、要用哪些語詞。
+ * 由 build.js 內嵌到每個遊戲頁。不改雄老師的遊戲程式，只在啟動前改好這一頁的題庫與設定數字。
+ * 需要頁面上有：#settingSrc（題庫原文）、window.GAME_CFG、window.ENGINE_SRC。 */
+(function () {
+  var CFG = window.GAME_CFG, SRC = document.getElementById('settingSrc').textContent;
+  var KEY = 'wg-setup:' + location.pathname.replace(/[^\/]*$/, '') + CFG.key;
+  var RE = /(questionLines = function\(\)\{\/\*--這一行請勿更改--\n)([\s\S]*?)(\n-----\*\/\})/;
+  var m = SRC.match(RE), body = m ? m[2] : '';
+  var lines = body.split('\n').filter(function (l) { return l.trim() !== ''; });
+
+  // 題目分組：同一個語詞（答案）的題目放一起，勾選時一起開關
+  var groups = [], byLabel = {};
+  if (CFG.kind === 'crossword') {
+    var cur = [];
+    lines.forEach(function (l) {
+      if (/^=====/.test(l)) { if (cur.length) groups.push({ label: cur.map(function (x) { return x.split('##')[0]; }).join('、'), lines: cur.concat([l]) }); cur = []; }
+      else cur.push(l);
+    });
+  } else {
+    lines.forEach(function (l, i) {
+      var lab = (CFG.labels && CFG.labels[i]) || l.split('##')[0];
+      if (!byLabel[lab]) { byLabel[lab] = { label: lab, lines: [] }; groups.push(byLabel[lab]); }
+      byLabel[lab].lines.push(l);
+    });
+  }
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function defaults() {
+    var s = { off: [], knobs: {} };
+    (CFG.knobs || []).forEach(function (k) { s.knobs[k.id] = k.def; });
+    return s;
+  }
+  var st = load() || defaults();
+  (CFG.knobs || []).forEach(function (k) { if (!(k.id in st.knobs)) st.knobs[k.id] = k.def; });
+
+  var css = document.createElement('style');
+  css.textContent = '#setup{position:fixed;inset:0;z-index:99999;overflow:auto;background:#fffaf0;color:#3a2a10;font-family:"PingFang TC","Microsoft JhengHei",sans-serif;padding:16px;box-sizing:border-box}' +
+    '#setup *{box-sizing:border-box}#setup h1{margin:0 0 4px;font-size:clamp(26px,3vw,40px)}#setup .sub{font-size:clamp(16px,1.5vw,20px);color:#7a6440;margin:0 0 14px}' +
+    '#setup .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%}@media(min-width:1000px){#setup .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}' +
+    '#setup .box{background:#fff;border:3px solid #f0c060;border-radius:18px;padding:14px 16px}#setup h2{margin:0 0 10px;font-size:clamp(20px,2vw,28px)}' +
+    '#setup .row{margin:0 0 14px}#setup .row .lab{font-size:clamp(18px,1.7vw,24px);font-weight:700;margin-bottom:6px}#setup .row .hint{font-size:15px;color:#8a7a60;margin-top:4px}' +
+    '#setup .seg{display:flex;flex-wrap:wrap;gap:8px}#setup .seg button,#setup .chip,#setup .tool{font:inherit;font-size:clamp(18px,1.6vw,22px);min-height:48px;padding:6px 16px;border-radius:12px;border:2px solid #e0b060;background:#fff8e6;color:#3a2a10;cursor:pointer}' +
+    '#setup .seg button.on{background:#e07a00;border-color:#e07a00;color:#fff;font-weight:700}' +
+    '#setup .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:8px;max-height:46vh;overflow:auto;padding:2px}' +
+    '#setup .chip{text-align:left;display:flex;align-items:center;gap:8px;word-break:break-all}#setup .chip.off{background:#eee;border-color:#ccc;color:#999;text-decoration:line-through}' +
+    '#setup .chip i{font-style:normal;font-size:15px;color:#8a7a60;margin-left:auto;white-space:nowrap}#setup .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}' +
+    '#setup .count{font-size:clamp(18px,1.6vw,22px);font-weight:700}#setup .warn{color:#c0392b;font-weight:700;font-size:clamp(17px,1.5vw,21px);min-height:1.4em;margin-top:8px}' +
+    '#setup .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}#setup .start{font:inherit;font-size:clamp(26px,2.6vw,36px);font-weight:700;padding:14px 40px;border:0;border-radius:18px;background:#2e9e3e;color:#fff;cursor:pointer;flex:1 1 280px}' +
+    '#setup .start:disabled{background:#aaa;cursor:not-allowed}#setup .reset{font:inherit;font-size:clamp(18px,1.6vw,22px);padding:10px 20px;border-radius:14px;border:2px solid #c9a060;background:#fff;cursor:pointer}' +
+    '#gameBar{position:fixed;left:6px;bottom:6px;z-index:2147483647;display:flex;gap:6px}#gameBar a,#gameBar button{font-size:22px;padding:8px 14px;border-radius:12px;border:0;background:rgba(255,255,255,.85);color:#3a2a10;cursor:pointer;font-family:inherit;text-decoration:none;box-shadow:0 1px 4px #0003}' +
+    '#setup .back{display:inline-block;font-size:clamp(18px,1.6vw,22px);margin:0 0 8px;color:#1f5fa8;text-decoration:none;padding:6px 14px;border:2px solid #9cc0e8;border-radius:12px;background:#fff}';
+  document.head.appendChild(css);
+
+  var root = document.createElement('div'); root.id = 'setup';
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+  function render() {
+    root.innerHTML = '';
+    var back = el('a', 'back', '← 回遊戲選單'); back.href = 'index.html'; root.appendChild(back);
+    root.appendChild(el('h1', null, '⚙️ ' + CFG.name + '　遊戲設定'));
+    root.appendChild(el('p', 'sub', CFG.title + '　｜　調好後按「開始遊戲」。設定會記在這台電腦／平板，下次打開還是一樣。'));
+    var wrap = el('div', 'wrap');
+    // 左：數字設定
+    var left = el('div', 'box'); left.appendChild(el('h2', null, '難易度'));
+    (CFG.knobs || []).forEach(function (k) {
+      var row = el('div', 'row'); row.appendChild(el('div', 'lab', k.label));
+      var seg = el('div', 'seg');
+      k.opts.forEach(function (o) {
+        var b = el('button', st.knobs[k.id] === o[0] ? 'on' : '', o[1]);
+        b.type = 'button';
+        b.onclick = function () { st.knobs[k.id] = o[0]; save(st); render(); };
+        seg.appendChild(b);
+      });
+      row.appendChild(seg); if (k.hint) row.appendChild(el('div', 'hint', k.hint));
+      left.appendChild(row);
+    });
+    if (!(CFG.knobs || []).length) left.appendChild(el('div', 'hint', '這款遊戲沒有可調的數字，可以在右邊減少題目。'));
+    wrap.appendChild(left);
+    // 右：題目／語詞
+    var right = el('div', 'box'); right.appendChild(el('h2', null, CFG.kind === 'crossword' ? '要玩哪幾組' : '要用哪些語詞（按一下可取消）'));
+    var on = groups.filter(function (g) { return st.off.indexOf(g.label) < 0; });
+    var tools = el('div', 'tools');
+    var cnt = el('span', 'count', '已選 ' + on.length + ' / ' + groups.length + (CFG.kind === 'crossword' ? ' 組' : ' 個'));
+    var all = el('button', 'tool', '全選'); all.type = 'button'; all.onclick = function () { st.off = []; save(st); render(); };
+    var none = el('button', 'tool', '全不選'); none.type = 'button'; none.onclick = function () { st.off = groups.map(function (g) { return g.label; }); save(st); render(); };
+    tools.appendChild(cnt); tools.appendChild(all); tools.appendChild(none); right.appendChild(tools);
+    var chips = el('div', 'chips');
+    groups.forEach(function (g) {
+      var off = st.off.indexOf(g.label) >= 0;
+      var c = el('button', 'chip' + (off ? ' off' : '')); c.type = 'button';
+      c.appendChild(document.createTextNode((off ? '☐ ' : '☑ ') + g.label));
+      if (CFG.kind !== 'crossword' && g.lines.length > 1) c.appendChild(el('i', null, g.lines.length + ' 題'));
+      c.onclick = function () { var i = st.off.indexOf(g.label); if (i >= 0) st.off.splice(i, 1); else st.off.push(g.label); save(st); render(); };
+      chips.appendChild(c);
+    });
+    right.appendChild(chips);
+    var warn = el('div', 'warn', problem(on));
+    right.appendChild(warn);
+    wrap.appendChild(right);
+    root.appendChild(wrap);
+    var go = el('div', 'go');
+    var start = el('button', 'start', '▶ 開始遊戲'); start.type = 'button'; start.disabled = !!problem(on);
+    start.onclick = function () { launch(on); };
+    var reset = el('button', 'reset', '↺ 恢復預設'); reset.type = 'button';
+    reset.onclick = function () { st = defaults(); save(st); render(); };
+    go.appendChild(start); go.appendChild(reset); root.appendChild(go);
+  }
+
+  function problem(on) {
+    var n = on.length;
+    if (!n) return '至少要選 1 個。';
+    if (CFG.kind === 'bingo') { var c = st.knobs.optionColTotal, need = c * c - 1; if (n < need) return c + '×' + c + ' 賓果至少要選 ' + need + ' 個語詞（現在 ' + n + ' 個），請多選幾個或改小格數。'; }
+    if (CFG.kind === 'choice' && n < 2) return '至少要選 2 個。';
+    return '';
+  }
+
+  // 每題只留 N 個選項（正確答案一定留著）
+  function trimChoice(l, n) {
+    var f = l.split('##'), q = f[0], ans = f[Number(f[1]) + 1], opts = f.slice(2).filter(function (x) { return x !== ans && x.trim() !== ''; });
+    var keep = opts.slice(0, n - 1), pos = Math.floor(Math.random() * (keep.length + 1));
+    keep.splice(pos, 0, ans);
+    return q + '##' + (pos + 1) + '##' + keep.join('##');
+  }
+  function trimMonster(l, n) {
+    var f = l.split('##'); if (f.length < 3) return l;
+    f[2] = f[2].split('~~').slice(0, Math.max(1, n - 1)).join('~~');
+    return f.join('##');
+  }
+
+  function launch(on) {
+    var keep = [];
+    on.forEach(function (g) { keep = keep.concat(g.lines); });
+    var kn = st.knobs;
+    if (CFG.kind === 'choice' && kn.opts) keep = keep.map(function (l) { return trimChoice(l, kn.opts); });
+    if (CFG.kind === 'monster' && kn.opts) keep = keep.map(function (l) { return trimMonster(l, kn.opts); });
+    var text = m ? SRC.replace(RE, function (a, p1, p2, p3) { return p1 + keep.join('\n') + p3; }) : SRC;
+    var extra = [];
+    (CFG.knobs || []).forEach(function (k) { if (k.v) { var v = kn[k.id]; extra.push(k.v + ' = ' + (typeof v === 'string' ? JSON.stringify(v) : v) + ';'); } });
+    if (CFG.kind === 'choice' && kn.opts && CFG.optVar) extra.push(CFG.optVar + ' = ' + kn.opts + ';');
+    text += '\n' + extra.join('\n') + '\n';
+    root.remove();
+    // 部落格版遊戲（PARTDLE、Stroke Quest）：頁面自己提供 WG_LAUNCH，直接把勾選的題目交給它
+    if (typeof window.WG_LAUNCH === 'function') { window.WG_LAUNCH(keep, kn); addBar(); return; }
+    var s = document.createElement('script'); s.id = 'settingJS'; s.type = 'text/javascript'; s.text = text;
+    document.body.appendChild(s);
+    var j = document.createElement('script'); j.id = 'injectionJS'; j.type = 'text/javascript'; j.charset = 'utf-8';
+    j.setAttribute('modulename', CFG.module); j.setAttribute('autostart', 'true'); j.setAttribute('background', CFG.bg);
+    j.onerror = function () { var l = document.getElementById('loading'); if (l) l.textContent = '找不到遊戲程式，請確認資料夾完整或網路正常後重新整理'; };
+    j.src = window.ENGINE_SRC;
+    document.body.appendChild(j);
+    var ld = document.getElementById('loading'); if (ld) { ld.style.display = 'flex'; setTimeout(function () { ld.remove(); }, 2500); }
+    addBar();
+  }
+
+  function addBar() {
+    var bar = el('div'); bar.id = 'gameBar';
+    var menu = el('a', null, '🏠 遊戲選單'); menu.href = 'index.html'; menu.title = '回到這一課的遊戲選單';
+    var gear = el('button', null, '⚙️ 設定'); gear.type = 'button'; gear.title = '回到遊戲設定';
+    gear.onclick = function () { location.reload(); };
+    bar.appendChild(menu); bar.appendChild(gear);
+    document.body.appendChild(bar);
+  }
+
+  render();
+  document.body.appendChild(root);
+})();
+
+</script>
+</body></html>

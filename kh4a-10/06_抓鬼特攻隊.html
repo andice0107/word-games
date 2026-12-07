@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="referrer" content="no-referrer">
+<title>抓鬼特攻隊｜康軒版國語四上　第十課　奇幻旋律</title>
+<style>html,body{margin:0;height:100%;background:#5aa02c;font-family:"PingFang TC","Microsoft JhengHei",sans-serif}
+#loading{position:fixed;inset:0;display:none;align-items:center;justify-content:center;font-size:28px;color:#fff;text-shadow:0 2px 4px #0006}</style>
+</head><body>
+<div id="loading">抓鬼特攻隊 載入中…</div>
+<!-- 題庫原文：按「開始遊戲」後，依設定頁的選擇改好，才變成 id="settingJS" 交給雄老師的遊戲 -->
+<script id="settingSrc" type="text/plain">
+/**
+ * modulename: ghost
+ * template: editor/templates/ghost-q-set-1.js
+ * 教材：康軒版國語四上　第十課　奇幻旋律
+ * 產生工具：雄網站遊戲套教材（遊戲程式來自 HTML5 FUN by 顏國雄 gsyan）
+ */
+//=======================================================
+// HTML5 FUN 題庫設定檔 ghost (出題光碟格式)
+//=======================================================
+
+//基本設定
+
+//------------------------------
+//答對時加幾分
+//------------------------------
+scoreToAdd = 10;		
+
+//------------------------------
+//答錯時扣幾分
+//------------------------------
+scoreToMinus = -5;	
+
+//------------------------------
+//選項出現後,停留的秒數
+//------------------------------
+holdTime = 2;
+
+//------------------------------
+//一題或一關必須在幾秒鐘內找到答案
+//複選題需要的時間較長，單選題可設短一點
+//------------------------------
+timerStartSeconds = 30;
+
+//------------------------------
+//Google TTS 文字轉語音的設定
+//------------------------------
+//念[題目]時用的語言代碼:  'en-US' 'zh-TW'
+//------------------------------
+tts_language = 'zh-TW';
+
+//語音的速度 0 ~ 1 (可用小數)
+tts_speed = 0.75;  
+
+//------------------------------
+//題幹是文字題時，是否用 TTS 念出文字
+//  true :念出文字   false :不使用此功能
+//------------------------------
+question_text_speaking_enabled = false;
+
+//------------------------------
+//念[答案]時，使用的 TTS 語言代碼
+//語言代碼:  'en-US' 'zh-TW'
+//------------------------------
+tts_language_of_answer = 'en-US';
+
+//------------------------------
+//答案是文字題時，是否用 TTS 念出文字
+//  true :念出文字   false :不使用此功能
+//------------------------------
+answer_text_speaking_enabled = false;
+
+//
+//---------------------------------------------------
+//【題庫設定】
+//---------------------------------------------------
+//
+//欄位分隔符號為兩個井字號(##)
+seperator = '##';
+
+//------------------------------
+//多個選項的分隔符號
+//------------------------------
+seperator2 = '~~';
+
+//
+//[題目設定]
+//  一行一題, 
+//  依出題光碟的格式, 欄位左起
+//    第一欄為題幹
+//    第二欄為答案(數字, 選項的第幾個)
+//    第3,4,5,6欄為4個選項，包括對的跟錯的
+//
+questionLines = function(){/*--這一行請勿更改--
+「在海上搶劫的強盜」是哪一個語詞？##2##靈芝##海盜##搓揉##牙齒
+（　　）船的遊戲很刺激，榮登遊樂設施第一名。##2##搓揉##海盜##體驗##龐大
+「不容易做到的」是哪一個語詞？##2##幻境##困難##豪邁##海盜
+年邁的爺爺因為牙齦發炎，咬東西有點兒（　　）。##2##臉龐##困難##幻境##普遍
+「嘴裡用來咬碎食物的器官」是哪一個語詞？##1##牙齒##奇幻##豪邁##靈芝
+弟弟把掉下的（　　），埋在剛發芽的花苗下。##3##體驗##榮獲##牙齒##龐大
+「又扁又平」是哪一個語詞？##1##扁平##牙齒##困難##普遍
+這塊石頭（　　）又光滑。##3##芝麻##搓揉##扁平##榮獲
+「到處都有，很常見」是哪一個語詞？##3##扁平##邁開##普遍##一瞬間
+現在使用手機的人非常（　　）。##2##豪邁##普遍##富貴##體驗
+「一種很小的種子，可以做成芝麻醬」是哪一個語詞？##3##體驗##迴旋##芝麻##扁平
+我喜歡自己動手搓（　　）湯圓。##2##旋律##芝麻##靈芝##牙齒
+「繞著圈子轉動」是哪一個語詞？##2##海盜##迴旋##龐大##扁平
+老鷹在天空中（　　）飛翔。##1##迴旋##幻境##普遍##扁平
+「非常短的時間」是哪一個語詞？##1##一瞬間##邁開##芝麻##體驗
+我載你離開危險，（　　）來到天邊。##1##一瞬間##幻境##搓揉##體驗
+「用手來回摩擦、揉捏」是哪一個語詞？##1##搓揉##海盜##體驗##測驗
+飛機起飛的瞬間，弟弟緊張的（　　）著雙手。##3##體驗##迴旋##搓揉##豪邁
+「像夢一樣不真實的地方」是哪一個語詞？##4##海盜##奇幻##旋律##幻境
+走進燈光秀的會場，好像走進了（　　）。##3##臉龐##豪邁##幻境##牙齒
+「歌曲的曲調」是哪一個語詞？##4##牙齒##邁開##迴旋##旋律
+這首歌的（　　）很好聽。##2##測驗##旋律##豪邁##普遍
+「光榮的得到」是哪一個語詞？##4##迴旋##普遍##海盜##榮獲
+姐姐（　　）作文比賽第一名。##1##榮獲##一瞬間##牙齒##體驗
+「臉」是哪一個語詞？##4##龐大##豪邁##一瞬間##臉龐
+妹妹的（　　）紅潤，像一顆小蘋果。##1##臉龐##豪邁##富貴##搓揉
+「氣魄大，不拘小節」是哪一個語詞？##4##體驗##測驗##一瞬間##豪邁
+就在那一瞬間，他（　　）的把困擾我已久的蛀牙拔掉了。##1##豪邁##體驗##一瞬間##迴旋
+「非常巨大」是哪一個語詞？##4##榮獲##豪邁##普遍##龐大
+他用（　　）的財富，建造一座夢幻的城堡。##4##旋律##牙齒##測驗##龐大
+「用考試等方法檢查程度」是哪一個語詞？##4##海盜##榮獲##體驗##測驗
+今天數學課有一次小（　　）。##4##豪邁##迴旋##奇幻##測驗
+「一種菌類，古人認為可以延年益壽」是哪一個語詞？##3##困難##迴旋##靈芝##海盜
+傳說中的（　　）長在深山裡。##4##芝麻##海盜##普遍##靈芝
+「財物充裕又有身分地位」是哪一個語詞？##3##芝麻##龐大##富貴##牙齒
+他不追求榮華（　　），喜歡平淡的田園生活。##4##搓揉##海盜##普遍##富貴
+「非常神奇，好像夢幻一般」是哪一個語詞？##1##奇幻##體驗##一瞬間##豪邁
+魔術師揮動手中的棒子，變出了一群白鴿，那（　　）的場面讓觀眾拍手叫好。##4##困難##搓揉##龐大##奇幻
+「向前跨出腳步」是哪一個語詞？##2##搓揉##邁開##榮獲##扁平
+（　　）大步走向前，黃金閃閃一大片。##4##海盜##富貴##測驗##邁開
+「親身體會、感受」是哪一個語詞？##2##豪邁##體驗##邁開##旋律
+他常幻想有朝一日能成為大富翁，（　　）不同的生活。##4##扁平##豪邁##迴旋##體驗
+「比喻處於絕境，仍然奮力抵抗」是哪一個成語？##2##掩耳盜鈴##困獸猶鬥##滿山遍野##榮華富貴
+雖然比賽落後且剩下最後一分鐘，但隊員依然（　　），不斷嘗試進攻。##3##欣欣向榮##咬牙切齒##困獸猶鬥##掩耳盜鈴
+「比喻妄想瞞騙他人，結果卻只是欺騙自己而已」是哪一個成語？##3##拾人牙慧##榮華富貴##掩耳盜鈴##瞬息萬變
+視而不見並不能解決問題，（　　）只會讓情況變得越來越糟糕而已。##3##困獸猶鬥##拾人牙慧##掩耳盜鈴##欣欣向榮
+「草木生長繁盛的樣子，或比喻事物蓬勃發展、繁榮興盛」是哪一個成語？##3##哀鴻遍野##榮華富貴##欣欣向榮##困獸猶鬥
+經過幾年培育，公園裡的樹已亭亭玉立，（　　）。##1##欣欣向榮##哀鴻遍野##瞬息萬變##咬牙切齒
+「比喻到處都是流離失所的難民」是哪一個成語？##2##瞬息萬變##哀鴻遍野##咬牙切齒##拾人牙慧
+在政治動盪的年代，每遇災荒，老百姓便流離失所，（　　）。##2##咬牙切齒##哀鴻遍野##滿山遍野##拾人牙慧
+「比喻蹈襲他人的言論或主張」是哪一個成語？##2##瞬息萬變##拾人牙慧##滿山遍野##榮華富貴
+老師希望我們在討論會上提出新的見解，而不是只會（　　），重複前一位同學說過的話。##2##咬牙切齒##拾人牙慧##欣欣向榮##瞬息萬變
+「咬緊牙齒，表示非常悲痛憤恨」是哪一個成語？##1##咬牙切齒##滿山遍野##困獸猶鬥##瞬息萬變
+他怒氣沖沖，（　　），要去找對方算帳。##1##咬牙切齒##欣欣向榮##滿山遍野##哀鴻遍野
+「在極短的時間內就有很多變化」是哪一個成語？##1##瞬息萬變##榮華富貴##掩耳盜鈴##滿山遍野
+在這個（　　）的時代裡，很難事事都一帆風順。##3##哀鴻遍野##欣欣向榮##瞬息萬變##滿山遍野
+「顯榮發達，財多位尊」是哪一個成語？##3##咬牙切齒##瞬息萬變##榮華富貴##滿山遍野
+他不追求（　　），喜歡平淡的田園生活。##3##瞬息萬變##咬牙切齒##榮華富貴##欣欣向榮
+「到處都是，形容很多」是哪一個成語？##3##掩耳盜鈴##欣欣向榮##滿山遍野##拾人牙慧
+影片中，（　　）的美麗金針花海，美不勝收。##2##拾人牙慧##滿山遍野##瞬息萬變##咬牙切齒
+「□□大步走向前，黃金閃閃一大片。」空格中應填入哪個詞語？##2##分開##邁開##走開##離開
+「奶奶親手做了一個蛋糕，□□幫她找回小狗的鄰居。」空格中應填入哪個詞語？##1##報答##報仇##報導##報告
+「他的家中突然遭逢變故，□此生活陷入□境。」空格中依序應填入哪些字？##1##因、困##囚、因##囚、困##困、因
+「哥哥參加棒球□隊的訓練課程，□獲最佳打擊者的頭銜。」空格中依序應填入哪些字？##1##營、榮##螢、榮##榮、營##榮、容
+「妹妹一轉眼就跑出去玩了。」句中的「一轉眼」不能替換成哪個詞語？##4##一會兒##一下子##一瞬間##一陣子
+「冬至那天，無論窮人或□人，都會□湯圓、吃湯圓。」空格中依序應填入哪些字？##4##當、差##富、磋##婦、蹉##富、搓
+下列哪組詞語的關係和「沉睡／酣睡」相同？##4##離開／打開##遙遠／逍遙##旋律／旋轉##風光／景色
+下列哪個詞語的意思是「非常神奇，好像夢幻一般」？##4##虛幻##遙遠##幻影##奇幻
+下列哪個選項不能和「山、水」組成四字詞語？##4##奇、異##遊、玩##青、綠##黑、白
+「爺爺退休後常常□□□□，體驗各地的風俗民情。」空格中應填入哪個詞語？##4##千山萬水##依山傍水##跋山涉水##遊山玩水
+「富貴」是兩個意思相近的字組成的詞語。下列哪個詞語的組成方式和它相同？##4##黑白##貧富##美醜##遙遠
+「對我來說，任何□□□□都比不上家裡的家常菜。」空格中應填入哪個詞語？##3##千山萬水##榮華富貴##山珍海味##奇山異水
+「我們今天到觀光工場，□□親手製作牛舌餅，感覺真有趣。」空格中應填入哪個詞語？##3##考驗##實驗##體驗##檢驗
+「阿姨的臉□閃耀著喜悅的光彩，一□的人都感染到她的好心情。」空格中依序應填入哪些字？##1##龐、旁##龐、膀##籠、旁##旁、龐
+「聽說這個地方□地都是黃金，很多人都來淘金，希望一夕致□。」空格中依序應填入哪些字？##2##騙、當##遍、富##便、富##偏、當
+「這本小說裡□□□□的情節相當吸引人，讓我一讀就停不下來。」空格中應填入哪個詞語？##2##榮華富貴##天馬行空##山珍海味##千山萬水
+「這件事情實在太冒險了，我不會去做。」句中的「冒險」和哪個詞語的意思相反？##1##穩當##穩重##探險##危險
+「爸爸每年都會定期□車，避免開車發生危□。」空格中依序應填入哪些字？##3##騙、險##險、驗##驗、險##驗、檢
+下列哪個詞語的意思和「危險」相反？##3##平凡##安定##平安##危急
+「天馬行空」是什麼意思？##2##指馬兒可以在天上飛行##指灑脫自由、不著邊際##指空無一物，十分寂寞##指走馬看花，一心多用
+下列哪個詞語的意思和「一瞬間」不同？##2##一剎那##一陣子##頃刻##一轉眼
+「他不追求□□□□，喜歡平淡的田園生活。」空格中應填入哪個詞語？##1##榮華富貴##榮辱與共##其樂融融##容光煥發
+「他喜愛旅行，幾乎看遍了各地的□□□□。」空格中應填入哪個詞語？##1##奇山異水##依山傍水##跋山涉水##山珍海味
+「妹妹的臉龐紅潤，像一顆小蘋果。」句中的「臉龐」可以替換成哪個詞語？##3##露臉##身體##面容##嘴臉
+下列哪個詞語不是指「方向」？##3##上下左右##前後裡外##不相上下##東西南北
+下列哪個「困」的意思和其他不同？##2##艱「困」##圍「困」##窘「困」##「困」境
+「中東世界□□遙遠，□□讀完課文後，奇幻旋律彷彿在耳邊縈繞。」空格中應填入哪組關聯詞？##1##雖然，但是##如果，因此##因為，所以##本來，原來
+下列哪個「遍」的意思和其他不同？##1##把課文讀三「遍」##滿山「遍」野##「遍」地開花##「遍」體鱗傷
+「我載你離開危險，一瞬間來到天邊。」句中的「一瞬間」和哪個詞語的意思相似？##2##一閃神##一剎那##一連串##一陣子
+「山珍海味、榮華富貴、□□□□……說吧！說吧！為你實現！」空格中不適合填入哪個詞語？##4##滿漢全席##金銀珠寶##功名利祿##天災人禍
+下列哪組詞語的關係和「危險／安全」相同？##4##體驗／體會##天邊／天際##發現／發覺##開門／關門
+「體驗」是什麼意思？##4##身體力行不偷懶##體貼的檢驗物品##親自動手做實驗##親身體會、感受
+「他不停的搓著雙手，看起來很不安的樣子。」句子中的「搓」是什麼意思？##4##包圍、圍住##察看、檢查##繞著轉動##兩手反覆相揉、磨擦
+下列「　」中的字，哪組的意思不同？##4##貧「困」／窮「困」##虛「幻」／「幻」象##「富」有／「富」足##「遍」地／「遍」布
+根據奇幻旋律一課，下列哪一個不是黃金洞穴的特色？##4##頭硬牙尖##堆滿黃金##聽到暗語會張嘴##會吃人類
+奇幻旋律一課中，提到飛天魔毯具備哪個特點？##4##身子厚實##動作緩慢##翻天覆地##飛上飛下
+奇幻旋律一課中，提到可以讓黃金洞穴張嘴的暗語是什麼？##3##上下左右轉轉轉##上天下地一轉眼##芝麻芝麻請開門##東西南北變變變
+有關奇幻旋律一課，下列敘述何者正確？##1##課文中介紹了三種神奇物品##每一段的內容都有連貫性##詩句沒有押韻##取材自英國民間故事
+奇幻旋律一課中，介紹的故事屬於何種類型？##2##真實##奇幻##科學##歷史
+根據奇幻旋律一課，什麼樣的人可能會被困在黃金洞穴裡？##2##膽小的人##貪心的人##說謊的人##愛生氣的人
+有關奇幻旋律一課，下列敘述何者錯誤？##1##飛天魔毯可以實現人們的心願##課文中介紹了三種神奇物品##對黃金洞穴說暗語它就會張嘴##取材自一千零一夜
+根據奇幻旋律一課，對黃金洞穴做什麼它才會張嘴？##3##說故事##說實話##說暗語##說笑話
+根據奇幻旋律一課，「輕輕薄薄身子扁」是形容飛天魔毯的何種特色？##3##起源##能力##外形##風險
+根據奇幻旋律一課，「報答恩情送心願」是形容神燈巨人的何種特色？##2##外形##能力##起源##風險
+讀完奇幻旋律一課後，可以將標題替換為下列何者？##2##中東習俗體驗記##神奇寶物大揭密##臺灣奇幻傳說故事##阿拉伯民謠大聲唱
+奇幻旋律一課中，提到的神奇物品不包括下列哪一個？##1##魔法鏡子##神奇油燈##飛天魔毯##黃金洞穴
+奇幻旋律一課主要告訴我們什麼？##1##走進奇幻文學的世界，開啟想像力##擁有寶物的人生才有意義##不要太貪心，知足常樂##要熱情付出，幫助人實現願望
+根據奇幻旋律一課，進入黃金洞穴時需要注意什麼事情？##3##要時刻唱著奇幻旋律##要留下走過的痕跡##不要被大盜發現##不要吵醒神燈巨人
+根據奇幻旋律一課，下列哪一個不是飛天魔毯的特色？##3##外形輕薄扁平##瞬間來到天邊##幫人完成心願##在天空飛翔
+奇幻旋律一課中，介紹的是什麼地方的故事？##2##英國##阿拉伯##加拿大##土耳其
+奇幻旋律一課中，提到「中東再也不遙遠，奇幻旋律已傳遍。」句中的「旋律」指的是什麼？##1##一千零一夜的故事和神奇物品自我介紹的內容##在中東地區流傳久遠的著名童謠##神奇物品彼此碰撞發出的聲音##啟動神奇物品所需要念出的咒語
+奇幻旋律一課中，提到要做什麼事神燈巨人才會出現？##1##搓搓神燈##對神燈說暗語##清洗神燈##對神燈唱歌
+根據奇幻旋律一課，下列哪一個是神奇油燈的特色？##1##幫人達成心願##帶人欣賞美好風光##助人離開危險##照亮黑暗的地方
+「經過幾年培育，公園裡的樹已亭亭玉立，□□□□。」空格中應該填入哪個詞語？##3##困獸猶鬥##掩耳盜鈴##欣欣向榮##哀鴻遍野
+「視而不見並不能解決問題，□□□□只會讓情況變得越來越糟糕而已。」空格中應該填入哪個詞語？##3##哀鴻遍野##欣欣向榮##掩耳盜鈴##拾人牙慧
+「雖然比賽落後且剩下最後一分鐘，但隊員依然□□□□，不斷嘗試進攻。」空格中應該填入哪個詞語？##4##哀鴻遍野##咬牙切齒##欣欣向榮##困獸猶鬥
+「困獸猶鬥」是比喻處於絕境，仍然奮力抵抗。下列哪個詞語和它的意思相反？##4##咬牙切齒##掩耳盜鈴##拾人牙慧##束手就擒
+下列哪一個詞語的意思是「比喻妄想瞞騙他人，結果卻只是欺騙自己而已」？##4##拾人牙慧##困獸猶鬥##欣欣向榮##掩耳盜鈴
+「他怒氣沖沖，□□□□，要去找對方算帳。」空格中應該填入哪個詞語？##4##掩耳盜鈴##哀鴻遍野##困獸猶鬥##咬牙切齒
+「老師希望我們在討論會上提出新的見解，而不是只會□□□□，重複前一位同學說過的話。」空格中應該填入哪個詞語？##4##困獸猶鬥##咬牙切齒##欣欣向榮##拾人牙慧
+「在政治動盪的年代，每遇災荒，老百姓便流離失所，□□□□。」空格中應該填入哪個詞語？##4##掩耳盜鈴##困獸猶鬥##咬牙切齒##哀鴻遍野
+下列哪一個詞語的意思是「比喻蹈襲他人的言論或主張」？##1##拾人牙慧##哀鴻遍野##咬牙切齒##掩耳盜鈴
+-----*/}.toString().replace(/\r/g,"").slice("function(){/*--這一行請勿更改--".length+1,-9);
+
+
+/******************************************************************
+ * 以下為程式碼, 不要更動
+ ******************************************************************/
+//去掉空的
+getValidValues = function (data) {
+  var values = [];
+  var rePattern = '\\s';
+  if(typeof(seperator)=='string') {
+    rePattern += '|'+seperator;
+  }
+  if(typeof(seperator2)=='string') {
+    rePattern += '|'+seperator2;
+  }
+  var reObj = new RegExp(rePattern, 'g');
+  for(var i=0; i<data.length; i++) {
+    if((data[i].replace(reObj, ''))!='') {
+      values.push(data[i].trim());
+    }
+  }
+  return values;
+};
+//轉換題庫為陣列，並檢查內容
+question_lines = [];
+
+if(!(typeof(questionLines)=='undefined' || questionLines==null)) {
+  var qlines;
+  //一行行分解
+  if (typeof(questionLines) == 'string') {
+    if (typeof(decodeHTML) == 'function') {
+      questionLines = decodeHTML(questionLines); //試著對文字解碼
+    }
+    qlines = questionLines.replace(/\r/g, '\n').split(/\n+/);
+  } else {
+    qlines = questionLines.slice();
+  }
+  qlines = getValidValues(qlines);
+  question_lines = [];
+  //將出題光碟格式轉為三欄式題庫(題目##答案##錯1~~錯2~~錯3)
+  for (var lineIndex = 0; lineIndex < qlines.length; lineIndex++) {
+    var qline = qlines[lineIndex];
+    //以欄位分隔符號將各欄分開
+    var fields = getValidValues(qline.split(seperator));
+    var question = [];
+    var ngArray = [];
+    if (!(fields.length < 4 || isNaN(fields[1]))) {
+      //題幹
+      question.push(fields[0]);
+      //對的答案
+      answerAt = 1 + Number(fields[1]);
+      question.push(fields[answerAt]);
+      //錯的選項
+      for (var fieldIndex = 2; fieldIndex < fields.length; fieldIndex++) {
+        if (fieldIndex !== answerAt) {
+          ngArray.push(fields[fieldIndex]);
+        }
+      }
+      question.push(ngArray.join(seperator2));
+    }
+    question_lines.push(question.join(seperator));
+  }
+  //初始亂數取題的變數
+  delete questionCurrendIndex;
+  delete questionIndexRandom;
+  //console.log(question_lines);
+}
+
+//抽取一題，並製作成遊戲需要的格式(PK系列使用)
+getOneQuestion = function (tools) {
+  //三欄式題庫使用 pk 系列內建的函數來隨選題目
+  return tools.getOneQuestion(question_lines, [seperator, seperator2]);
+};
+
+
+</script>
+<script>window.ENGINE_SRC = "../engine/html5_fun_embeded.js";
+window.GAME_CFG = {"key":"ghost","name":"抓鬼特攻隊","title":"康軒版國語四上　第十課　奇幻旋律","module":"ghost","bg":"#5aa02c","kind":"choice","knobs":[{"id":"opts","label":"選項數量","opts":[[2,"2 個"],[3,"3 個"],[4,"4 個"]],"def":4,"hint":"選項越少越簡單（正確答案一定會留著）"},{"id":"timerStartSeconds","v":"timerStartSeconds","label":"每關時間","opts":[[20,"20 秒"],[30,"30 秒"],[45,"45 秒"],[60,"60 秒"],[90,"90 秒"],[120,"120 秒"]],"def":30},{"id":"holdTime","v":"holdTime","label":"鬼出現多久","opts":[[1,"1 秒"],[2,"2 秒"],[3,"3 秒"],[4,"4 秒"],[5,"5 秒"]],"def":2,"hint":"秒數越多越容易打到"}],"labels":["海盜","海盜","困難","困難","牙齒","牙齒","扁平","扁平","普遍","普遍","芝麻","芝麻","迴旋","迴旋","一瞬間","一瞬間","搓揉","搓揉","幻境","幻境","旋律","旋律","榮獲","榮獲","臉龐","臉龐","豪邁","豪邁","龐大","龐大","測驗","測驗","靈芝","靈芝","富貴","富貴","奇幻","奇幻","邁開","邁開","體驗","體驗","困獸猶鬥","困獸猶鬥","掩耳盜鈴","掩耳盜鈴","欣欣向榮","欣欣向榮","哀鴻遍野","哀鴻遍野","拾人牙慧","拾人牙慧","咬牙切齒","咬牙切齒","瞬息萬變","瞬息萬變","榮華富貴","榮華富貴","滿山遍野","滿山遍野","邁開","報答","因、困","營、榮","一陣子","富、搓","風光／景色","奇幻","黑、白","遊山玩水","遙遠","山珍海味","體驗","龐、旁","遍、富","天馬行空","穩當","驗、險","平安","指灑脫自由、不著邊際","一陣子","榮華富貴","奇山異水","面容","不相上下","圍「困」","雖然，但是","把課文讀三「遍」","一剎那","天災人禍","開門／關門","親身體會、感受","兩手反覆相揉、磨擦","「遍」地／「遍」布","會吃人類","飛上飛下","芝麻芝麻請開門","課文中介紹了三種神奇物品","奇幻","貪心的人","飛天魔毯可以實現人們的心願","說暗語","外形","能力","神奇寶物大揭密","魔法鏡子","走進奇幻文學的世界，開啟想像力","不要被大盜發現","幫人完成心願","阿拉伯","一千零一夜的故事和神奇物品自我介紹的內容","搓搓神燈","幫人達成心願","欣欣向榮","掩耳盜鈴","困獸猶鬥","束手就擒","掩耳盜鈴","咬牙切齒","拾人牙慧","哀鴻遍野","拾人牙慧"],"optVar":""};</script>
+<script>
+/* 遊戲設定頁（進遊戲前出現）：老師可調選項數、時間、題數、要用哪些語詞。
+ * 由 build.js 內嵌到每個遊戲頁。不改雄老師的遊戲程式，只在啟動前改好這一頁的題庫與設定數字。
+ * 需要頁面上有：#settingSrc（題庫原文）、window.GAME_CFG、window.ENGINE_SRC。 */
+(function () {
+  var CFG = window.GAME_CFG, SRC = document.getElementById('settingSrc').textContent;
+  var KEY = 'wg-setup:' + location.pathname.replace(/[^\/]*$/, '') + CFG.key;
+  var RE = /(questionLines = function\(\)\{\/\*--這一行請勿更改--\n)([\s\S]*?)(\n-----\*\/\})/;
+  var m = SRC.match(RE), body = m ? m[2] : '';
+  var lines = body.split('\n').filter(function (l) { return l.trim() !== ''; });
+
+  // 題目分組：同一個語詞（答案）的題目放一起，勾選時一起開關
+  var groups = [], byLabel = {};
+  if (CFG.kind === 'crossword') {
+    var cur = [];
+    lines.forEach(function (l) {
+      if (/^=====/.test(l)) { if (cur.length) groups.push({ label: cur.map(function (x) { return x.split('##')[0]; }).join('、'), lines: cur.concat([l]) }); cur = []; }
+      else cur.push(l);
+    });
+  } else {
+    lines.forEach(function (l, i) {
+      var lab = (CFG.labels && CFG.labels[i]) || l.split('##')[0];
+      if (!byLabel[lab]) { byLabel[lab] = { label: lab, lines: [] }; groups.push(byLabel[lab]); }
+      byLabel[lab].lines.push(l);
+    });
+  }
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function defaults() {
+    var s = { off: [], knobs: {} };
+    (CFG.knobs || []).forEach(function (k) { s.knobs[k.id] = k.def; });
+    return s;
+  }
+  var st = load() || defaults();
+  (CFG.knobs || []).forEach(function (k) { if (!(k.id in st.knobs)) st.knobs[k.id] = k.def; });
+
+  var css = document.createElement('style');
+  css.textContent = '#setup{position:fixed;inset:0;z-index:99999;overflow:auto;background:#fffaf0;color:#3a2a10;font-family:"PingFang TC","Microsoft JhengHei",sans-serif;padding:16px;box-sizing:border-box}' +
+    '#setup *{box-sizing:border-box}#setup h1{margin:0 0 4px;font-size:clamp(26px,3vw,40px)}#setup .sub{font-size:clamp(16px,1.5vw,20px);color:#7a6440;margin:0 0 14px}' +
+    '#setup .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%}@media(min-width:1000px){#setup .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}' +
+    '#setup .box{background:#fff;border:3px solid #f0c060;border-radius:18px;padding:14px 16px}#setup h2{margin:0 0 10px;font-size:clamp(20px,2vw,28px)}' +
+    '#setup .row{margin:0 0 14px}#setup .row .lab{font-size:clamp(18px,1.7vw,24px);font-weight:700;margin-bottom:6px}#setup .row .hint{font-size:15px;color:#8a7a60;margin-top:4px}' +
+    '#setup .seg{display:flex;flex-wrap:wrap;gap:8px}#setup .seg button,#setup .chip,#setup .tool{font:inherit;font-size:clamp(18px,1.6vw,22px);min-height:48px;padding:6px 16px;border-radius:12px;border:2px solid #e0b060;background:#fff8e6;color:#3a2a10;cursor:pointer}' +
+    '#setup .seg button.on{background:#e07a00;border-color:#e07a00;color:#fff;font-weight:700}' +
+    '#setup .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:8px;max-height:46vh;overflow:auto;padding:2px}' +
+    '#setup .chip{text-align:left;display:flex;align-items:center;gap:8px;word-break:break-all}#setup .chip.off{background:#eee;border-color:#ccc;color:#999;text-decoration:line-through}' +
+    '#setup .chip i{font-style:normal;font-size:15px;color:#8a7a60;margin-left:auto;white-space:nowrap}#setup .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}' +
+    '#setup .count{font-size:clamp(18px,1.6vw,22px);font-weight:700}#setup .warn{color:#c0392b;font-weight:700;font-size:clamp(17px,1.5vw,21px);min-height:1.4em;margin-top:8px}' +
+    '#setup .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}#setup .start{font:inherit;font-size:clamp(26px,2.6vw,36px);font-weight:700;padding:14px 40px;border:0;border-radius:18px;background:#2e9e3e;color:#fff;cursor:pointer;flex:1 1 280px}' +
+    '#setup .start:disabled{background:#aaa;cursor:not-allowed}#setup .reset{font:inherit;font-size:clamp(18px,1.6vw,22px);padding:10px 20px;border-radius:14px;border:2px solid #c9a060;background:#fff;cursor:pointer}' +
+    '#gameBar{position:fixed;left:6px;bottom:6px;z-index:2147483647;display:flex;gap:6px}#gameBar a,#gameBar button{font-size:22px;padding:8px 14px;border-radius:12px;border:0;background:rgba(255,255,255,.85);color:#3a2a10;cursor:pointer;font-family:inherit;text-decoration:none;box-shadow:0 1px 4px #0003}' +
+    '#setup .back{display:inline-block;font-size:clamp(18px,1.6vw,22px);margin:0 0 8px;color:#1f5fa8;text-decoration:none;padding:6px 14px;border:2px solid #9cc0e8;border-radius:12px;background:#fff}';
+  document.head.appendChild(css);
+
+  var root = document.createElement('div'); root.id = 'setup';
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+  function render() {
+    root.innerHTML = '';
+    var back = el('a', 'back', '← 回遊戲選單'); back.href = 'index.html'; root.appendChild(back);
+    root.appendChild(el('h1', null, '⚙️ ' + CFG.name + '　遊戲設定'));
+    root.appendChild(el('p', 'sub', CFG.title + '　｜　調好後按「開始遊戲」。設定會記在這台電腦／平板，下次打開還是一樣。'));
+    var wrap = el('div', 'wrap');
+    // 左：數字設定
+    var left = el('div', 'box'); left.appendChild(el('h2', null, '難易度'));
+    (CFG.knobs || []).forEach(function (k) {
+      var row = el('div', 'row'); row.appendChild(el('div', 'lab', k.label));
+      var seg = el('div', 'seg');
+      k.opts.forEach(function (o) {
+        var b = el('button', st.knobs[k.id] === o[0] ? 'on' : '', o[1]);
+        b.type = 'button';
+        b.onclick = function () { st.knobs[k.id] = o[0]; save(st); render(); };
+        seg.appendChild(b);
+      });
+      row.appendChild(seg); if (k.hint) row.appendChild(el('div', 'hint', k.hint));
+      left.appendChild(row);
+    });
+    if (!(CFG.knobs || []).length) left.appendChild(el('div', 'hint', '這款遊戲沒有可調的數字，可以在右邊減少題目。'));
+    wrap.appendChild(left);
+    // 右：題目／語詞
+    var right = el('div', 'box'); right.appendChild(el('h2', null, CFG.kind === 'crossword' ? '要玩哪幾組' : '要用哪些語詞（按一下可取消）'));
+    var on = groups.filter(function (g) { return st.off.indexOf(g.label) < 0; });
+    var tools = el('div', 'tools');
+    var cnt = el('span', 'count', '已選 ' + on.length + ' / ' + groups.length + (CFG.kind === 'crossword' ? ' 組' : ' 個'));
+    var all = el('button', 'tool', '全選'); all.type = 'button'; all.onclick = function () { st.off = []; save(st); render(); };
+    var none = el('button', 'tool', '全不選'); none.type = 'button'; none.onclick = function () { st.off = groups.map(function (g) { return g.label; }); save(st); render(); };
+    tools.appendChild(cnt); tools.appendChild(all); tools.appendChild(none); right.appendChild(tools);
+    var chips = el('div', 'chips');
+    groups.forEach(function (g) {
+      var off = st.off.indexOf(g.label) >= 0;
+      var c = el('button', 'chip' + (off ? ' off' : '')); c.type = 'button';
+      c.appendChild(document.createTextNode((off ? '☐ ' : '☑ ') + g.label));
+      if (CFG.kind !== 'crossword' && g.lines.length > 1) c.appendChild(el('i', null, g.lines.length + ' 題'));
+      c.onclick = function () { var i = st.off.indexOf(g.label); if (i >= 0) st.off.splice(i, 1); else st.off.push(g.label); save(st); render(); };
+      chips.appendChild(c);
+    });
+    right.appendChild(chips);
+    var warn = el('div', 'warn', problem(on));
+    right.appendChild(warn);
+    wrap.appendChild(right);
+    root.appendChild(wrap);
+    var go = el('div', 'go');
+    var start = el('button', 'start', '▶ 開始遊戲'); start.type = 'button'; start.disabled = !!problem(on);
+    start.onclick = function () { launch(on); };
+    var reset = el('button', 'reset', '↺ 恢復預設'); reset.type = 'button';
+    reset.onclick = function () { st = defaults(); save(st); render(); };
+    go.appendChild(start); go.appendChild(reset); root.appendChild(go);
+  }
+
+  function problem(on) {
+    var n = on.length;
+    if (!n) return '至少要選 1 個。';
+    if (CFG.kind === 'bingo') { var c = st.knobs.optionColTotal, need = c * c - 1; if (n < need) return c + '×' + c + ' 賓果至少要選 ' + need + ' 個語詞（現在 ' + n + ' 個），請多選幾個或改小格數。'; }
+    if (CFG.kind === 'choice' && n < 2) return '至少要選 2 個。';
+    return '';
+  }
+
+  // 每題只留 N 個選項（正確答案一定留著）
+  function trimChoice(l, n) {
+    var f = l.split('##'), q = f[0], ans = f[Number(f[1]) + 1], opts = f.slice(2).filter(function (x) { return x !== ans && x.trim() !== ''; });
+    var keep = opts.slice(0, n - 1), pos = Math.floor(Math.random() * (keep.length + 1));
+    keep.splice(pos, 0, ans);
+    return q + '##' + (pos + 1) + '##' + keep.join('##');
+  }
+  function trimMonster(l, n) {
+    var f = l.split('##'); if (f.length < 3) return l;
+    f[2] = f[2].split('~~').slice(0, Math.max(1, n - 1)).join('~~');
+    return f.join('##');
+  }
+
+  function launch(on) {
+    var keep = [];
+    on.forEach(function (g) { keep = keep.concat(g.lines); });
+    var kn = st.knobs;
+    if (CFG.kind === 'choice' && kn.opts) keep = keep.map(function (l) { return trimChoice(l, kn.opts); });
+    if (CFG.kind === 'monster' && kn.opts) keep = keep.map(function (l) { return trimMonster(l, kn.opts); });
+    var text = m ? SRC.replace(RE, function (a, p1, p2, p3) { return p1 + keep.join('\n') + p3; }) : SRC;
+    var extra = [];
+    (CFG.knobs || []).forEach(function (k) { if (k.v) { var v = kn[k.id]; extra.push(k.v + ' = ' + (typeof v === 'string' ? JSON.stringify(v) : v) + ';'); } });
+    if (CFG.kind === 'choice' && kn.opts && CFG.optVar) extra.push(CFG.optVar + ' = ' + kn.opts + ';');
+    text += '\n' + extra.join('\n') + '\n';
+    root.remove();
+    // 部落格版遊戲（PARTDLE、Stroke Quest）：頁面自己提供 WG_LAUNCH，直接把勾選的題目交給它
+    if (typeof window.WG_LAUNCH === 'function') { window.WG_LAUNCH(keep, kn); addBar(); return; }
+    var s = document.createElement('script'); s.id = 'settingJS'; s.type = 'text/javascript'; s.text = text;
+    document.body.appendChild(s);
+    var j = document.createElement('script'); j.id = 'injectionJS'; j.type = 'text/javascript'; j.charset = 'utf-8';
+    j.setAttribute('modulename', CFG.module); j.setAttribute('autostart', 'true'); j.setAttribute('background', CFG.bg);
+    j.onerror = function () { var l = document.getElementById('loading'); if (l) l.textContent = '找不到遊戲程式，請確認資料夾完整或網路正常後重新整理'; };
+    j.src = window.ENGINE_SRC;
+    document.body.appendChild(j);
+    var ld = document.getElementById('loading'); if (ld) { ld.style.display = 'flex'; setTimeout(function () { ld.remove(); }, 2500); }
+    addBar();
+  }
+
+  function addBar() {
+    var bar = el('div'); bar.id = 'gameBar';
+    var menu = el('a', null, '🏠 遊戲選單'); menu.href = 'index.html'; menu.title = '回到這一課的遊戲選單';
+    var gear = el('button', null, '⚙️ 設定'); gear.type = 'button'; gear.title = '回到遊戲設定';
+    gear.onclick = function () { location.reload(); };
+    bar.appendChild(menu); bar.appendChild(gear);
+    document.body.appendChild(bar);
+  }
+
+  render();
+  document.body.appendChild(root);
+})();
+
+</script>
+</body></html>
