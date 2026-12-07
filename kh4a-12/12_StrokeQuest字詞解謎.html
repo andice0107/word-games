@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Stroke Quest｜康軒版國語四上　第十二課　老鞋匠和小精靈</title>
+<link rel="stylesheet" href="../engine/html5_strokequest/strokequest.css">
+<style>html,body{margin:0;min-height:100%;background:#f1f5f9;font-family:"PingFang TC","Microsoft JhengHei",sans-serif}#menu-btn{display:none!important}#gameBar{top:8px!important;bottom:auto!important}#gameBar a,#gameBar button{font-size:18px!important;padding:6px 10px!important}@media(max-width:1000px){.app-header{margin-top:34px!important}}</style>
+</head><body>
+<div id="gameLogo"><div class="gameLogoLabel">&#10067;</div></div>
+
+<div class="myOuterWrapper fullscreen-mode hidden" id="myOuterWrapper">
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <div id="myInnerWrapper">
+    <!--header class="app-header">
+      <h1 class="app-title">Stroke Quest 字詞解謎</h1>
+      <p class="app-subtitle">根據給予的提示與局部部首筆畫&#65292;將字詞中的每個中文字補充完整&#65281;</p>
+    </header-->
+
+    <header class="app-header">
+      <!--左側&#65306;選單按鈕 + 計時器-->
+      <div class="header-side header-left">
+        <div class="status-item">
+          <span class="icon">&#9201;&#65039;</span>
+          <span id="time-display">00:00</span>
+        </div>
+      </div>
+
+      <!--中央&#65306;主標題 + 縮短的副標-->
+      <div class="header-center">
+        <h1 class="app-title">Stroke Quest</h1>
+        <p class="app-subtitle">根據提示&#65292;將每一個字的筆畫補充完整</p>
+      </div>
+
+      <!--右側&#65306;分數-->
+      <div class="header-side header-right">
+        <div class="status-item">
+          <span class="icon">&#11088;</span>
+          <span class="score-text" id="score-display">0</span>
+        </div>
+      </div>
+    </header>	
+
+    <div class="game-bar">
+      <div class="hint-badge" id="hint-display">💡 提示&#65306;載入中...</div>
+      <div class="level-selector-group hidden">
+        <button class="btn-secondary" id="btn-prev-level">&#9664; 上一關</button>
+        <select id="level-select"></select>
+        <button class="btn-secondary" id="btn-next-level">下一關 &#9654;</button>
+      </div>
+    </div>
+
+    <!--Container where individual character canvas cards will be generated-->
+    <div class="cards-container" id="cards-container"></div>
+
+    <div class="main-controls hidden">
+      <button class="btn-secondary btn-large" id="btn-clear-all">全部重寫</button>
+      <div class="credit" onclick="location.href='https://gsyan888.blogspot.com/2022/10/html5-fun-collection.html';" title="作者:gsyan.顏國雄 更新: 2026/10/10 13:38">
+        Stroke Quest 2026.09.23.v0.3 by gsyan 雄
+      </div>
+      <button class="btn-primary btn-large" id="btn-verify-all">送出答案</button>
+    </div>
+
+    <!--Victory / Result Modal-->
+    <div class="modal-overlay" id="victory-modal">
+      <div class="modal-card">
+        <div class="modal-icon">🎉</div>
+        <div class="modal-title" id="modal-title">恭喜通關&#65281;</div>
+        <div class="modal-body" id="modal-body">你成功完成了詞語&#65281;</div>
+        <button class="btn-primary btn-large" id="btn-modal-next" style="width: 100%;">進入下一關</button>
+      </div>
+    </div>
+
+    <!--老師專用題庫產生器-->
+    <div class="builder-container hidden" id="teacher-builder">
+      <h2><img class="icon-bear" src="https://gsyan888.github.io/html5_fun/assets/icon-gsyan-bear.svg" /> Stroke Quest 自製遊戲產生器</h2>
+
+      <!--分頁標籤-->
+      <div class="tabs">
+        <button class="tab-btn active" onclick="goToStep(1)">1. 輸入網址</button>
+        <button class="tab-btn" disabled="" id="tab2-btn" onclick="goToStep(2)">2. 選取答案欄位</button>
+        <button class="tab-btn" disabled="" id="tab3-btn" onclick="goToStep(3)">3. 選取提示欄位</button>
+        <button class="tab-btn" disabled="" id="tab4-btn" onclick="goToStep(4)">4. 產生遊戲網址</button>
+      </div>
+
+      <!--步驟 1&#65306;輸入網址-->
+      <div class="step-content active" id="step1">
+        <p>請貼上 Google 試算表網址&#65288;請確定已設定為&#12300;<strong>知道連結的任何人均可檢視</strong>&#12301;&#65289;</p>
+        <input id="sheet-url-input" placeholder="https://docs.google.com/spreadsheets/d/..." style="padding: 8px; width: 100%;" type="text" />
+        <button class="btn-next" onclick="processUrl()">下一步</button>
+        <p id="url-error" style="color: red; display: none;">無法解析網址&#65292;請確認格式&#12290;</p>
+      </div>
+
+      <!--步驟 2&#65306;選取語詞欄位-->
+      <div class="step-content" id="step2">
+        <p>請選擇哪一個欄位是&#12300;<strong>語詞 / 答案</strong>&#12301;&#65306;</p>
+        <select id="cq-select" onchange="highlightColumn('cq-select')"></select>
+        <div class="table-preview-container" id="preview-table-cq"></div>
+        <button class="btn-next" onclick="goToStep(3)">下一步</button>
+      </div>
+
+      <!--步驟 3&#65306;選取提示欄位-->
+      <div class="step-content" id="step3">
+        <p>請選擇哪一個欄位是&#12300;<strong>提示 / 題目說明</strong>&#12301;&#65306;</p>
+        <select id="ch-select" onchange="highlightColumn('ch-select')"></select>
+        <div class="table-preview-container" id="preview-table-ch"></div>
+        <button class="btn-next" onclick="generateGame()">產生遊戲網址</button>
+      </div>
+
+      <!--步驟 4&#65306;產生結果-->
+      <div class="step-content" id="step4">
+        <h3>💡 遊戲連結已產生&#65281;</h3>
+        <p>您可以複製以下網址分享給學生&#65292;或直接下載 QR Code&#65306;</p>
+
+        <input id="final-url" readonly="" style="margin-bottom: 10px; padding: 8px; width: 100%;" type="text" />
+
+        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+          <button onclick="copyUrl()">複製網址</button>
+          <button onclick="testGame()" style="background-color: #22c55e; color: white;">開啟測試</button>
+        </div>
+
+        <div style="text-align: center;">
+          <p>QR Code (可掃描使用)</p>
+          <img alt="QR Code" id="qrcode-img" src="" style="border-radius: 8px; border: 2px solid rgb(204, 204, 204);" />
+        </div>
+      </div>
+    </div>	
+
+
+    <!--左上角漢堡選單按鈕-->
+    <button id="menu-btn" onclick="openSidebar()">&#9776;</button>
+
+    <!--側邊欄背景遮罩 (點擊黑幕也能關閉側欄)-->
+    <div id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <!--側邊欄主體-->
+    <div id="sidebar">
+      <div class="sidebar-header">
+        <h3><img class="icon-bear" src="https://gsyan888.github.io/html5_fun/assets/icon-gsyan-bear.svg" /> 遊戲選單</h3>
+        <button id="close-sidebar-btn" onclick="closeSidebar()">&#10006;</button>
+      </div>
+
+      <div class="sidebar-content">
+        <!--這裡可以自由新增您的自訂選項-->
+        <button class="sidebar-item" onclick="openBankModal(); closeSidebar();">&#11088; 選擇各版本題庫</button>
+        <div style="background-color: #e0e0e0; height: 1px; margin: 16px auto; width: 100%;"></div>
+        <button class="sidebar-item" onclick="location.href='https://gsyan888.blogspot.com/2026/09/stroke-quest.html';">&#9670; 關於 Stroke Quest 字詞解謎</button>
+        <button class="sidebar-item" onclick="openBuilder(); closeSidebar();">&#9670; 自製遊戲產生器</button>
+        <button class="sidebar-item" onclick="location.href='https://gsyan888.blogspot.com/2022/10/html5-fun-collection.html';">&#9670; HTML5 FUN 遊戲集</button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-content" onclick="location.href='https://gsyan888.blogspot.com/2022/10/html5-fun-collection.html';" title="作者:gsyan.顏國雄 更新: 2026/10/10 13:38">
+          2026.09.23.v0.3 by gsyan 雄 
+        </div>		
+      </div>
+    </div>
+
+    <!--題庫選擇選單背景遮罩-->
+    <div id="bank-modal-overlay">
+      <!--題庫選擇選單主體-->
+      <div id="bank-modal">
+        <h2 style="color: #1e293b; margin-top: 0px; text-align: center;"><img class="icon-bear" src="https://gsyan888.github.io/html5_fun/assets/icon-gsyan-bear.svg" /> Stroke Quest 選擇題庫</h2>
+
+        <div class="bank-form">
+          <div class="bank-form-group">
+            <label>題型&#65306;</label>
+            <select id="bank-type">
+              <option value="words">生字詞</option>
+              <option value="idioms">成語</option>
+            </select>
+          </div>
+
+          <div class="bank-form-group">
+            <label>學期&#65306;</label>
+            <select id="bank-semester">
+              <option value="1151">115 學年度 上學期</option>
+            </select>
+          </div>
+
+          <div class="bank-form-group">
+            <label>版本&#65306;</label>
+            <select id="bank-press">
+              <option value="南一">南一版</option>
+              <option value="康軒">康軒版</option>
+              <option value="翰林">翰林版</option>
+            </select>
+          </div>
+
+          <div class="bank-form-group">
+            <label>年級&#65306;</label>
+            <select id="bank-grade">
+              <option value="1">一年級</option>
+              <option value="2">二年級</option>
+              <option value="3">三年級</option>
+              <option value="4">四年級</option>
+              <option value="5">五年級</option>
+              <option value="6">六年級</option>
+            </select>
+          </div>
+
+          <div class="bank-form-group">
+            <label>課別&#65306;</label>
+            <select id="bank-lesson">
+              <option value="1">第一課</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!--底部按鈕區-->
+        <div class="bank-actions">
+          <button class="btn-bank btn-close" onclick="closeBankModal()">關閉</button>
+          <button class="btn-bank btn-qr" onclick="generateBankQRCode()">📱 QRcode</button>
+          <button class="btn-bank btn-start" onclick="startBankGame()">🚀 開始玩</button>
+        </div>
+      </div>
+    </div>
+    <!--專屬 QR Code 顯示背景遮罩-->
+    <div id="qrcode-modal-overlay">
+      <div id="qrcode-modal">
+        <h2 style="color: #1e293b; margin-top: 0px; text-align: center;">📱 掃描分享遊戲</h2>
+        <p style="color: #64748b; font-size: 14px; margin-bottom: 20px; text-align: center;">
+          請讓學生掃描下方條碼&#65292;或點擊網址複製
+        </p>
+
+        <!--放大的 QR Code-->
+        <div style="text-align: center;">
+          <img alt="QR Code" id="qrcode-large-img" src="" style="background: white; border-radius: 12px; border: 2px solid rgb(226, 232, 240); box-shadow: rgba(0, 0, 0, 0.05) 0px 4px 6px; height: 250px; padding: 10px; width: 250px;" />
+        </div>
+
+        <!--網址顯示框-->
+        <div style="margin-bottom: 24px; margin-top: 20px;">
+          <input id="qrcode-large-url" onclick="copyLargeUrl()" readonly="" style="background: rgb(248, 250, 252); border-radius: 8px; border: 2px solid rgb(226, 232, 240); box-sizing: border-box; color: #334155; cursor: pointer; font-size: 14px; padding: 12px; text-align: center; width: 100%;" type="text" />
+        </div>
+
+        <!--底部按鈕區-->
+        <div class="bank-actions">
+          <!--點擊後返回題庫選單-->
+          <button class="btn-bank btn-close" onclick="closeQRCodeModal()">&#11013;&#65039; 返回選單</button>
+          <button class="btn-bank btn-qr" onclick="copyLargeUrl()" style="background-color: #3b82f6;">📋 複製網址</button>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</div>
+
+
+<!--音效元素-->
+<!--<audio id="match-sound">
+  <source src="https://cdn.phaserfiles.com/v385/assets/games/emoji-match/sounds/match.mp3" type="audio/mpeg"></source>
+</audio>
+<audio id="correct-sound">
+  <source src="https://gsyan888.github.io/assets/ddcar/audio-goal.mp3" type="audio/mpeg"></source>
+</audio>
+<audio id="wrong-sound">
+  <source src="https://gsyan888.github.io/assets/ddcar/audio-goal.mp3" type="audio/mpeg"></source>
+</audio>
+<audio id="click-sound">
+  <source src="https://gsyan888.github.io/html5_fun/assets/sound-start.mp3" type="audio/mpeg"></source>
+</audio>-->
+
+<!-- 遊戲程式：Stroke Quest 字詞解謎 by gsyan 顏國雄 https://gsyan888.blogspot.com/p/stroke-quest.html（備份副本，原樣保留） -->
+<script id="settingSrc" type="text/plain">
+questionLines = function(){/*--這一行請勿更改--
+鬧鐘##能夠設定時間，使其發出聲響提醒人的時鐘。
+買賣##買進和賣出的生意。
+鐵鎚##用鐵做成、用來敲打東西的工具。
+夫妻##丈夫和妻子。
+敲鼓##用鼓棒打鼓。
+敲打##用東西打。
+雙倍##兩倍。
+燈謎##寫在燈籠上讓人猜的謎語。
+妻子##男子的配偶，太太。
+內心##心裡面。
+小精靈##童話裡身材小小、有魔法的人物。
+舞蹈##隨著音樂跳舞的表演。
+耐心##心情平和而不厭煩、急躁。
+賣貨##把貨物賣出去。
+皮革##加工處理過的動物皮。
+鐘聲##敲鐘發出的聲音。
+謎團##比喻事物隱晦不清，讓人難以明白、理解。
+國內##國家的境內。
+機靈##聰明、反應快。
+循規蹈矩##遵守禮法，不踰越法度。
+福至心靈##形容運氣來時，心思突然變得靈敏起來。
+旁敲側擊##說話或寫文章不從正面直接說，而是用從旁比喻或暗示來表達。
+洗心革面##比喻徹底悔悟，改過遷善。
+心滿意足##心中非常滿足。
+事半功倍##形容費力少而收效大。
+手舞足蹈##手、腳舞動跳躍，形容非常高興。
+嘖嘖稱奇##對事物的奇妙讚嘆不已。
+蹦蹦跳跳##一跳一跳的，形容活潑開心。
+吃苦耐勞##能忍受辛苦和勞累。
+微不足道##非常小，不值得一提。
+勇氣倍增##勇氣增加了好幾倍。
+-----*/}
+</script>
+<script>window.WG_ENGINE = "../engine/";
+window.GAME_CFG = {"key":"strokequest","name":"Stroke Quest 字詞解謎","title":"康軒版國語四上　第十二課　老鞋匠和小精靈","module":"strokequest","bg":"#f1f5f9","kind":"list","knobs":[],"labels":["鬧鐘","買賣","鐵鎚","夫妻","敲鼓","敲打","雙倍","燈謎","妻子","內心","小精靈","舞蹈","耐心","賣貨","皮革","鐘聲","謎團","國內","機靈","循規蹈矩","福至心靈","旁敲側擊","洗心革面","心滿意足","事半功倍","手舞足蹈","嘖嘖稱奇","蹦蹦跳跳","吃苦耐勞","微不足道","勇氣倍增"],"optVar":""};</script>
+<script>
+/* 讓雄老師部落格上的兩款遊戲（PARTDLE 兜一兜、Stroke Quest 字詞解謎）在我們的網站上用本課題庫玩。
+ * 不改雄老師的遊戲程式，只在它「載入外部檔案」的那一刻接手：
+ *  1. 題庫：遊戲原本要向 Google 試算表要題目；遇到我們的假試算表代號時，直接把本課語詞交給它，不連網。
+ *  2. 部件／拼音資料：原本從雄網站下載，改成讀 engine/ 裡的備份。
+ * 需要頁面先設定 window.WG_ENGINE（engine 資料夾的相對路徑）。 */
+(function () {
+  var ENG = window.WG_ENGINE || '../engine/';
+  window.WG_LOCAL_ID = 'wordgamesLocalBank0000000000000000';
+  var MAP = [
+    [/^https:\/\/gsyan888\.github\.io\/html5_fun\/html5_stroke_parts\/(stroke_parts_data|stroke_component)\.js.*$/, ENG + 'html5_partdle/$1.js'],
+    [/^https:\/\/gsyan888\.github\.io\/html5_fun\/assets\/pinyin\.js.*$/, ENG + 'html5_partdle/pinyin.js']
+  ];
+  function handle(n) {
+    if (!n || n.tagName !== 'SCRIPT' || !n.src) return false;
+    if (n.src.indexOf(window.WG_LOCAL_ID) >= 0) {
+      // 假試算表：把本課語詞包成 Google 試算表的回覆格式
+      setTimeout(function () {
+        var q = window.google && window.google.visualization && window.google.visualization.Query;
+        if (q && typeof q.setResponse === 'function' && typeof window.WG_GVIZ === 'function') q.setResponse(window.WG_GVIZ());
+      }, 30);
+      return true;
+    }
+    MAP.forEach(function (m) { if (m[0].test(n.src)) n.src = n.src.replace(m[0], m[1]); });
+    return false;
+  }
+  ['appendChild', 'insertBefore'].forEach(function (name) {
+    var orig = Node.prototype[name];
+    Node.prototype[name] = function (n) { if (handle(n)) return n; return orig.apply(this, arguments); };
+  });
+})();
+
+</script>
+<script src="../engine/html5_strokequest/gsheet.js"></script>
+<script src="../engine/html5_partdle/stroke_parts_data.js"></script>
+<script src="../engine/html5_strokequest/strokequest.js"></script>
+<script>
+window.WG_LAUNCH = function (lines) {
+  var Q = lines.map(function (l) { var f = l.split('##'); return [f[0], f[1] || '本課語詞']; });
+  window.fetchQuestionFromeSheet = async function () { return Q; };
+  window.start();
+};
+</script>
+<script>
+/* 遊戲設定頁（進遊戲前出現）：老師可調選項數、時間、題數、要用哪些語詞。
+ * 由 build.js 內嵌到每個遊戲頁。不改雄老師的遊戲程式，只在啟動前改好這一頁的題庫與設定數字。
+ * 需要頁面上有：#settingSrc（題庫原文）、window.GAME_CFG、window.ENGINE_SRC。 */
+(function () {
+  var CFG = window.GAME_CFG, SRC = document.getElementById('settingSrc').textContent;
+  var KEY = 'wg-setup:' + location.pathname.replace(/[^\/]*$/, '') + CFG.key;
+  var RE = /(questionLines = function\(\)\{\/\*--這一行請勿更改--\n)([\s\S]*?)(\n-----\*\/\})/;
+  var m = SRC.match(RE), body = m ? m[2] : '';
+  var lines = body.split('\n').filter(function (l) { return l.trim() !== ''; });
+
+  // 題目分組：同一個語詞（答案）的題目放一起，勾選時一起開關
+  var groups = [], byLabel = {};
+  if (CFG.kind === 'crossword') {
+    var cur = [];
+    lines.forEach(function (l) {
+      if (/^=====/.test(l)) { if (cur.length) groups.push({ label: cur.map(function (x) { return x.split('##')[0]; }).join('、'), lines: cur.concat([l]) }); cur = []; }
+      else cur.push(l);
+    });
+  } else {
+    lines.forEach(function (l, i) {
+      var lab = (CFG.labels && CFG.labels[i]) || l.split('##')[0];
+      if (!byLabel[lab]) { byLabel[lab] = { label: lab, lines: [] }; groups.push(byLabel[lab]); }
+      byLabel[lab].lines.push(l);
+    });
+  }
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function defaults() {
+    var s = { off: [], knobs: {} };
+    (CFG.knobs || []).forEach(function (k) { s.knobs[k.id] = k.def; });
+    return s;
+  }
+  var st = load() || defaults();
+  (CFG.knobs || []).forEach(function (k) { if (!(k.id in st.knobs)) st.knobs[k.id] = k.def; });
+
+  var css = document.createElement('style');
+  css.textContent = '#setup{position:fixed;inset:0;z-index:99999;overflow:auto;background:#fffaf0;color:#3a2a10;font-family:"PingFang TC","Microsoft JhengHei",sans-serif;padding:16px;box-sizing:border-box}' +
+    '#setup *{box-sizing:border-box}#setup h1{margin:0 0 4px;font-size:clamp(26px,3vw,40px)}#setup .sub{font-size:clamp(16px,1.5vw,20px);color:#7a6440;margin:0 0 14px}' +
+    '#setup .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%}@media(min-width:1000px){#setup .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}' +
+    '#setup .box{background:#fff;border:3px solid #f0c060;border-radius:18px;padding:14px 16px}#setup h2{margin:0 0 10px;font-size:clamp(20px,2vw,28px)}' +
+    '#setup .row{margin:0 0 14px}#setup .row .lab{font-size:clamp(18px,1.7vw,24px);font-weight:700;margin-bottom:6px}#setup .row .hint{font-size:15px;color:#8a7a60;margin-top:4px}' +
+    '#setup .seg{display:flex;flex-wrap:wrap;gap:8px}#setup .seg button,#setup .chip,#setup .tool{font:inherit;font-size:clamp(18px,1.6vw,22px);min-height:48px;padding:6px 16px;border-radius:12px;border:2px solid #e0b060;background:#fff8e6;color:#3a2a10;cursor:pointer}' +
+    '#setup .seg button.on{background:#e07a00;border-color:#e07a00;color:#fff;font-weight:700}' +
+    '#setup .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:8px;max-height:46vh;overflow:auto;padding:2px}' +
+    '#setup .chip{text-align:left;display:flex;align-items:center;gap:8px;word-break:break-all}#setup .chip.off{background:#eee;border-color:#ccc;color:#999;text-decoration:line-through}' +
+    '#setup .chip i{font-style:normal;font-size:15px;color:#8a7a60;margin-left:auto;white-space:nowrap}#setup .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}' +
+    '#setup .count{font-size:clamp(18px,1.6vw,22px);font-weight:700}#setup .warn{color:#c0392b;font-weight:700;font-size:clamp(17px,1.5vw,21px);min-height:1.4em;margin-top:8px}' +
+    '#setup .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}#setup .start{font:inherit;font-size:clamp(26px,2.6vw,36px);font-weight:700;padding:14px 40px;border:0;border-radius:18px;background:#2e9e3e;color:#fff;cursor:pointer;flex:1 1 280px}' +
+    '#setup .start:disabled{background:#aaa;cursor:not-allowed}#setup .reset{font:inherit;font-size:clamp(18px,1.6vw,22px);padding:10px 20px;border-radius:14px;border:2px solid #c9a060;background:#fff;cursor:pointer}' +
+    '#gameBar{position:fixed;left:6px;bottom:6px;z-index:2147483647;display:flex;gap:6px}#gameBar a,#gameBar button{font-size:22px;padding:8px 14px;border-radius:12px;border:0;background:rgba(255,255,255,.85);color:#3a2a10;cursor:pointer;font-family:inherit;text-decoration:none;box-shadow:0 1px 4px #0003}' +
+    '#setup .back{display:inline-block;font-size:clamp(18px,1.6vw,22px);margin:0 0 8px;color:#1f5fa8;text-decoration:none;padding:6px 14px;border:2px solid #9cc0e8;border-radius:12px;background:#fff}';
+  document.head.appendChild(css);
+
+  var root = document.createElement('div'); root.id = 'setup';
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+  function render() {
+    root.innerHTML = '';
+    var back = el('a', 'back', '← 回遊戲選單'); back.href = 'index.html'; root.appendChild(back);
+    root.appendChild(el('h1', null, '⚙️ ' + CFG.name + '　遊戲設定'));
+    root.appendChild(el('p', 'sub', CFG.title + '　｜　調好後按「開始遊戲」。設定會記在這台電腦／平板，下次打開還是一樣。'));
+    var wrap = el('div', 'wrap');
+    // 左：數字設定
+    var left = el('div', 'box'); left.appendChild(el('h2', null, '難易度'));
+    (CFG.knobs || []).forEach(function (k) {
+      var row = el('div', 'row'); row.appendChild(el('div', 'lab', k.label));
+      var seg = el('div', 'seg');
+      k.opts.forEach(function (o) {
+        var b = el('button', st.knobs[k.id] === o[0] ? 'on' : '', o[1]);
+        b.type = 'button';
+        b.onclick = function () { st.knobs[k.id] = o[0]; save(st); render(); };
+        seg.appendChild(b);
+      });
+      row.appendChild(seg); if (k.hint) row.appendChild(el('div', 'hint', k.hint));
+      left.appendChild(row);
+    });
+    if (!(CFG.knobs || []).length) left.appendChild(el('div', 'hint', '這款遊戲沒有可調的數字，可以在右邊減少題目。'));
+    wrap.appendChild(left);
+    // 右：題目／語詞
+    var right = el('div', 'box'); right.appendChild(el('h2', null, CFG.kind === 'crossword' ? '要玩哪幾組' : '要用哪些語詞（按一下可取消）'));
+    var on = groups.filter(function (g) { return st.off.indexOf(g.label) < 0; });
+    var tools = el('div', 'tools');
+    var cnt = el('span', 'count', '已選 ' + on.length + ' / ' + groups.length + (CFG.kind === 'crossword' ? ' 組' : ' 個'));
+    var all = el('button', 'tool', '全選'); all.type = 'button'; all.onclick = function () { st.off = []; save(st); render(); };
+    var none = el('button', 'tool', '全不選'); none.type = 'button'; none.onclick = function () { st.off = groups.map(function (g) { return g.label; }); save(st); render(); };
+    tools.appendChild(cnt); tools.appendChild(all); tools.appendChild(none); right.appendChild(tools);
+    var chips = el('div', 'chips');
+    groups.forEach(function (g) {
+      var off = st.off.indexOf(g.label) >= 0;
+      var c = el('button', 'chip' + (off ? ' off' : '')); c.type = 'button';
+      c.appendChild(document.createTextNode((off ? '☐ ' : '☑ ') + g.label));
+      if (CFG.kind !== 'crossword' && g.lines.length > 1) c.appendChild(el('i', null, g.lines.length + ' 題'));
+      c.onclick = function () { var i = st.off.indexOf(g.label); if (i >= 0) st.off.splice(i, 1); else st.off.push(g.label); save(st); render(); };
+      chips.appendChild(c);
+    });
+    right.appendChild(chips);
+    var warn = el('div', 'warn', problem(on));
+    right.appendChild(warn);
+    wrap.appendChild(right);
+    root.appendChild(wrap);
+    var go = el('div', 'go');
+    var start = el('button', 'start', '▶ 開始遊戲'); start.type = 'button'; start.disabled = !!problem(on);
+    start.onclick = function () { launch(on); };
+    var reset = el('button', 'reset', '↺ 恢復預設'); reset.type = 'button';
+    reset.onclick = function () { st = defaults(); save(st); render(); };
+    go.appendChild(start); go.appendChild(reset); root.appendChild(go);
+  }
+
+  function problem(on) {
+    var n = on.length;
+    if (!n) return '至少要選 1 個。';
+    if (CFG.kind === 'bingo') { var c = st.knobs.optionColTotal, need = c * c - 1; if (n < need) return c + '×' + c + ' 賓果至少要選 ' + need + ' 個語詞（現在 ' + n + ' 個），請多選幾個或改小格數。'; }
+    if (CFG.kind === 'choice' && n < 2) return '至少要選 2 個。';
+    return '';
+  }
+
+  // 每題只留 N 個選項（正確答案一定留著）
+  function trimChoice(l, n) {
+    var f = l.split('##'), q = f[0], ans = f[Number(f[1]) + 1], opts = f.slice(2).filter(function (x) { return x !== ans && x.trim() !== ''; });
+    var keep = opts.slice(0, n - 1), pos = Math.floor(Math.random() * (keep.length + 1));
+    keep.splice(pos, 0, ans);
+    return q + '##' + (pos + 1) + '##' + keep.join('##');
+  }
+  function trimMonster(l, n) {
+    var f = l.split('##'); if (f.length < 3) return l;
+    f[2] = f[2].split('~~').slice(0, Math.max(1, n - 1)).join('~~');
+    return f.join('##');
+  }
+
+  function launch(on) {
+    var keep = [];
+    on.forEach(function (g) { keep = keep.concat(g.lines); });
+    var kn = st.knobs;
+    if (CFG.kind === 'choice' && kn.opts) keep = keep.map(function (l) { return trimChoice(l, kn.opts); });
+    if (CFG.kind === 'monster' && kn.opts) keep = keep.map(function (l) { return trimMonster(l, kn.opts); });
+    var text = m ? SRC.replace(RE, function (a, p1, p2, p3) { return p1 + keep.join('\n') + p3; }) : SRC;
+    var extra = [];
+    (CFG.knobs || []).forEach(function (k) { if (k.v) { var v = kn[k.id]; extra.push(k.v + ' = ' + (typeof v === 'string' ? JSON.stringify(v) : v) + ';'); } });
+    if (CFG.kind === 'choice' && kn.opts && CFG.optVar) extra.push(CFG.optVar + ' = ' + kn.opts + ';');
+    text += '\n' + extra.join('\n') + '\n';
+    root.remove();
+    // 部落格版遊戲（PARTDLE、Stroke Quest）：頁面自己提供 WG_LAUNCH，直接把勾選的題目交給它
+    if (typeof window.WG_LAUNCH === 'function') { window.WG_LAUNCH(keep, kn); addBar(); return; }
+    var s = document.createElement('script'); s.id = 'settingJS'; s.type = 'text/javascript'; s.text = text;
+    document.body.appendChild(s);
+    var j = document.createElement('script'); j.id = 'injectionJS'; j.type = 'text/javascript'; j.charset = 'utf-8';
+    j.setAttribute('modulename', CFG.module); j.setAttribute('autostart', 'true'); j.setAttribute('background', CFG.bg);
+    j.onerror = function () { var l = document.getElementById('loading'); if (l) l.textContent = '找不到遊戲程式，請確認資料夾完整或網路正常後重新整理'; };
+    j.src = window.ENGINE_SRC;
+    document.body.appendChild(j);
+    var ld = document.getElementById('loading'); if (ld) { ld.style.display = 'flex'; setTimeout(function () { ld.remove(); }, 2500); }
+    addBar();
+  }
+
+  function addBar() {
+    var bar = el('div'); bar.id = 'gameBar';
+    var menu = el('a', null, '🏠 遊戲選單'); menu.href = 'index.html'; menu.title = '回到這一課的遊戲選單';
+    var gear = el('button', null, '⚙️ 設定'); gear.type = 'button'; gear.title = '回到遊戲設定';
+    gear.onclick = function () { location.reload(); };
+    bar.appendChild(menu); bar.appendChild(gear);
+    document.body.appendChild(bar);
+  }
+
+  render();
+  document.body.appendChild(root);
+})();
+
+</script>
+</body></html>

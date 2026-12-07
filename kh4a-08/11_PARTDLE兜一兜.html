@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>PARTDLE 兜一兜｜康軒版國語四上　第八課　建築界的長頸鹿</title>
+<link rel="stylesheet" href="../engine/html5_partdle/partdle.css">
+<style>html,body{margin:0;min-height:100%;background:#ffffff;font-family:"PingFang TC","Microsoft JhengHei",sans-serif}#sidebarOpenBtn,#mySidebar{display:none!important}#gameBar{left:110px!important;top:8px!important;bottom:auto!important}</style>
+</head><body>
+<!--==========遊戲畫面開始==========-->
+<div id="gameLogo" class="gameLogo hidden"><div class="gameLogoLabel">載入程式中...</div></div>
+<div id="HTML5FunWrapper">
+  <div id="gameWrapper">
+    <label class="gameCaption">PARTDLE 兜一兜</label>
+	<label class="score">0</label>
+	<label class="q-number">-/-</label>
+    <div id="practice"></div>
+	<div class="dicLink"></div>
+
+    <div id="mySidebar" style="left: -206px;">
+      <h2>選單</h2>
+      <ul>
+        <li onclick="openMenu('.closeButton');">關於 PARTDLE</li>
+        <li onclick="openMenu('#playButton2');">挑戰國小各版本生詞</li>
+        <li onclick="openMenu('#playButton');">成語 50 大挑戰</li>
+        <li onclick="openMenu('#playButton4');">成語 101 大挑戰</li>
+        <li onclick="openMenu('https://gsyan888.blogspot.com/p/stroke-quest.html?bank');">各版本字詞解謎</li>
+      </ul>
+      <hr style="width:85%;margin-top:50px;" />
+      <ul>
+        <li onclick="openMenu('https://gsyan888.blogspot.com/2022/10/html5-fun-collection.html');">HTML5 FUN 精選</li>
+      </ul>
+      <p class="mySidebarFooter" onclick="openMenu('https://gsyan888.blogspot.com/');">2024.06.14 by 雄.gsyan</p>
+      <button id="sidebarCloseBtn" class="sidebarCloseBtn" title="關閉側欄">&times;</button>
+      <!--button id="sidebarOpenBtn" title="開啟側欄選單">&#9776;</button-->
+      <button id="sidebarOpenBtn" title="開啟側欄選單"><svg xmlns="http://www.w3.org/2000/svg" height="32" viewBox="0 0 24 24" width="32" focusable="false" aria-hidden="true" style="pointer-events: none;fill: currentcolor;"><path d="M20 5H4a1 1 0 000 2h16a1 1 0 100-2Zm0 6H4a1 1 0 000 2h16a1 1 0 000-2Zm0 6H4a1 1 0 000 2h16a1 1 0 000-2Z"></path></svg></button>
+    </div>
+    
+	<div class="message"></div>
+	<div class="credit"><label onclick="window.open('https://gsyan888.blogspot.com/', '_blank');" title="gsyan::雄::update 2025.01.02. 23:52:00">2024.06.14.v.1.7 by gsyan</label></div>
+	<button aria-label="close" class="btn closeButton" onclick="setVisibility(0);" title="關閉">X</button>	
+  </div>
+  <div class="debug"></div>
+</div>
+<!--==========遊戲畫面結束==========-->
+
+<!-- 遊戲程式：PARTDLE 兜一兜 by gsyan 顏國雄 https://gsyan888.blogspot.com/2024/06/html5-fun-partdle.html（備份副本，原樣保留） -->
+<script id="settingSrc" type="text/plain">
+questionLines = function(){/*--這一行請勿更改--
+蛋塔##用酥皮包著雞蛋內餡烤成的點心。
+尼龍繩##用尼龍做成的繩子，輕巧又堅固。
+晴天##天空晴朗、沒有雲雨的天氣。
+連通橋##連接兩棟建築物的橋。
+吉隆坡##馬來西亞的首都。
+震驚##非常吃驚。
+通訊##信件、訊息或信號的傳遞。
+長頸鹿##脖子很長、身上有斑紋的動物。
+地震##由地球內部變動所引起的地殼位移。
+容器##可以裝東西的器具。
+大樓##高大的樓房。
+樓梯##上下樓走的階梯。
+代理人##受別人委託，代替他辦事的人。
+代表##象徵某種意思。
+經濟##和金錢、生產、消費有關的事。
+橋梁##架在河上或路上方便通行的建築。
+天橋##架在馬路上方給行人通過的橋。
+喜訊##令人高興的消息。
+肩頸##肩膀和脖子。
+臨時##事情發生的時候；短時間的。
+阻尼器##裝在高樓裡，用來減少搖晃的裝置。
+阻止##使停止；不讓進行。
+吉祥##好運、順利。
+燈塔##建在海邊，夜晚發光指引船隻的高塔。
+京城##國家的首都。
+同舟共濟##比喻同心協力，戰勝困難。
+風雨無阻##不論發生何種情況，心意或行動依舊不變。
+聚沙成塔##比喻積少成多。
+吉人天相##吉善的人自有上天的幫助。
+器宇軒昂##形容人的神采奕奕，氣度不凡。
+積少成多##累積少量而成多數。
+震耳欲聾##形容聲音很大，幾乎要將耳朵震聾。
+居高臨下##位在高處，可向下俯視。
+-----*/}
+</script>
+<script>window.WG_ENGINE = "../engine/";
+window.GAME_CFG = {"key":"partdle","name":"PARTDLE 兜一兜","title":"康軒版國語四上　第八課　建築界的長頸鹿","module":"partdle","bg":"#ffffff","kind":"list","knobs":[],"labels":["蛋塔","尼龍繩","晴天","連通橋","吉隆坡","震驚","通訊","長頸鹿","地震","容器","大樓","樓梯","代理人","代表","經濟","橋梁","天橋","喜訊","肩頸","臨時","阻尼器","阻止","吉祥","燈塔","京城","同舟共濟","風雨無阻","聚沙成塔","吉人天相","器宇軒昂","積少成多","震耳欲聾","居高臨下"],"optVar":""};</script>
+<script>
+/* 讓雄老師部落格上的兩款遊戲（PARTDLE 兜一兜、Stroke Quest 字詞解謎）在我們的網站上用本課題庫玩。
+ * 不改雄老師的遊戲程式，只在它「載入外部檔案」的那一刻接手：
+ *  1. 題庫：遊戲原本要向 Google 試算表要題目；遇到我們的假試算表代號時，直接把本課語詞交給它，不連網。
+ *  2. 部件／拼音資料：原本從雄網站下載，改成讀 engine/ 裡的備份。
+ * 需要頁面先設定 window.WG_ENGINE（engine 資料夾的相對路徑）。 */
+(function () {
+  var ENG = window.WG_ENGINE || '../engine/';
+  window.WG_LOCAL_ID = 'wordgamesLocalBank0000000000000000';
+  var MAP = [
+    [/^https:\/\/gsyan888\.github\.io\/html5_fun\/html5_stroke_parts\/(stroke_parts_data|stroke_component)\.js.*$/, ENG + 'html5_partdle/$1.js'],
+    [/^https:\/\/gsyan888\.github\.io\/html5_fun\/assets\/pinyin\.js.*$/, ENG + 'html5_partdle/pinyin.js']
+  ];
+  function handle(n) {
+    if (!n || n.tagName !== 'SCRIPT' || !n.src) return false;
+    if (n.src.indexOf(window.WG_LOCAL_ID) >= 0) {
+      // 假試算表：把本課語詞包成 Google 試算表的回覆格式
+      setTimeout(function () {
+        var q = window.google && window.google.visualization && window.google.visualization.Query;
+        if (q && typeof q.setResponse === 'function' && typeof window.WG_GVIZ === 'function') q.setResponse(window.WG_GVIZ());
+      }, 30);
+      return true;
+    }
+    MAP.forEach(function (m) { if (m[0].test(n.src)) n.src = n.src.replace(m[0], m[1]); });
+    return false;
+  }
+  ['appendChild', 'insertBefore'].forEach(function (name) {
+    var orig = Node.prototype[name];
+    Node.prototype[name] = function (n) { if (handle(n)) return n; return orig.apply(this, arguments); };
+  });
+})();
+
+</script>
+<script src="../engine/html5_partdle/partdle.js"></script>
+<script>
+window.WG_LAUNCH = function (lines) {
+  var words = lines.map(function (l) { return l.split('##')[0]; });
+  window.WG_GVIZ = function () { return { status: 'ok', table: { cols: [{ label: '' }], parsedNumHeaders: 0, rows: words.map(function (w) { return { c: [{ v: w }] }; }) } }; };
+  history.replaceState(null, '', location.pathname + '?id=' + window.WG_LOCAL_ID);
+  window.start();
+};
+</script>
+<script>
+/* 遊戲設定頁（進遊戲前出現）：老師可調選項數、時間、題數、要用哪些語詞。
+ * 由 build.js 內嵌到每個遊戲頁。不改雄老師的遊戲程式，只在啟動前改好這一頁的題庫與設定數字。
+ * 需要頁面上有：#settingSrc（題庫原文）、window.GAME_CFG、window.ENGINE_SRC。 */
+(function () {
+  var CFG = window.GAME_CFG, SRC = document.getElementById('settingSrc').textContent;
+  var KEY = 'wg-setup:' + location.pathname.replace(/[^\/]*$/, '') + CFG.key;
+  var RE = /(questionLines = function\(\)\{\/\*--這一行請勿更改--\n)([\s\S]*?)(\n-----\*\/\})/;
+  var m = SRC.match(RE), body = m ? m[2] : '';
+  var lines = body.split('\n').filter(function (l) { return l.trim() !== ''; });
+
+  // 題目分組：同一個語詞（答案）的題目放一起，勾選時一起開關
+  var groups = [], byLabel = {};
+  if (CFG.kind === 'crossword') {
+    var cur = [];
+    lines.forEach(function (l) {
+      if (/^=====/.test(l)) { if (cur.length) groups.push({ label: cur.map(function (x) { return x.split('##')[0]; }).join('、'), lines: cur.concat([l]) }); cur = []; }
+      else cur.push(l);
+    });
+  } else {
+    lines.forEach(function (l, i) {
+      var lab = (CFG.labels && CFG.labels[i]) || l.split('##')[0];
+      if (!byLabel[lab]) { byLabel[lab] = { label: lab, lines: [] }; groups.push(byLabel[lab]); }
+      byLabel[lab].lines.push(l);
+    });
+  }
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function defaults() {
+    var s = { off: [], knobs: {} };
+    (CFG.knobs || []).forEach(function (k) { s.knobs[k.id] = k.def; });
+    return s;
+  }
+  var st = load() || defaults();
+  (CFG.knobs || []).forEach(function (k) { if (!(k.id in st.knobs)) st.knobs[k.id] = k.def; });
+
+  var css = document.createElement('style');
+  css.textContent = '#setup{position:fixed;inset:0;z-index:99999;overflow:auto;background:#fffaf0;color:#3a2a10;font-family:"PingFang TC","Microsoft JhengHei",sans-serif;padding:16px;box-sizing:border-box}' +
+    '#setup *{box-sizing:border-box}#setup h1{margin:0 0 4px;font-size:clamp(26px,3vw,40px)}#setup .sub{font-size:clamp(16px,1.5vw,20px);color:#7a6440;margin:0 0 14px}' +
+    '#setup .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%}@media(min-width:1000px){#setup .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}' +
+    '#setup .box{background:#fff;border:3px solid #f0c060;border-radius:18px;padding:14px 16px}#setup h2{margin:0 0 10px;font-size:clamp(20px,2vw,28px)}' +
+    '#setup .row{margin:0 0 14px}#setup .row .lab{font-size:clamp(18px,1.7vw,24px);font-weight:700;margin-bottom:6px}#setup .row .hint{font-size:15px;color:#8a7a60;margin-top:4px}' +
+    '#setup .seg{display:flex;flex-wrap:wrap;gap:8px}#setup .seg button,#setup .chip,#setup .tool{font:inherit;font-size:clamp(18px,1.6vw,22px);min-height:48px;padding:6px 16px;border-radius:12px;border:2px solid #e0b060;background:#fff8e6;color:#3a2a10;cursor:pointer}' +
+    '#setup .seg button.on{background:#e07a00;border-color:#e07a00;color:#fff;font-weight:700}' +
+    '#setup .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:8px;max-height:46vh;overflow:auto;padding:2px}' +
+    '#setup .chip{text-align:left;display:flex;align-items:center;gap:8px;word-break:break-all}#setup .chip.off{background:#eee;border-color:#ccc;color:#999;text-decoration:line-through}' +
+    '#setup .chip i{font-style:normal;font-size:15px;color:#8a7a60;margin-left:auto;white-space:nowrap}#setup .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}' +
+    '#setup .count{font-size:clamp(18px,1.6vw,22px);font-weight:700}#setup .warn{color:#c0392b;font-weight:700;font-size:clamp(17px,1.5vw,21px);min-height:1.4em;margin-top:8px}' +
+    '#setup .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}#setup .start{font:inherit;font-size:clamp(26px,2.6vw,36px);font-weight:700;padding:14px 40px;border:0;border-radius:18px;background:#2e9e3e;color:#fff;cursor:pointer;flex:1 1 280px}' +
+    '#setup .start:disabled{background:#aaa;cursor:not-allowed}#setup .reset{font:inherit;font-size:clamp(18px,1.6vw,22px);padding:10px 20px;border-radius:14px;border:2px solid #c9a060;background:#fff;cursor:pointer}' +
+    '#gameBar{position:fixed;left:6px;bottom:6px;z-index:2147483647;display:flex;gap:6px}#gameBar a,#gameBar button{font-size:22px;padding:8px 14px;border-radius:12px;border:0;background:rgba(255,255,255,.85);color:#3a2a10;cursor:pointer;font-family:inherit;text-decoration:none;box-shadow:0 1px 4px #0003}' +
+    '#setup .back{display:inline-block;font-size:clamp(18px,1.6vw,22px);margin:0 0 8px;color:#1f5fa8;text-decoration:none;padding:6px 14px;border:2px solid #9cc0e8;border-radius:12px;background:#fff}';
+  document.head.appendChild(css);
+
+  var root = document.createElement('div'); root.id = 'setup';
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+  function render() {
+    root.innerHTML = '';
+    var back = el('a', 'back', '← 回遊戲選單'); back.href = 'index.html'; root.appendChild(back);
+    root.appendChild(el('h1', null, '⚙️ ' + CFG.name + '　遊戲設定'));
+    root.appendChild(el('p', 'sub', CFG.title + '　｜　調好後按「開始遊戲」。設定會記在這台電腦／平板，下次打開還是一樣。'));
+    var wrap = el('div', 'wrap');
+    // 左：數字設定
+    var left = el('div', 'box'); left.appendChild(el('h2', null, '難易度'));
+    (CFG.knobs || []).forEach(function (k) {
+      var row = el('div', 'row'); row.appendChild(el('div', 'lab', k.label));
+      var seg = el('div', 'seg');
+      k.opts.forEach(function (o) {
+        var b = el('button', st.knobs[k.id] === o[0] ? 'on' : '', o[1]);
+        b.type = 'button';
+        b.onclick = function () { st.knobs[k.id] = o[0]; save(st); render(); };
+        seg.appendChild(b);
+      });
+      row.appendChild(seg); if (k.hint) row.appendChild(el('div', 'hint', k.hint));
+      left.appendChild(row);
+    });
+    if (!(CFG.knobs || []).length) left.appendChild(el('div', 'hint', '這款遊戲沒有可調的數字，可以在右邊減少題目。'));
+    wrap.appendChild(left);
+    // 右：題目／語詞
+    var right = el('div', 'box'); right.appendChild(el('h2', null, CFG.kind === 'crossword' ? '要玩哪幾組' : '要用哪些語詞（按一下可取消）'));
+    var on = groups.filter(function (g) { return st.off.indexOf(g.label) < 0; });
+    var tools = el('div', 'tools');
+    var cnt = el('span', 'count', '已選 ' + on.length + ' / ' + groups.length + (CFG.kind === 'crossword' ? ' 組' : ' 個'));
+    var all = el('button', 'tool', '全選'); all.type = 'button'; all.onclick = function () { st.off = []; save(st); render(); };
+    var none = el('button', 'tool', '全不選'); none.type = 'button'; none.onclick = function () { st.off = groups.map(function (g) { return g.label; }); save(st); render(); };
+    tools.appendChild(cnt); tools.appendChild(all); tools.appendChild(none); right.appendChild(tools);
+    var chips = el('div', 'chips');
+    groups.forEach(function (g) {
+      var off = st.off.indexOf(g.label) >= 0;
+      var c = el('button', 'chip' + (off ? ' off' : '')); c.type = 'button';
+      c.appendChild(document.createTextNode((off ? '☐ ' : '☑ ') + g.label));
+      if (CFG.kind !== 'crossword' && g.lines.length > 1) c.appendChild(el('i', null, g.lines.length + ' 題'));
+      c.onclick = function () { var i = st.off.indexOf(g.label); if (i >= 0) st.off.splice(i, 1); else st.off.push(g.label); save(st); render(); };
+      chips.appendChild(c);
+    });
+    right.appendChild(chips);
+    var warn = el('div', 'warn', problem(on));
+    right.appendChild(warn);
+    wrap.appendChild(right);
+    root.appendChild(wrap);
+    var go = el('div', 'go');
+    var start = el('button', 'start', '▶ 開始遊戲'); start.type = 'button'; start.disabled = !!problem(on);
+    start.onclick = function () { launch(on); };
+    var reset = el('button', 'reset', '↺ 恢復預設'); reset.type = 'button';
+    reset.onclick = function () { st = defaults(); save(st); render(); };
+    go.appendChild(start); go.appendChild(reset); root.appendChild(go);
+  }
+
+  function problem(on) {
+    var n = on.length;
+    if (!n) return '至少要選 1 個。';
+    if (CFG.kind === 'bingo') { var c = st.knobs.optionColTotal, need = c * c - 1; if (n < need) return c + '×' + c + ' 賓果至少要選 ' + need + ' 個語詞（現在 ' + n + ' 個），請多選幾個或改小格數。'; }
+    if (CFG.kind === 'choice' && n < 2) return '至少要選 2 個。';
+    return '';
+  }
+
+  // 每題只留 N 個選項（正確答案一定留著）
+  function trimChoice(l, n) {
+    var f = l.split('##'), q = f[0], ans = f[Number(f[1]) + 1], opts = f.slice(2).filter(function (x) { return x !== ans && x.trim() !== ''; });
+    var keep = opts.slice(0, n - 1), pos = Math.floor(Math.random() * (keep.length + 1));
+    keep.splice(pos, 0, ans);
+    return q + '##' + (pos + 1) + '##' + keep.join('##');
+  }
+  function trimMonster(l, n) {
+    var f = l.split('##'); if (f.length < 3) return l;
+    f[2] = f[2].split('~~').slice(0, Math.max(1, n - 1)).join('~~');
+    return f.join('##');
+  }
+
+  function launch(on) {
+    var keep = [];
+    on.forEach(function (g) { keep = keep.concat(g.lines); });
+    var kn = st.knobs;
+    if (CFG.kind === 'choice' && kn.opts) keep = keep.map(function (l) { return trimChoice(l, kn.opts); });
+    if (CFG.kind === 'monster' && kn.opts) keep = keep.map(function (l) { return trimMonster(l, kn.opts); });
+    var text = m ? SRC.replace(RE, function (a, p1, p2, p3) { return p1 + keep.join('\n') + p3; }) : SRC;
+    var extra = [];
+    (CFG.knobs || []).forEach(function (k) { if (k.v) { var v = kn[k.id]; extra.push(k.v + ' = ' + (typeof v === 'string' ? JSON.stringify(v) : v) + ';'); } });
+    if (CFG.kind === 'choice' && kn.opts && CFG.optVar) extra.push(CFG.optVar + ' = ' + kn.opts + ';');
+    text += '\n' + extra.join('\n') + '\n';
+    root.remove();
+    // 部落格版遊戲（PARTDLE、Stroke Quest）：頁面自己提供 WG_LAUNCH，直接把勾選的題目交給它
+    if (typeof window.WG_LAUNCH === 'function') { window.WG_LAUNCH(keep, kn); addBar(); return; }
+    var s = document.createElement('script'); s.id = 'settingJS'; s.type = 'text/javascript'; s.text = text;
+    document.body.appendChild(s);
+    var j = document.createElement('script'); j.id = 'injectionJS'; j.type = 'text/javascript'; j.charset = 'utf-8';
+    j.setAttribute('modulename', CFG.module); j.setAttribute('autostart', 'true'); j.setAttribute('background', CFG.bg);
+    j.onerror = function () { var l = document.getElementById('loading'); if (l) l.textContent = '找不到遊戲程式，請確認資料夾完整或網路正常後重新整理'; };
+    j.src = window.ENGINE_SRC;
+    document.body.appendChild(j);
+    var ld = document.getElementById('loading'); if (ld) { ld.style.display = 'flex'; setTimeout(function () { ld.remove(); }, 2500); }
+    addBar();
+  }
+
+  function addBar() {
+    var bar = el('div'); bar.id = 'gameBar';
+    var menu = el('a', null, '🏠 遊戲選單'); menu.href = 'index.html'; menu.title = '回到這一課的遊戲選單';
+    var gear = el('button', null, '⚙️ 設定'); gear.type = 'button'; gear.title = '回到遊戲設定';
+    gear.onclick = function () { location.reload(); };
+    bar.appendChild(menu); bar.appendChild(gear);
+    document.body.appendChild(bar);
+  }
+
+  render();
+  document.body.appendChild(root);
+})();
+
+</script>
+</body></html>

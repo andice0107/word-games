@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="referrer" content="no-referrer">
+<title>抓鬼特攻隊｜康軒版國語四上　第九課　請到我的家鄉來</title>
+<style>html,body{margin:0;height:100%;background:#5aa02c;font-family:"PingFang TC","Microsoft JhengHei",sans-serif}
+#loading{position:fixed;inset:0;display:none;align-items:center;justify-content:center;font-size:28px;color:#fff;text-shadow:0 2px 4px #0006}</style>
+</head><body>
+<div id="loading">抓鬼特攻隊 載入中…</div>
+<!-- 題庫原文：按「開始遊戲」後，依設定頁的選擇改好，才變成 id="settingJS" 交給雄老師的遊戲 -->
+<script id="settingSrc" type="text/plain">
+/**
+ * modulename: ghost
+ * template: editor/templates/ghost-q-set-1.js
+ * 教材：康軒版國語四上　第九課　請到我的家鄉來
+ * 產生工具：雄網站遊戲套教材（遊戲程式來自 HTML5 FUN by 顏國雄 gsyan）
+ */
+//=======================================================
+// HTML5 FUN 題庫設定檔 ghost (出題光碟格式)
+//=======================================================
+
+//基本設定
+
+//------------------------------
+//答對時加幾分
+//------------------------------
+scoreToAdd = 10;		
+
+//------------------------------
+//答錯時扣幾分
+//------------------------------
+scoreToMinus = -5;	
+
+//------------------------------
+//選項出現後,停留的秒數
+//------------------------------
+holdTime = 2;
+
+//------------------------------
+//一題或一關必須在幾秒鐘內找到答案
+//複選題需要的時間較長，單選題可設短一點
+//------------------------------
+timerStartSeconds = 30;
+
+//------------------------------
+//Google TTS 文字轉語音的設定
+//------------------------------
+//念[題目]時用的語言代碼:  'en-US' 'zh-TW'
+//------------------------------
+tts_language = 'zh-TW';
+
+//語音的速度 0 ~ 1 (可用小數)
+tts_speed = 0.75;  
+
+//------------------------------
+//題幹是文字題時，是否用 TTS 念出文字
+//  true :念出文字   false :不使用此功能
+//------------------------------
+question_text_speaking_enabled = false;
+
+//------------------------------
+//念[答案]時，使用的 TTS 語言代碼
+//語言代碼:  'en-US' 'zh-TW'
+//------------------------------
+tts_language_of_answer = 'en-US';
+
+//------------------------------
+//答案是文字題時，是否用 TTS 念出文字
+//  true :念出文字   false :不使用此功能
+//------------------------------
+answer_text_speaking_enabled = false;
+
+//
+//---------------------------------------------------
+//【題庫設定】
+//---------------------------------------------------
+//
+//欄位分隔符號為兩個井字號(##)
+seperator = '##';
+
+//------------------------------
+//多個選項的分隔符號
+//------------------------------
+seperator2 = '~~';
+
+//
+//[題目設定]
+//  一行一題, 
+//  依出題光碟的格式, 欄位左起
+//    第一欄為題幹
+//    第二欄為答案(數字, 選項的第幾個)
+//    第3,4,5,6欄為4個選項，包括對的跟錯的
+//
+questionLines = function(){/*--這一行請勿更改--
+「祭祀神明的廟」是哪一個語詞？##2##防備##神廟##划船##繁華
+埃及有許多古老的（　　）。##2##姿勢##神廟##華山##憂鬱
+「身體表現出來的樣子」是哪一個語詞？##2##塵埃##姿勢##泰國##築堤
+寫字時要保持正確的（　　）。##2##鬱金香##姿勢##和尚##逛街
+「熱鬧興盛」是哪一個語詞？##1##繁華##水窪##尚未##低窪
+街上的櫥窗布置得非常時尚，充滿（　　）的氣息。##3##築堤##埃及##繁華##尼羅河
+「預先做好準備，防止發生意外」是哪一個語詞？##1##防備##泰國##和尚##划船
+出門前帶好雨具，（　　）突然下雨。##3##地勢##尼羅河##防備##逛街
+「用槳撥水使船前進」是哪一個語詞？##3##和尚##水窪##划船##佛祖
+假日我們到湖上（　　）。##2##埃及##划船##塵埃##華麗
+「地勢凹陷，比四周低下」是哪一個語詞？##3##逛逛##防備##低窪##塵埃
+地勢（　　）的荷蘭築堤防潮，以保障人民生命財產的安全。##2##憂鬱##低窪##鬱金香##水窪
+「建造擋水的堤防」是哪一個語詞？##2##鬱金香##築堤##防潮##姿勢
+地勢低窪的荷蘭（　　）防潮，以保障人民生命財產的安全。##1##築堤##泰國##防潮##華麗
+「在街上隨意走走看看」是哪一個語詞？##1##逛街##築堤##防備##地勢
+週末，爸爸帶我們去（　　），感受熱鬧的人潮。##1##逛街##泰國##塵埃##華山
+「供奉神佛的地方」是哪一個語詞？##1##寺廟##逛街##佛祖##憂鬱
+外婆經常到（　　）拜佛，祈求家人平安健康。##3##華山##和尚##寺廟##築堤
+「含有很多水氣，溼溼的」是哪一個語詞？##4##塵埃##寺廟##神廟##潮溼
+這裡因為靠近山林，所以比較（　　）。##3##尼羅河##寺廟##潮溼##神廟
+「心情悶悶不樂」是哪一個語詞？##4##地勢##潮溼##低窪##憂鬱
+只要想到暑假可以和家人一同旅遊，就讓我拋開所有的（　　），開心的不得了。##2##尚未##憂鬱##鬱金香##地勢
+「中國有名的高山，在陝西省」是哪一個語詞？##4##地勢##逛街##神廟##華山
+（　　）的山勢又高又險。##1##華山##埃及##划船##寺廟
+「春天開花的植物，花像杯子，是荷蘭有名的花」是哪一個語詞？##4##逛街##地勢##防備##鬱金香
+我住的地方有「花之王國」的稱呼，（　　）和水仙都是知名的特產。##1##鬱金香##埃及##水窪##潮溼
+「地面高低起伏的形勢」是哪一個語詞？##4##划船##鬱金香##尚未##地勢
+這個區域（　　）低窪，因此下雨時經常淹水。##1##地勢##寺廟##潮溼##鬱金香
+「流過埃及的一條大河」是哪一個語詞？##4##塵埃##水窪##和尚##尼羅河
+埃及的國土大部分是沙漠，幸好有（　　）帶來一些水量。##4##華麗##憂鬱##華山##尼羅河
+「灰塵、塵土」是哪一個語詞？##4##地勢##神廟##憂鬱##塵埃
+一輛卡車駛過，揚起漫天（　　）。##4##鬱金香##寺廟##低窪##塵埃
+「出家修行的男子」是哪一個語詞？##3##尚未##憂鬱##和尚##姿勢
+寺廟裡的（　　）每天早上誦經。##4##姿勢##神廟##寺廟##和尚
+「地面上積水的小坑」是哪一個語詞？##3##尚未##逛街##水窪##泰國
+下過雨後，路上有好幾個（　　）。##4##逛逛##潮溼##埃及##水窪
+「防止受潮」是哪一個語詞？##1##防潮##憂鬱##神廟##潮溼
+爺爺把珍貴的舊相片放進（　　）箱裡，不讓回憶因為溼氣而變得模糊不清。##4##和尚##塵埃##姿勢##防潮
+「還沒有」是哪一個語詞？##2##塵埃##尚未##華山##築堤
+趁著（　　）開學，爸爸帶我們到湖泊旁露營。##4##築堤##划船##水窪##尚未
+「豪華美麗」是哪一個語詞？##2##地勢##華麗##低窪##埃及
+泰國境內到處可見（　　）清靜的寺廟。##4##划船##神廟##防潮##華麗
+「非洲東北部的國家，有金字塔」是哪一個語詞？##2##築堤##埃及##鬱金香##地勢
+（　　）的首都是開羅。##3##低窪##逛街##埃及##繁華
+「隨意走走看看」是哪一個語詞？##3##尼羅河##華麗##逛逛##尚未
+趁著園遊會還沒正式開始，我先到各個攤位（　　）。##3##防潮##埃及##逛逛##尚未
+「東南亞的一個國家」是哪一個語詞？##3##華山##潮溼##泰國##和尚
+（　　）又稱千佛之國。##1##泰國##繁華##尚未##尼羅河
+「佛教的創始人」是哪一個語詞？##2##水窪##佛祖##逛逛##尚未
+寺廟裡供奉著（　　）。##2##尼羅河##佛祖##華山##潮溼
+「情況由壞逐漸好轉」是哪一個成語？##2##天羅地網##否極泰來##國泰民安##防微杜漸
+教練鼓勵我們，即使現在情勢不利也不要灰心，只要堅持下去，總會（　　）。##2##心血來潮##否極泰來##防微杜漸##門可羅雀
+「指雙方力量情勢相當，不分上下」是哪一個成語？##1##勢均力敵##否極泰來##天羅地網##防微杜漸
+這場拔河比賽（　　），選手們都使出了全身的力量，希望能贏得第一。##1##勢均力敵##借花獻佛##天羅地網##防微杜漸
+「在錯誤或壞事萌芽的時候及時制止，杜絕它發展」是哪一個成語？##1##防微杜漸##心血來潮##國泰民安##勢均力敵
+小疏忽往往釀成大禍，所以我們要（　　），時時提高警覺。##3##國泰民安##勢均力敵##防微杜漸##借花獻佛
+「比喻借用他人的東西來作人情」是哪一個成語？##3##防微杜漸##國泰民安##借花獻佛##否極泰來
+媽媽把朋友送的點心分給鄰居吃，表示自己不過是（　　），跟大家一起分享。##3##心血來潮##否極泰來##借花獻佛##國泰民安
+「心中忽然產生某種念頭」是哪一個成語？##3##勢均力敵##天羅地網##心血來潮##門可羅雀
+他一時（　　），將內外環境打掃乾淨。##2##國泰民安##心血來潮##否極泰來##防微杜漸
+「一般來客稀少、門庭冷清的景況」是哪一個成語？##2##國泰民安##門可羅雀##防微杜漸##否極泰來
+自從家門前的小路改道後，原本熱鬧的雜貨店現在變得（　　）。##2##天羅地網##門可羅雀##心血來潮##借花獻佛
+「國家太平，人民安樂」是哪一個成語？##1##國泰民安##勢均力敵##天羅地網##心血來潮
+廟會時，大家祈求風調雨順、（　　）。##1##國泰民安##否極泰來##門可羅雀##防微杜漸
+「比喻嚴密的包圍，讓人無處可逃」是哪一個成語？##1##天羅地網##否極泰來##借花獻佛##防微杜漸
+警方已經布下（　　），要防止歹徒潛逃出境。##1##天羅地網##國泰民安##勢均力敵##心血來潮
+「這座海濱公園設計了高大的石牆來防潮，漲潮時海水才不會淹上行人步道。」句子中的「防潮」是什麼意思？##2##防止潮溼##防止潮水入侵##建築堤防##划槳使船行動
+下列選項中的「潮」，何者有「像潮水般洶湧起伏的形勢」的意思？##1##思「潮」##「潮」溼##「潮」汐##受「潮」
+「由於天色昏暗、視線不佳，□□他刻意放慢行車速度，以免發生危險。」空格中應填入下列何者？##1##所以##但是##可是##因為
+「他現在能有如此優秀的成績，是經過長時間努力練習換來的。」句中的「如此」和下列哪一個詞語的意思相似？##1##這樣##如何##因此##如果
+下列選項中的「尚」，何者有「猶、還」的意思？##4##崇「尚」##高「尚」##「尚」文##「尚」未
+「這個區域地勢□□，因此下雨時經常淹水。」空格中應填入下列何者？##4##低下##低落##低沉##低窪
+「這家餐廳的布置，充滿懷舊的氣息。」句中的「氣息」可以替換成下列哪一個詞語？##4##氣度##消息##氣勢##氣氛
+下列哪一組顛倒詞語的意思不同？##4##適合／合適##代替／替代##往來／來往##王國／國王
+下列何者的意思和「喜愛」相反？##4##喜好##喜歡##愛好##厭惡
+下列哪個「防」的意思和其他不同？##4##提「防」##「防」止##「防」備##邊「防」
+「我們在動物園逛了一整圈，終於看到熊貓坐在竹林裡的可愛模樣。」句子中的「逛」是什麼意思？##4##尊崇、仰慕##積聚、凝滯##陳列、分布##遊覽、閒步
+「姿勢」的「勢」是什麼意思？##3##權力##威力##動作的狀態##情形、狀況
+「天氣冷時，穿上這件外套最□□了。」空格中不適合填入下列何者？##3##合適##適宜##宜人##適合
+「他□□腳受傷，□依然發揮運動家的精神，跑完全程。」空格中依序應填入下列哪一組詞語？##1##雖然，卻##不論，都##不僅，也##假如，就
+下列「　」中的字義，何者前後不同？##2##河「堤」／「堤」防##「鬱鬱」蒼蒼／「鬱鬱」寡歡##時「勢」／局「勢」##水「窪」／「窪」地
+「灰塵、塵土」是下列哪一個字的意思？##2##佛##埃##窪##堤
+下列哪一個選項和「繁華」的「華」意思相同？##1##榮「華」##精「華」##「華」麗##年「華」
+「昨天練習跑步時沒有熱身，□□今天雙腳感到特別痠痛。」空格中依序應該填入哪個詞語？##3##就是##仍然##所以##但是
+「這個國家的人大多□□天主教。」空格中應填入下列何者？##3##信念##奉獻##信奉##供奉
+「他喜愛昆蟲，從小就常看昆蟲圖鑑。」句中的「喜愛」可以替換成下列哪一個詞語？##2##歡喜##喜歡##心愛##愛惜
+下列哪個「羅」的意思和其他不同？##2##「羅」致##「羅」列##搜「羅」##網「羅」
+下列何者的意思和「清靜」相反？##1##熱鬧##寧靜##清爽##安靜
+「地面高低起伏的形勢。」是下列哪一個詞語的意思？##1##地勢##姿勢##強勢##手勢
+下列哪一組詞語的關係和「清靜／熱鬧」相同？##3##建造／建築##到處／遍地##華麗／樸素##喜愛／喜好
+下列何者的意思和「緩緩」相似？##3##快快##遠遠##慢慢##默默
+「媽媽□□煮一桌豐盛的年夜飯，特地到市場採買好多食材。」空格中應填入下列何者？##2##以為##為了##不但##雖然
+「舞臺上的舞者們穿著華麗的衣裳，在燈光下閃閃發光。」句中「華麗」不能替換成哪個詞語？##1##才華##華美##亮麗##美麗
+下列何者的意思和「華麗」相反？##1##樸素##美麗##華美##豔麗
+「爺爺把珍貴的舊相片放進防潮箱裡，不讓回憶因為溼氣而變得模糊不清。」句子中的「防潮」是什麼意思？##2##防止潮水入侵##防止潮溼##建築堤防##划槳使船行動
+「這盒茶葉是阿里山有名的□□，希望你會喜歡。」空格中應填入下列何者？##4##特徵##特別##特質##特產
+「趁著園遊會還沒正式開始，我先到各個攤位□□，看看哪一個攤位最吸引人。」空格中應該填入哪個詞語？##4##紛紛##慢慢##想想##逛逛
+下列哪一個選項的「勢」意思是「形貌」？##4##手「勢」##火「勢」##局「勢」##地「勢」
+下列「　」中的字義，何者前後相同？##4##寺「廟」／祖「廟」##邊「防」／國「防」##低「窪」／「窪」地##「划」船／「划」水
+根據請到我的家鄉來一課，推論下列衣著特色何者最適合埃及的氣候？##4##防潮防水##厚重保暖##抗風蓄溫##透氣涼爽
+根據請到我的家鄉來一課，下列何者是奧地利的特色？##4##每年舉辦玩具節吸引遊客##奧地利到處都種植鬱金香##奧地利國土很大##奧地利是愛好音樂的民族
+請到我的家鄉來一課，提到「我住的地方有『花之王國』的稱呼，我們喜歡種花，鬱金香和水仙都是知名的特產。」這是哪一個國家居民會說的話？##4##泰國##奧地利##埃及##荷蘭
+根據請到我的家鄉來一課，下列何者不是描述泰國的特色？##3##水上市場有販賣日用品##有「千佛之國」之稱##男女都要出家##隨處都能見到廟宇
+請到我的家鄉來一課中，提到尼羅河是哪一個國家的重要水源？##1##埃及##奧地利##荷蘭##泰國
+關於請到我的家鄉來一課的敘述，下列何者錯誤？##2##奧地利是愛好音樂的國家##埃及有「千佛之國」之稱##泰國的水上市場非常熱鬧##荷蘭的特產是鬱金香
+請到我的家鄉來一課中，沒有介紹哪一個國家？##2##奧地利##日本##荷蘭##埃及
+請到我的家鄉來一課的寫作特色不包括下列何者？##1##作者依面積大小的順序介紹四個國家##課文分段描寫四個國家的特色##作者以歡迎的口氣向讀者介紹##課文採說明的方式敘述
+請到我的家鄉來一課中，「來吧，請到我的家鄉來！」這句話是作者在對誰說話？##3##作者的朋友##作者自己##讀者##大自然
+根據請到我的家鄉來一課，下列何者不是描述埃及的特色？##3##國土大部分是沙漠##氣候又乾又熱##每年的音樂節有大量遊客湧入##有世界聞名的金字塔
+請到我的家鄉來一課中，提到泰國被稱為「千佛之國」的原因為何？##2##泰國境內剛好有一千座廟##在泰國到處都能見到寺廟##泰國規定人民只能信仰佛教##每個信奉佛教的男人都要出家當和尚一段時間
+請到我的家鄉來一課中，提到哪一個國家境內有尼羅河流過，還有世界聞名的金字塔？##2##泰國##埃及##荷蘭##奧地利
+請到我的家鄉來一課中，荷蘭風車的建造目的為何？##1##為了排水出海##發展風力發電##吸引觀光客##美化城市景觀
+根據請到我的家鄉來一課，推論外國觀光客不可能在奧地利做什麼？##1##欣賞金字塔##在山上滑雪##參加音樂節##在河上划船
+根據請到我的家鄉來一課，下列何者不是描述奧地利的特色？##3##每年的音樂節，吸引大量觀光客##奧地利國土不大但充滿歡樂氣息##奧地利自然景觀不豐富##許多有名的音樂家曾居住在奧地利
+根據請到我的家鄉來一課，下列何者不是描述荷蘭的特色？##3##可以看到風車##地勢低窪##寺廟眾多##盛產鬱金香
+關於請到我的家鄉來一課的敘述，下列何者正確？##2##荷蘭是「花之王國」，玫瑰花是知名的特產##埃及的尼羅河為南北土地帶來水量##泰國信奉佛教的男女，都要出家當和尚一段時間##奧地利有三分之一國土在海平面之下
+根據請到我的家鄉來一課，下列何者不是描述荷蘭為了因應地勢低窪而產生的生活智慧？##1##種鬱金香##築堤防##建風車##穿木鞋
+「勢均力敵」是指雙方力量情勢相當，不分上下。下列哪一個詞語和它的意思相似？##1##旗鼓相當##遙不可及##後來居上##急起直追
+「他一時□□□□將內外環境打掃乾淨。」空格中應填入下列何者？##1##心血來潮##勢均力敵##否極泰來##防微杜漸
+「這場拔河比賽□□□□，選手們都使出了全身的力量，希望能贏得第一。」空格中應填入哪一個詞語？##3##防微杜漸##否極泰來##勢均力敵##借花獻佛
+「教練鼓勵我們，即使現在情勢不利也不要灰心，只要堅持下去，總會□□□□。」空格中應填入哪一個詞語？##3##心血來潮##借花獻佛##否極泰來##防微杜漸
+「小疏忽往往釀成大禍，所以我們要□□□□，時時提高警覺。」空格中應填入下列何者？##4##否極泰來##勢均力敵##借花獻佛##防微杜漸
+「門可羅雀」是泛指一般來客稀少、門庭冷清的景況。下列哪一個詞語和它的意思相反？##4##閉門造車##門當戶對##班門弄斧##門庭若市
+「媽媽把朋友送的點心分給鄰居吃，表示自己不過是□□□□，跟大家一起分享。」空格中應填入哪一個詞語？##4##勢均力敵##防微杜漸##心血來潮##借花獻佛
+「自從家門前的小路改道後，原本熱鬧的雜貨店現在變得□□□□。」空格中應填入哪一個詞語？##4##心血來潮##否極泰來##勢均力敵##門可羅雀
+「思緒像浪潮般的突起。形容突然興起的念頭。」是哪個詞語的意思？##4##否極泰來##門可羅雀##防微杜漸##心血來潮
+-----*/}.toString().replace(/\r/g,"").slice("function(){/*--這一行請勿更改--".length+1,-9);
+
+
+/******************************************************************
+ * 以下為程式碼, 不要更動
+ ******************************************************************/
+//去掉空的
+getValidValues = function (data) {
+  var values = [];
+  var rePattern = '\\s';
+  if(typeof(seperator)=='string') {
+    rePattern += '|'+seperator;
+  }
+  if(typeof(seperator2)=='string') {
+    rePattern += '|'+seperator2;
+  }
+  var reObj = new RegExp(rePattern, 'g');
+  for(var i=0; i<data.length; i++) {
+    if((data[i].replace(reObj, ''))!='') {
+      values.push(data[i].trim());
+    }
+  }
+  return values;
+};
+//轉換題庫為陣列，並檢查內容
+question_lines = [];
+
+if(!(typeof(questionLines)=='undefined' || questionLines==null)) {
+  var qlines;
+  //一行行分解
+  if (typeof(questionLines) == 'string') {
+    if (typeof(decodeHTML) == 'function') {
+      questionLines = decodeHTML(questionLines); //試著對文字解碼
+    }
+    qlines = questionLines.replace(/\r/g, '\n').split(/\n+/);
+  } else {
+    qlines = questionLines.slice();
+  }
+  qlines = getValidValues(qlines);
+  question_lines = [];
+  //將出題光碟格式轉為三欄式題庫(題目##答案##錯1~~錯2~~錯3)
+  for (var lineIndex = 0; lineIndex < qlines.length; lineIndex++) {
+    var qline = qlines[lineIndex];
+    //以欄位分隔符號將各欄分開
+    var fields = getValidValues(qline.split(seperator));
+    var question = [];
+    var ngArray = [];
+    if (!(fields.length < 4 || isNaN(fields[1]))) {
+      //題幹
+      question.push(fields[0]);
+      //對的答案
+      answerAt = 1 + Number(fields[1]);
+      question.push(fields[answerAt]);
+      //錯的選項
+      for (var fieldIndex = 2; fieldIndex < fields.length; fieldIndex++) {
+        if (fieldIndex !== answerAt) {
+          ngArray.push(fields[fieldIndex]);
+        }
+      }
+      question.push(ngArray.join(seperator2));
+    }
+    question_lines.push(question.join(seperator));
+  }
+  //初始亂數取題的變數
+  delete questionCurrendIndex;
+  delete questionIndexRandom;
+  //console.log(question_lines);
+}
+
+//抽取一題，並製作成遊戲需要的格式(PK系列使用)
+getOneQuestion = function (tools) {
+  //三欄式題庫使用 pk 系列內建的函數來隨選題目
+  return tools.getOneQuestion(question_lines, [seperator, seperator2]);
+};
+
+
+</script>
+<script>window.ENGINE_SRC = "../engine/html5_fun_embeded.js";
+window.GAME_CFG = {"key":"ghost","name":"抓鬼特攻隊","title":"康軒版國語四上　第九課　請到我的家鄉來","module":"ghost","bg":"#5aa02c","kind":"choice","knobs":[{"id":"opts","label":"選項數量","opts":[[2,"2 個"],[3,"3 個"],[4,"4 個"]],"def":4,"hint":"選項越少越簡單（正確答案一定會留著）"},{"id":"timerStartSeconds","v":"timerStartSeconds","label":"每關時間","opts":[[20,"20 秒"],[30,"30 秒"],[45,"45 秒"],[60,"60 秒"],[90,"90 秒"],[120,"120 秒"]],"def":30},{"id":"holdTime","v":"holdTime","label":"鬼出現多久","opts":[[1,"1 秒"],[2,"2 秒"],[3,"3 秒"],[4,"4 秒"],[5,"5 秒"]],"def":2,"hint":"秒數越多越容易打到"}],"labels":["神廟","神廟","姿勢","姿勢","繁華","繁華","防備","防備","划船","划船","低窪","低窪","築堤","築堤","逛街","逛街","寺廟","寺廟","潮溼","潮溼","憂鬱","憂鬱","華山","華山","鬱金香","鬱金香","地勢","地勢","尼羅河","尼羅河","塵埃","塵埃","和尚","和尚","水窪","水窪","防潮","防潮","尚未","尚未","華麗","華麗","埃及","埃及","逛逛","逛逛","泰國","泰國","佛祖","佛祖","否極泰來","否極泰來","勢均力敵","勢均力敵","防微杜漸","防微杜漸","借花獻佛","借花獻佛","心血來潮","心血來潮","門可羅雀","門可羅雀","國泰民安","國泰民安","天羅地網","天羅地網","防止潮水入侵","思「潮」","所以","這樣","「尚」未","低窪","氣氛","王國／國王","厭惡","邊「防」","遊覽、閒步","動作的狀態","宜人","雖然，卻","「鬱鬱」蒼蒼／「鬱鬱」寡歡","埃","榮「華」","所以","信奉","喜歡","「羅」列","熱鬧","地勢","華麗／樸素","慢慢","為了","才華","樸素","防止潮溼","特產","逛逛","地「勢」","「划」船／「划」水","透氣涼爽","奧地利是愛好音樂的民族","荷蘭","男女都要出家","埃及","埃及有「千佛之國」之稱","日本","作者依面積大小的順序介紹四個國家","讀者","每年的音樂節有大量遊客湧入","在泰國到處都能見到寺廟","埃及","為了排水出海","欣賞金字塔","奧地利自然景觀不豐富","寺廟眾多","埃及的尼羅河為南北土地帶來水量","種鬱金香","旗鼓相當","心血來潮","勢均力敵","否極泰來","防微杜漸","門庭若市","借花獻佛","門可羅雀","心血來潮"],"optVar":""};</script>
+<script>
+/* 遊戲設定頁（進遊戲前出現）：老師可調選項數、時間、題數、要用哪些語詞。
+ * 由 build.js 內嵌到每個遊戲頁。不改雄老師的遊戲程式，只在啟動前改好這一頁的題庫與設定數字。
+ * 需要頁面上有：#settingSrc（題庫原文）、window.GAME_CFG、window.ENGINE_SRC。 */
+(function () {
+  var CFG = window.GAME_CFG, SRC = document.getElementById('settingSrc').textContent;
+  var KEY = 'wg-setup:' + location.pathname.replace(/[^\/]*$/, '') + CFG.key;
+  var RE = /(questionLines = function\(\)\{\/\*--這一行請勿更改--\n)([\s\S]*?)(\n-----\*\/\})/;
+  var m = SRC.match(RE), body = m ? m[2] : '';
+  var lines = body.split('\n').filter(function (l) { return l.trim() !== ''; });
+
+  // 題目分組：同一個語詞（答案）的題目放一起，勾選時一起開關
+  var groups = [], byLabel = {};
+  if (CFG.kind === 'crossword') {
+    var cur = [];
+    lines.forEach(function (l) {
+      if (/^=====/.test(l)) { if (cur.length) groups.push({ label: cur.map(function (x) { return x.split('##')[0]; }).join('、'), lines: cur.concat([l]) }); cur = []; }
+      else cur.push(l);
+    });
+  } else {
+    lines.forEach(function (l, i) {
+      var lab = (CFG.labels && CFG.labels[i]) || l.split('##')[0];
+      if (!byLabel[lab]) { byLabel[lab] = { label: lab, lines: [] }; groups.push(byLabel[lab]); }
+      byLabel[lab].lines.push(l);
+    });
+  }
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function defaults() {
+    var s = { off: [], knobs: {} };
+    (CFG.knobs || []).forEach(function (k) { s.knobs[k.id] = k.def; });
+    return s;
+  }
+  var st = load() || defaults();
+  (CFG.knobs || []).forEach(function (k) { if (!(k.id in st.knobs)) st.knobs[k.id] = k.def; });
+
+  var css = document.createElement('style');
+  css.textContent = '#setup{position:fixed;inset:0;z-index:99999;overflow:auto;background:#fffaf0;color:#3a2a10;font-family:"PingFang TC","Microsoft JhengHei",sans-serif;padding:16px;box-sizing:border-box}' +
+    '#setup *{box-sizing:border-box}#setup h1{margin:0 0 4px;font-size:clamp(26px,3vw,40px)}#setup .sub{font-size:clamp(16px,1.5vw,20px);color:#7a6440;margin:0 0 14px}' +
+    '#setup .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%}@media(min-width:1000px){#setup .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}' +
+    '#setup .box{background:#fff;border:3px solid #f0c060;border-radius:18px;padding:14px 16px}#setup h2{margin:0 0 10px;font-size:clamp(20px,2vw,28px)}' +
+    '#setup .row{margin:0 0 14px}#setup .row .lab{font-size:clamp(18px,1.7vw,24px);font-weight:700;margin-bottom:6px}#setup .row .hint{font-size:15px;color:#8a7a60;margin-top:4px}' +
+    '#setup .seg{display:flex;flex-wrap:wrap;gap:8px}#setup .seg button,#setup .chip,#setup .tool{font:inherit;font-size:clamp(18px,1.6vw,22px);min-height:48px;padding:6px 16px;border-radius:12px;border:2px solid #e0b060;background:#fff8e6;color:#3a2a10;cursor:pointer}' +
+    '#setup .seg button.on{background:#e07a00;border-color:#e07a00;color:#fff;font-weight:700}' +
+    '#setup .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:8px;max-height:46vh;overflow:auto;padding:2px}' +
+    '#setup .chip{text-align:left;display:flex;align-items:center;gap:8px;word-break:break-all}#setup .chip.off{background:#eee;border-color:#ccc;color:#999;text-decoration:line-through}' +
+    '#setup .chip i{font-style:normal;font-size:15px;color:#8a7a60;margin-left:auto;white-space:nowrap}#setup .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}' +
+    '#setup .count{font-size:clamp(18px,1.6vw,22px);font-weight:700}#setup .warn{color:#c0392b;font-weight:700;font-size:clamp(17px,1.5vw,21px);min-height:1.4em;margin-top:8px}' +
+    '#setup .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}#setup .start{font:inherit;font-size:clamp(26px,2.6vw,36px);font-weight:700;padding:14px 40px;border:0;border-radius:18px;background:#2e9e3e;color:#fff;cursor:pointer;flex:1 1 280px}' +
+    '#setup .start:disabled{background:#aaa;cursor:not-allowed}#setup .reset{font:inherit;font-size:clamp(18px,1.6vw,22px);padding:10px 20px;border-radius:14px;border:2px solid #c9a060;background:#fff;cursor:pointer}' +
+    '#gameBar{position:fixed;left:6px;bottom:6px;z-index:2147483647;display:flex;gap:6px}#gameBar a,#gameBar button{font-size:22px;padding:8px 14px;border-radius:12px;border:0;background:rgba(255,255,255,.85);color:#3a2a10;cursor:pointer;font-family:inherit;text-decoration:none;box-shadow:0 1px 4px #0003}' +
+    '#setup .back{display:inline-block;font-size:clamp(18px,1.6vw,22px);margin:0 0 8px;color:#1f5fa8;text-decoration:none;padding:6px 14px;border:2px solid #9cc0e8;border-radius:12px;background:#fff}';
+  document.head.appendChild(css);
+
+  var root = document.createElement('div'); root.id = 'setup';
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+  function render() {
+    root.innerHTML = '';
+    var back = el('a', 'back', '← 回遊戲選單'); back.href = 'index.html'; root.appendChild(back);
+    root.appendChild(el('h1', null, '⚙️ ' + CFG.name + '　遊戲設定'));
+    root.appendChild(el('p', 'sub', CFG.title + '　｜　調好後按「開始遊戲」。設定會記在這台電腦／平板，下次打開還是一樣。'));
+    var wrap = el('div', 'wrap');
+    // 左：數字設定
+    var left = el('div', 'box'); left.appendChild(el('h2', null, '難易度'));
+    (CFG.knobs || []).forEach(function (k) {
+      var row = el('div', 'row'); row.appendChild(el('div', 'lab', k.label));
+      var seg = el('div', 'seg');
+      k.opts.forEach(function (o) {
+        var b = el('button', st.knobs[k.id] === o[0] ? 'on' : '', o[1]);
+        b.type = 'button';
+        b.onclick = function () { st.knobs[k.id] = o[0]; save(st); render(); };
+        seg.appendChild(b);
+      });
+      row.appendChild(seg); if (k.hint) row.appendChild(el('div', 'hint', k.hint));
+      left.appendChild(row);
+    });
+    if (!(CFG.knobs || []).length) left.appendChild(el('div', 'hint', '這款遊戲沒有可調的數字，可以在右邊減少題目。'));
+    wrap.appendChild(left);
+    // 右：題目／語詞
+    var right = el('div', 'box'); right.appendChild(el('h2', null, CFG.kind === 'crossword' ? '要玩哪幾組' : '要用哪些語詞（按一下可取消）'));
+    var on = groups.filter(function (g) { return st.off.indexOf(g.label) < 0; });
+    var tools = el('div', 'tools');
+    var cnt = el('span', 'count', '已選 ' + on.length + ' / ' + groups.length + (CFG.kind === 'crossword' ? ' 組' : ' 個'));
+    var all = el('button', 'tool', '全選'); all.type = 'button'; all.onclick = function () { st.off = []; save(st); render(); };
+    var none = el('button', 'tool', '全不選'); none.type = 'button'; none.onclick = function () { st.off = groups.map(function (g) { return g.label; }); save(st); render(); };
+    tools.appendChild(cnt); tools.appendChild(all); tools.appendChild(none); right.appendChild(tools);
+    var chips = el('div', 'chips');
+    groups.forEach(function (g) {
+      var off = st.off.indexOf(g.label) >= 0;
+      var c = el('button', 'chip' + (off ? ' off' : '')); c.type = 'button';
+      c.appendChild(document.createTextNode((off ? '☐ ' : '☑ ') + g.label));
+      if (CFG.kind !== 'crossword' && g.lines.length > 1) c.appendChild(el('i', null, g.lines.length + ' 題'));
+      c.onclick = function () { var i = st.off.indexOf(g.label); if (i >= 0) st.off.splice(i, 1); else st.off.push(g.label); save(st); render(); };
+      chips.appendChild(c);
+    });
+    right.appendChild(chips);
+    var warn = el('div', 'warn', problem(on));
+    right.appendChild(warn);
+    wrap.appendChild(right);
+    root.appendChild(wrap);
+    var go = el('div', 'go');
+    var start = el('button', 'start', '▶ 開始遊戲'); start.type = 'button'; start.disabled = !!problem(on);
+    start.onclick = function () { launch(on); };
+    var reset = el('button', 'reset', '↺ 恢復預設'); reset.type = 'button';
+    reset.onclick = function () { st = defaults(); save(st); render(); };
+    go.appendChild(start); go.appendChild(reset); root.appendChild(go);
+  }
+
+  function problem(on) {
+    var n = on.length;
+    if (!n) return '至少要選 1 個。';
+    if (CFG.kind === 'bingo') { var c = st.knobs.optionColTotal, need = c * c - 1; if (n < need) return c + '×' + c + ' 賓果至少要選 ' + need + ' 個語詞（現在 ' + n + ' 個），請多選幾個或改小格數。'; }
+    if (CFG.kind === 'choice' && n < 2) return '至少要選 2 個。';
+    return '';
+  }
+
+  // 每題只留 N 個選項（正確答案一定留著）
+  function trimChoice(l, n) {
+    var f = l.split('##'), q = f[0], ans = f[Number(f[1]) + 1], opts = f.slice(2).filter(function (x) { return x !== ans && x.trim() !== ''; });
+    var keep = opts.slice(0, n - 1), pos = Math.floor(Math.random() * (keep.length + 1));
+    keep.splice(pos, 0, ans);
+    return q + '##' + (pos + 1) + '##' + keep.join('##');
+  }
+  function trimMonster(l, n) {
+    var f = l.split('##'); if (f.length < 3) return l;
+    f[2] = f[2].split('~~').slice(0, Math.max(1, n - 1)).join('~~');
+    return f.join('##');
+  }
+
+  function launch(on) {
+    var keep = [];
+    on.forEach(function (g) { keep = keep.concat(g.lines); });
+    var kn = st.knobs;
+    if (CFG.kind === 'choice' && kn.opts) keep = keep.map(function (l) { return trimChoice(l, kn.opts); });
+    if (CFG.kind === 'monster' && kn.opts) keep = keep.map(function (l) { return trimMonster(l, kn.opts); });
+    var text = m ? SRC.replace(RE, function (a, p1, p2, p3) { return p1 + keep.join('\n') + p3; }) : SRC;
+    var extra = [];
+    (CFG.knobs || []).forEach(function (k) { if (k.v) { var v = kn[k.id]; extra.push(k.v + ' = ' + (typeof v === 'string' ? JSON.stringify(v) : v) + ';'); } });
+    if (CFG.kind === 'choice' && kn.opts && CFG.optVar) extra.push(CFG.optVar + ' = ' + kn.opts + ';');
+    text += '\n' + extra.join('\n') + '\n';
+    root.remove();
+    // 部落格版遊戲（PARTDLE、Stroke Quest）：頁面自己提供 WG_LAUNCH，直接把勾選的題目交給它
+    if (typeof window.WG_LAUNCH === 'function') { window.WG_LAUNCH(keep, kn); addBar(); return; }
+    var s = document.createElement('script'); s.id = 'settingJS'; s.type = 'text/javascript'; s.text = text;
+    document.body.appendChild(s);
+    var j = document.createElement('script'); j.id = 'injectionJS'; j.type = 'text/javascript'; j.charset = 'utf-8';
+    j.setAttribute('modulename', CFG.module); j.setAttribute('autostart', 'true'); j.setAttribute('background', CFG.bg);
+    j.onerror = function () { var l = document.getElementById('loading'); if (l) l.textContent = '找不到遊戲程式，請確認資料夾完整或網路正常後重新整理'; };
+    j.src = window.ENGINE_SRC;
+    document.body.appendChild(j);
+    var ld = document.getElementById('loading'); if (ld) { ld.style.display = 'flex'; setTimeout(function () { ld.remove(); }, 2500); }
+    addBar();
+  }
+
+  function addBar() {
+    var bar = el('div'); bar.id = 'gameBar';
+    var menu = el('a', null, '🏠 遊戲選單'); menu.href = 'index.html'; menu.title = '回到這一課的遊戲選單';
+    var gear = el('button', null, '⚙️ 設定'); gear.type = 'button'; gear.title = '回到遊戲設定';
+    gear.onclick = function () { location.reload(); };
+    bar.appendChild(menu); bar.appendChild(gear);
+    document.body.appendChild(bar);
+  }
+
+  render();
+  document.body.appendChild(root);
+})();
+
+</script>
+</body></html>
