@@ -54,7 +54,12 @@
 
   /* ================= 題庫 ================= */
   var BANKS = [];
-  var banksReady = fetch('banks/index.json').then(function (r) { return r.json(); }).then(function (l) { BANKS = l; if (!S.bankId && l[0]) S.bankId = l[0].id; }).catch(function () { BANKS = []; });
+  var banksReady = fetch('banks/index.json').then(function (r) { return r.json(); }).then(function (l) {
+    BANKS = l; if (!S.bankId && l[0]) S.bankId = l[0].id;
+    // 從某一課的遊戲選單點進來（?bank=kh1a-01）：直接選那一課的題庫
+    var want = new URLSearchParams(location.search).get('bank');
+    if (want && l.some(function (x) { return x.id === want; })) { S.bankId = want; S.useCustom = false; saveS(); }
+  }).catch(function () { BANKS = []; });
   function loadBankText() {
     if (S.useCustom) return Promise.resolve(S.customText || '');
     var b = BANKS.filter(function (x) { return x.id === S.bankId; })[0] || BANKS[0];

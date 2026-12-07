@@ -1,18 +1,26 @@
-// 由 tools/題庫/*.txt 產生「遮字猜猜看」內建題庫（zhezi/banks/）
-// 用法：node tools/zhezi-banks.js
+// 由 tools/題庫/*.txt 產生「遮字猜猜看」題庫（zhezi/banks/<課的資料夾名>.txt，並更新 banks/index.json）
+// 用法：node tools/zhezi-banks.js            → 全部重做（依檔名的「第N課」對到 kh1a-0N）
+//       build.js 每做一課也會呼叫 makeZheziBank()，所以平常不用另外跑。
 'use strict';
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
-const ctx = {}; new Function('root', fs.readFileSync(path.join(root, 'zhezi', 'data.js'), 'utf8').replace(/\}\)\(this\);\s*$/, '})(root);'))(ctx);
-const D = ctx.ZData;
-const dict = JSON.parse(fs.readFileSync(path.join(root, 'zhezi', 'data', 'zhuyin-dict.json'), 'utf8'));
-const src = path.join(__dirname, '題庫'), out = path.join(root, 'zhezi', 'banks');
-fs.mkdirSync(out, { recursive: true });
-const index = [];
-const NUM = { 1: '一', 2: '二', 3: '三', 4: '四', 5: '五', 6: '六', 7: '七', 8: '八', 9: '九', 10: '十' };
-fs.readdirSync(src).filter(f => f.endsWith('.txt')).sort().forEach(f => {
-  const txt = fs.readFileSync(path.join(src, f), 'utf8').split(/\r?\n/);
-  let title = '', chars = '', sec = '', lessonDir = '';
+const zdir = path.join(root, 'zhezi');
+
+let D = null, dict = null;
+function load() {
+  if (D) return;
+  const ctx = {};
+  new Function('root', fs.readFileSync(path.join(zdir, 'data.js'), 'utf8').replace(/\}\)\(this\);\s*$/, '})(root);'))(ctx);
+  D = ctx.ZData;
+  dict = JSON.parse(fs.readFileSync(path.join(zdir, 'data', 'zhuyin-dict.json'), 'utf8'));
+}
+
+// srcFile：老師的題庫 .txt；id：這一課的資料夾名（例：kh1a-01）。回傳 {id, title, n} 或 null（沒有 zhezi 資料夾時）
+function makeZheziBank(srcFile, id) {
+  if (!fs.existsSync(path.join(zdir, 'data.js'))) return null;
+  load();
+  const txt = fs.readFileSync(srcFile, 'utf8').split(/\r?\n/);
+  let title = '', chars = '', sec = '';
   const words = [], idioms = [];
   txt.forEach(l => {
     l = l.trim(); let m;
@@ -24,8 +32,6 @@ fs.readdirSync(src).filter(f => f.endsWith('.txt')).sort().forEach(f => {
       if (sec === '語詞') words.push(first); else if (sec === '成語') idioms.push(first);
     }
   });
-  const m = f.match(/第(\d+)課/); const no = m ? +m[1] : 0;
-  const id = 'kh1a-' + String(no).padStart(2, '0');
   const line = w => {
     let word = w, zy = null;
     const p = w.split(/\s*[|｜]\s*/); if (p.length > 1) { word = p[0]; zy = p[1].trim().split(/\s+/); }
@@ -33,9 +39,24 @@ fs.readdirSync(src).filter(f => f.endsWith('.txt')).sort().forEach(f => {
     if (!zy || zy.length !== cs.length) zy = D.annotate(cs, dict);
     return cs.join('') + '｜' + zy.join(' ');
   };
-  const body = ['@標題 ' + title, '// 內容取自老師提供的康軒教材題庫（tools/題庫/' + f + '），注音由教育部字典自動標注', '', '【生字】', ...Array.from(chars).map(line), '', '【語詞】', ...words.map(line), '', '【成語】', ...idioms.map(line), ''].join('\n');
+  const body = ['@標題 ' + title, '// 內容取自老師提供的教材題庫（tools/題庫/' + path.basename(srcFile) + '），注音由教育部字典自動標注',
+    '', '【生字】', ...Array.from(chars).map(line), '', '【語詞】', ...words.map(line), '', '【成語】', ...idioms.map(line), ''].join('\n');
+  const out = path.join(zdir, 'banks');
+  fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, id + '.txt'), body);
-  index.push({ id, name: title.replace(/　/g, ' '), file: id + '.txt' });
-  console.log(id, title, Array.from(chars).length, words.length, idioms.length);
-});
-fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify(index, null, 1));
+  const ixf = path.join(out, 'index.json');
+  let index = []; try { index = JSON.parse(fs.readFileSync(ixf, 'utf8')); } catch (e) {}
+  index = index.filter(x => x.id !== id).concat([{ id, name: title.replace(/　/g, ' '), file: id + '.txt' }]).sort((a, b) => a.id.localeCompare(b.id));
+  fs.writeFileSync(ixf, JSON.stringify(index, null, 1));
+  return { id, title, n: Array.from(chars).length + words.length + idioms.length };
+}
+module.exports = { makeZheziBank };
+
+if (require.main === module) {
+  const src = path.join(__dirname, '題庫');
+  fs.readdirSync(src).filter(f => f.endsWith('.txt')).sort().forEach(f => {
+    const m = f.match(/第(\d+)課/); if (!m) return;
+    const r = makeZheziBank(path.join(src, f), 'kh1a-' + String(+m[1]).padStart(2, '0'));
+    if (r) console.log(r.id, r.title, r.n + ' 題');
+  });
+}
