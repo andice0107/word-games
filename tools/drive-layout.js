@@ -21,5 +21,6 @@ H.scan(src).forEach(l => {
   out.push(Object.assign(l, { href: rel.map(encodeURIComponent).join('/') + '/index.html' }));
   console.log('✓ ' + rel.join(' / '));
 });
-fs.writeFileSync(path.join(dst, 'index.html'), H.render(out));
+// 遮字猜猜看要讀題庫檔，電腦雙擊開不了，Drive 版大廳改連到 GitHub 網站
+fs.writeFileSync(path.join(dst, 'index.html'), H.render(out).split("href:'zhezi/'").join("href:'https://andice0107.github.io/word-games/zhezi/'"));
 console.log('✓ Drive 總目錄：' + out.length + ' 課');
