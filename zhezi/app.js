@@ -151,12 +151,33 @@
   function stepper(key, min, max, label, unit) {
     return '<div class="stepper"><span class="lbl">' + label + '</span><button data-step="' + key + '" data-d="-1">－</button><b id="v-' + key + '">' + S[key] + '</b><button data-step="' + key + '" data-d="1">＋</button><span>' + (unit || '分') + '</span></div>';
   }
+  // 內建題庫依「學期 → 年級 → 課次」分三層選，不一次列出所有課
+  var GRADES = ['一年級', '二年級', '三年級', '四年級', '五年級', '六年級'];
+  function termKey(t) { var m = /(\d+)\s*學年度\s*([上下])/.exec(t || ''); return m ? (+m[1]) * 2 + (m[2] === '下' ? 1 : 0) : -1; }
+  function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+  function bankPicker() {
+    var cur = BANKS.filter(function (x) { return x.id === S.bankId; })[0] || BANKS[0] || {};
+    var terms = uniq(BANKS.map(function (b) { return b.term || '其他'; })).sort(function (a, b) { return termKey(b) - termKey(a); });
+    var tk = cur.term || '其他';
+    var grades = uniq(BANKS.filter(function (b) { return (b.term || '其他') === tk; }).map(function (b) { return b.grade || '未分年級'; })).sort(function (a, b) { return GRADES.indexOf(a) - GRADES.indexOf(b); });
+    var gk = cur.grade || '未分年級';
+    var lessons = BANKS.filter(function (b) { return (b.term || '其他') === tk && (b.grade || '未分年級') === gk; });
+    function opts(list, sel, val, txt) { return list.map(function (x) { return '<option value="' + esc(val(x)) + '"' + (val(x) === sel ? ' selected' : '') + '>' + esc(txt(x)) + '</option>'; }).join(''); }
+    var id = function (x) { return x; };
+    return '<div class="bank-pick"><label>學期<select id="bank-term">' + opts(terms, tk, id, id) + '</select></label>' +
+      '<label>年級<select id="bank-grade">' + opts(grades, gk, id, id) + '</select></label>' +
+      '<label>課次<select id="bank-sel">' + opts(lessons, cur.id, function (b) { return b.id; }, function (b) { return b.lesson || b.name; }) + '</select></label></div>';
+  }
+  function pickFirst(term, grade) {
+    var b = BANKS.filter(function (x) { return (x.term || '其他') === term && (grade == null || (x.grade || '未分年級') === grade); });
+    if (grade == null) b.sort(function (x, y) { return GRADES.indexOf(x.grade) - GRADES.indexOf(y.grade); });
+    if (b[0]) S.bankId = b[0].id;
+  }
   function renderSettings() {
     banksReady.then(function () {
-      var bankOpts = BANKS.map(function (b) { return '<option value="' + esc(b.id) + '"' + (b.id === S.bankId ? ' selected' : '') + '>' + esc(b.name) + '</option>'; }).join('');
       app.innerHTML = '<div class="page settings"><div class="page-top"><button data-a="home">🏠 首頁</button><h2>⚙️ 遊戲設定</h2><button class="primary" data-a="start">▶ 開始遊戲</button></div><div class="cols">' +
         card('📚 題庫', '<div class="seg"><button data-bank="0" class="' + (!S.useCustom ? 'on' : '') + '">內建題庫</button><button data-bank="1" class="' + (S.useCustom ? 'on' : '') + '">我自己的題庫</button></div>' +
-          '<div id="bank-builtin" ' + (S.useCustom ? 'hidden' : '') + '><select id="bank-sel">' + bankOpts + '</select></div>' +
+          '<div id="bank-builtin" ' + (S.useCustom ? 'hidden' : '') + '>' + bankPicker() + '</div>' +
           '<div id="bank-custom" ' + (S.useCustom ? '' : 'hidden') + '><div class="row"><label class="filebtn">📂 開啟題庫檔（.txt）<input type="file" id="bank-file" accept=".txt,text/plain"></label><button data-a="bankhelp">🤖 AI 提示詞與範本</button></div><textarea id="bank-text" placeholder="也可以把題庫文字直接貼在這裡">' + esc(S.customText) + '</textarea></div>' +
           '<div class="kinds">' + ['char', 'word', 'idiom'].map(function (k) { return '<label class="chk"><input type="checkbox" class="kind" value="' + k + '"' + (S.kinds[k] ? ' checked' : '') + '> ' + ZData.TYPE_NAME[k] + '</label>'; }).join('') + '</div>' +
           '<div class="row"><span>出題順序</span><div class="seg"><button data-order="random" class="' + (S.order === 'random' ? 'on' : '') + '">隨機</button><button data-order="seq" class="' + (S.order === 'seq' ? 'on' : '') + '">照題庫順序</button></div></div>' +
@@ -217,6 +238,10 @@
     app.onchange = function (e) {
       var t = e.target;
       if (t.id === 'bank-sel') { S.bankId = t.value; saveS(); refreshBankInfo(); }
+      if (t.id === 'bank-term' || t.id === 'bank-grade') {
+        if (t.id === 'bank-term') pickFirst(t.value, null); else pickFirst($('#bank-term').value, t.value);
+        saveS(); $('#bank-builtin').innerHTML = bankPicker(); refreshBankInfo();
+      }
       if (t.classList.contains('kind')) { S.kinds[t.value] = t.checked; saveS(); refreshBankInfo(); }
       if (t.id === 'maxq') { S.maxQ = +t.value; saveS(); }
       if (t.id === 'early') { S.early = t.checked; saveS(); }
