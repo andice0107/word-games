@@ -202,3 +202,14 @@ body.scr-game{overflow:hidden}
 .trypad{width:min(240px,60vw)}
 .card.wide{column-span:all}
 .lvtab{border-collapse:collapse;width:100%;text-align:center}.lvtab th,.lvtab td{border:1px solid #f0d9b8;padding:.25em .4em}.lvtab th{background:#fff1dc}
+/* 老師手機看答案 */
+.peekbtn{flex:0 0 auto;font-weight:700}
+.peekbtn.on{background:#e7f6ec;border-color:#2e9d58;color:#1b7f3b}
+.peekov .dialog{max-width:min(96vw,1100px);max-height:96vh;overflow:auto;text-align:left}
+.peekov h2{text-align:center}
+.peekbody{display:flex;gap:24px;align-items:center;flex-wrap:wrap;justify-content:center}
+.peekbody .qr{width:min(42vh,340px,80vw);flex:0 0 auto}
+.peekbody .qr svg{width:100%;height:auto;display:block}
+.peektxt{flex:1 1 300px;min-width:0;font-size:1.1em}
+.peektxt .room{font-size:1.4em;letter-spacing:.12em;color:var(--accent)}
+.peektxt .url{word-break:break-all;font-size:.85em}

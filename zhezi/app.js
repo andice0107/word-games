@@ -113,6 +113,7 @@
         [[1, 100, 100, 100, 100], [3, 100, 100, 100, 98], [5, 100, 100, 95, 78], [6, 100, 100, 91, 63], [7, 100, 100, 76, 43], [8, 100, 98, 51, 11], [9, 97, 83, 25, 4], [10, 92, 59, 9, 0]].map(function (r) { return '<tr><td>第 ' + r[0] + ' 級</td><td>' + r.slice(1).join('%</td><td>') + '%</td></tr>'; }).join('') +
         '</table><p class="note">形近字（未／末、土／士、千／干）大約第 6～7 級以上才會被判錯；己／已、日／曰 這類只差一點點的字，到第 9 級也不一定分得出來。這是模擬的結果，真正學生的字可能不同，建議先用設定頁的「試寫看看」試一試。</p>') +
       card('⏸ 暫停', '<p>遊戲中按右上角「⏸ 暫停」，可以繼續、回首頁或回設定頁。回首頁後可以按「繼續剛才那一場」，分數會保留。</p>') +
+      card('🤫 老師偷看答案', '<p>學生搶答時拼塊還沒全掀開，老師要先知道答案才能判斷猜對、猜錯。有兩種方法，學生都看不到：</p><ul><li><b>📱 手機看答案：</b>在「遊戲設定」或遊戲畫面上方按「📱」，用老師的手機掃 QR code。手機會跟著大螢幕自動換題，只顯示現在這一題的答案（要能上網）。同一台電腦下次不用再掃。</li><li><b>📄 答案單：</b>在「遊戲設定」按「答案單」，系統先排好這一場的題目順序，列出每一題的答案，可以列印或用平板看；接著按「開始遊戲」就照這個順序出題。</li></ul>') +
       '</div></div>';
     app.onclick = function (e) { var b = e.target.closest('[data-a]'); if (b) go(b.dataset.a); };
   }
@@ -196,6 +197,9 @@
           '<div id="m-group" ' + (S.mode === 'group' ? '' : 'hidden') + '>' + stepper('groups', 2, 10, '分成', '組') + '</div>') +
         card('👀 顯示', '<label class="chk big"><input type="checkbox" id="zhuyin"' + (S.zhuyin ? ' checked' : '') + '> 漢字加右側直式注音</label><p class="note">題庫沒寫注音時，會自動從教育部字典補上（破音字可能不準，建議題庫自己寫）。</p>' +
           '<label class="chk big"><input type="checkbox" id="hint"' + (S.showHint ? ' checked' : '') + '> 有提示的題目顯示「💡 提示」按鈕</label>') +
+        card('🤫 老師偷看答案（學生看不到）', '<p>學生搶答時，拼塊還沒全部掀開，老師可以先看答案，再按「猜對」或「猜錯」。</p>' +
+          '<div class="row"><button class="primary" data-a="peekqr">📱 用手機看答案（掃 QR code）</button></div><p class="note">手機會自動跟著大螢幕換題，只顯示現在這一題的答案。遊戲中也可以按上方的「📱」打開 QR code。</p>' +
+          '<div class="row"><button data-a="anslist">📄 答案單（列印或用平板看）</button></div><p class="note">先把這一場的出題順序排好，列出每一題的答案；接著按「開始遊戲」就照答案單的順序出題。請在學生看不到大螢幕的時候打開（例如上課前）。</p>') +
         '</div></div>';
       bindSettings();
       refreshBankInfo();
@@ -222,7 +226,7 @@
     var tryPad = new Pad($('#trypad'), { size: 'auto' });
     app.onclick = function (e) {
       var t = e.target, b;
-      if ((b = t.closest('[data-a]'))) { if (b.dataset.a === 'start') return startGame(); return go(b.dataset.a); }
+      if ((b = t.closest('[data-a]'))) { if (b.dataset.a === 'start') return startGame(); if (b.dataset.a === 'peekqr') return peekDialog(); if (b.dataset.a === 'anslist') return answerList(); return go(b.dataset.a); }
       if ((b = t.closest('[data-bank]'))) { S.useCustom = b.dataset.bank === '1'; saveS(); $$('[data-bank]').forEach(function (x) { x.classList.toggle('on', x === b); }); $('#bank-builtin').hidden = S.useCustom; $('#bank-custom').hidden = !S.useCustom; refreshBankInfo(); }
       if ((b = t.closest('[data-order]'))) { S.order = b.dataset.order; saveS(); $$('[data-order]').forEach(function (x) { x.classList.toggle('on', x === b); }); }
       if ((b = t.closest('[data-shape]'))) { S.shape = b.dataset.shape; saveS(); $$('[data-shape]').forEach(function (x) { x.classList.toggle('on', x === b); }); drawPreview(); }
@@ -512,12 +516,12 @@
   function loading(msg) { var o = $('#loading') || document.createElement('div'); o.id = 'loading'; o.className = 'overlay'; o.innerHTML = '<div class="dialog"><div class="spin"></div><p>' + esc(msg) + '</p></div>'; document.body.appendChild(o); return o; }
   function startGame() {
     var ld = loading('準備題目…');
-    banksReady.then(loadBankText).then(function (txt) {
-      var bank = ZData.parseBank(txt);
-      var items = bank.items.filter(function (it) { return S.kinds[it.type]; });
+    var plan = PLAN; PLAN = null;
+    if (plan && plan.key !== planKey()) { toast('答案單排好之後設定有改過，這一場重新排題目順序（答案單不適用）', 4500); plan = null; }
+    (plan ? Promise.resolve(plan) : buildItems()).then(function (r) {
+      var bank = r.bank, items = r.items;
       if (!items.length) { ld.remove(); toast(bank.items.length ? '勾選的題型沒有題目，請到設定頁勾選生字／語詞／成語' : '題庫裡沒有題目，請到設定頁選擇或貼上題庫', 3500); go('settings'); return; }
-      if (S.order === 'random') items = shuffle(items);
-      if (+S.maxQ) items = items.slice(0, +S.maxQ);
+      if (localStorage.getItem('zhezi-peek-used')) peekOn();
       var zp = S.zhuyin ? ZData.fillZhuyin({ items: items }).catch(function () { toast('自動注音的字典讀不到，沒寫注音的題目先不顯示注音', 3500); }) : Promise.resolve();
       return zp.then(function () {
         var chars = []; items.forEach(function (it) { it.chars.forEach(function (c) { if (chars.indexOf(c) < 0) chars.push(c); }); });
@@ -530,6 +534,91 @@
       });
     }).catch(function (e) { ld.remove(); toast('題庫讀取失敗：' + e.message, 4000); });
   }
+  // 排好這一場的題目（答案單和開始遊戲共用）
+  var PLAN = null;
+  function planKey() { return JSON.stringify([S.useCustom, S.useCustom ? S.customText : S.bankId, S.kinds, S.order, S.maxQ]); }
+  function buildItems() {
+    return banksReady.then(loadBankText).then(function (txt) {
+      var bank = ZData.parseBank(txt);
+      var items = bank.items.filter(function (it) { return S.kinds[it.type]; });
+      if (S.order === 'random') items = shuffle(items);
+      if (+S.maxQ) items = items.slice(0, +S.maxQ);
+      return { key: planKey(), bank: bank, items: items };
+    });
+  }
+  function answerList() {
+    var w = null; try { w = window.open('', '_blank'); } catch (e) {}
+    buildItems().then(function (r) {
+      if (!r.items.length) { if (w) w.close(); toast('題庫裡沒有可以出的題目', 3000); return; }
+      PLAN = r;
+      var html = answerListHTML(r.bank.title || '遮字猜猜看', r.items);
+      if (w && !w.closed) { w.document.open(); w.document.write(html); w.document.close(); }
+      else download('遮字猜猜看_答案單.html', html);
+      toast('答案單排好了！接著按「▶ 開始遊戲」就照答案單的順序出題', 4500);
+    }).catch(function (e) { if (w) w.close(); toast('題庫讀取失敗：' + e.message, 4000); });
+  }
+  function answerListHTML(title, items) {
+    var d = new Date(), ds = (d.getMonth() + 1) + '/' + d.getDate() + ' ' + d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0');
+    var rows = items.map(function (it, i) {
+      return '<tr><td class="no">' + (i + 1) + '</td><td class="ans">' + esc(it.text) + '</td><td class="zy">' + esc((it.zy || []).filter(Boolean).join('　')) + '</td><td>' + ZData.TYPE_NAME[it.type] + '</td><td class="hint">' + esc(it.hint || '') + '</td><td class="ck"></td></tr>';
+    }).join('');
+    return '<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>答案單－' + esc(title) + '</title>' +
+      '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&display=swap"><style>' +
+      'body{font-family:"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB",serif;margin:0;padding:14px 16px;color:#2a2118;font-size:18px}' +
+      'h1{font-size:1.5em;margin:.1em 0}.sub{color:#7a6a58;margin:.2em 0 .7em}.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}' +
+      'button{font:inherit;font-size:1.05em;padding:.4em 1em;border-radius:12px;border:2px solid #e8743b;background:#e8743b;color:#fff;cursor:pointer}' +
+      'table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border:1.5px solid #c9a66b;padding:.25em .5em;text-align:left;vertical-align:middle}th{background:#fff1dc}' +
+      'td.no{width:3em;text-align:center;font-weight:700}td.ans{font-size:2em;white-space:nowrap}td.zy{white-space:nowrap}td.hint{color:#5a4a38}td.ck{width:5em}' +
+      '@media print{.bar button{display:none}body{padding:0;font-size:14pt}tr{break-inside:avoid}}</style></head><body>' +
+      '<div class="bar"><h1>🤫 答案單：' + esc(title) + '</h1><button onclick="print()">🖨️ 列印</button></div>' +
+      '<p class="sub">共 ' + items.length + ' 題，照這個順序出題（' + ds + ' 排好）。回到遊戲按「▶ 開始遊戲」就照這個順序；如果設定改過，順序會重新排。</p>' +
+      '<table><tr><th>題</th><th>答案</th><th>注音</th><th>類型</th><th>提示</th><th>猜對的人</th></tr>' + rows + '</table></body></html>';
+  }
+
+  /* ---------- 老師手機看答案 ---------- */
+  var ROOM = localStorage.getItem('zhezi-room');
+  if (!ROOM) { ROOM = ZPeek.newCode(); try { localStorage.setItem('zhezi-room', ROOM); } catch (e) {} }
+  var peekNet = null, peekSt = 'off', phoneAt = 0, peekSig = '';
+  function peekOn() {
+    if (peekNet) return;
+    peekNet = ZPeek.connect({ room: ROOM, onStatus: function (s) { peekSt = s; if (s === 'online') { peekSig = ''; pushPeek(); } peekBadge(); }, onPing: function () { phoneAt = Date.now(); peekBadge(); } });
+  }
+  setInterval(function () { if (peekNet) peekBadge(); }, 5000);
+  function phoneOn() { return Date.now() - phoneAt < 40000; }
+  function peekBadge() {
+    var b = $('.peekbtn');
+    if (b) { b.classList.toggle('on', phoneOn()); b.textContent = phoneOn() ? '📱 手機✓' : '📱'; b.title = phoneOn() ? '老師手機已連上，正在顯示答案' : '用手機看答案'; }
+    var st = $('#peek-st');
+    if (st) st.innerHTML = phoneOn() ? '<b class="ok">✅ 老師手機已連上！可以按「關閉」了</b>' : peekSt === 'online' ? '大螢幕已連線，等手機掃描…' : peekSt === 'offline' ? '<b class="ng">⚠️ 連不上網路，請檢查網路，或改用「答案單」</b>' : '連線中…';
+  }
+  function pushPeek() {
+    if (!peekNet) return;
+    var d = G ? { title: G.title, qi: G.qi, total: G.items.length, phase: G.phase, items: G.items.map(function (it) { return { t: it.text, z: it.zy || null, h: it.hint || '', k: ZData.TYPE_NAME[it.type] }; }) } : { idle: true };
+    var sig = JSON.stringify(d); if (sig === peekSig) return; peekSig = sig;
+    d.at = Date.now(); peekNet.pubState(d);
+  }
+  function peekDialog() {
+    peekOn(); try { localStorage.setItem('zhezi-peek-used', '1'); } catch (e) {}
+    var o = document.createElement('div'); o.className = 'overlay peekov';
+    function draw() {
+      var url = ZPeek.teacherUrl(ROOM), qr = qrcode(0, 'M'); qr.addData(url); qr.make();
+      o.innerHTML = '<div class="dialog"><h2>📱 老師用手機看答案</h2>' +
+        '<div class="peekbody"><div class="qr">' + qr.createSvgTag({ cellSize: 6, margin: 1, scalable: true }) + '</div>' +
+        '<div class="peektxt"><p>請用<b>老師自己的手機</b>掃這個 QR code。手機上會顯示現在這一題的答案，跟著大螢幕自動換題。</p>' +
+        '<p class="note">房號 <b class="room">' + ROOM + '</b><br><span class="url">' + esc(url) + '</span></p>' +
+        '<p id="peek-st"></p>' +
+        '<p class="note">⚠️ 掃完請馬上按「關閉」，免得學生也掃到。<br>這台電腦下次不用再掃：手機把那個網頁留著或加入書籤就可以。</p></div></div>' +
+        '<button class="big primary" data-k="close">✅ 掃好了，關閉</button><button data-k="new">🔄 換一個新的 QR code（以前掃過的手機就看不到答案）</button></div>';
+      peekBadge();
+    }
+    draw(); document.body.appendChild(o);
+    o.onclick = function (e) {
+      var b = e.target.closest('[data-k]'); if (!b) return;
+      if (b.dataset.k === 'close') o.remove();
+      else { ROOM = ZPeek.newCode(); try { localStorage.setItem('zhezi-room', ROOM); } catch (er) {} if (peekNet) peekNet.close(); peekNet = null; phoneAt = 0; peekSig = ''; peekOn(); draw(); }
+    };
+  }
+
   function nextQuestion() {
     G.qi++;
     if (G.qi >= G.items.length) { G.phase = 'end'; go('end'); return; }
@@ -541,7 +630,7 @@
   function renderGame() {
     var q = G.q;
     app.innerHTML = '<div class="game">' +
-      '<div class="gtop"><div class="gtitle">' + esc(G.title) + '</div><div class="gq">第 ' + (G.qi + 1) + ' 題／共 ' + G.items.length + ' 題　<span class="tag">' + ZData.TYPE_NAME[q.item.type] + '・' + q.item.chars.length + ' 個字</span></div><button class="pausebtn" data-g="pause">⏸ 暫停</button></div>' +
+      '<div class="gtop"><div class="gtitle">' + esc(G.title) + '</div><div class="gq">第 ' + (G.qi + 1) + ' 題／共 ' + G.items.length + ' 題　<span class="tag">' + ZData.TYPE_NAME[q.item.type] + '・' + q.item.chars.length + ' 個字</span></div><button class="peekbtn" data-g="peekqr" title="用手機看答案">📱</button><button class="pausebtn" data-g="pause">⏸ 暫停</button></div>' +
       '<div class="gmain"><div class="board" id="board"></div><aside class="side" id="side"></aside></div></div>';
     app.onclick = onGameClick;
     layoutGame();
@@ -633,6 +722,7 @@
         '<button class="primary bigbtn" data-g="next">➡️ 下一題</button>';
     }
     side.innerHTML = '<div class="sidetop">' + h + '</div>' + scoreboard();
+    pushPeek(); peekBadge();
   }
   function describeStrokes(r, ref) {
     if (!ref || ref.n == null) return '（這個字沒有標準筆畫資料，只比對字形）';
@@ -661,6 +751,7 @@
     b = t.closest('[data-g]'); if (!b) return;
     var a = b.dataset.g;
     if (a === 'pause') return pause();
+    if (a === 'peekqr') return peekDialog();
     if (a === 'draw') return drawNumber();
     if (a === 'all') { q.pieces.forEach(function (p) { q.gone[p.no] = 1; }); q.pool = []; layoutGame(); return; }
     if (a === 'hint') { q.hintShown = true; renderSide(); return; }
@@ -743,6 +834,7 @@
     app.innerHTML = '<div class="page endp"><div class="page-top"><button data-a="home">🏠 首頁</button><h2>🎉 遊戲結束！</h2><button data-a="settings">⚙️ 遊戲設定</button></div>' +
       '<div class="rank">' + rank.map(function (r, k) { var place = rank.filter(function (x) { return x.p.score > r.p.score; }).length; return '<div class="rk"><span class="md">' + (medal[place] || (place + 1)) + '</span><span class="nm">' + esc(r.p.name) + '</span><b>' + r.p.score + ' 分</b></div>'; }).join('') + '</div>' +
       '<div class="row center"><button class="big primary" data-a="again">🔁 再玩一次（同樣設定）</button></div></div>';
+    pushPeek();
     app.onclick = function (e) { var b = e.target.closest('[data-a]'); if (!b) return; if (b.dataset.a === 'again') { G = null; startGame(); } else go(b.dataset.a); };
   }
 
