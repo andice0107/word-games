@@ -32,6 +32,7 @@ h1{margin:4px 0 10px;font-size:clamp(28px,3.4vw,48px)}h2{margin:18px 0 6px;font-
 .card:hover{border-color:var(--accent)}.card b{font-size:clamp(22px,2.2vw,32px)}.card small{font-size:clamp(15px,1.3vw,19px);color:#6a8098}.card span{font-size:clamp(20px,2vw,28px);letter-spacing:.15em;color:#4a6a88}
 footer{margin-top:16px;font-size:14px;color:#6a8098}</style></head><body>
 <h1>國語遊戲教室</h1>
+<section><h2>大螢幕全班遊戲</h2><div class="grid"><a class="card" href="zhezi/"><b>🧩 遮字猜猜看</b><small>字被拼塊蓋住，抽號碼一塊塊掀開，搶答猜字，再上台寫在田字格</small><span>可套用任何課的生字、語詞、成語</span></a></div></section>
 ${body}
 <footer>遊戲程式：HTML5 FUN by 顏國雄（gsyan888.github.io/html5_fun）的備份副本，教學自用。</footer>
 </body></html>
