@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>遮字猜猜看｜老師答案卡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#2a2118;color:#fff8ee;font-family:"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB",system-ui,sans-serif;font-size:clamp(18px,4.6vw,28px)}
+.wrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:10px 12px 14px;gap:10px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dot{width:.7em;height:.7em;border-radius:50%;background:#999;flex:0 0 auto}
+.dot.online{background:#4cd07d}.dot.connecting{background:#f0c040}.dot.offline{background:#e05050}
+.st{font-size:.8em;color:#d9c8b0}
+.qn{margin-left:auto;font-weight:700;font-size:1.05em}
+.title{font-size:.85em;color:#f0c98a;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card{flex:1;background:#fff8ee;color:#2a2118;border-radius:22px;padding:14px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:50vh}
+.kind{background:#ffe0c2;border-radius:12px;padding:.1em .7em;font-size:.85em}
+.phase{font-size:.85em;color:#7a6a58}
+.phase.pub{color:#1b7f3b;font-weight:700}
+.ans{display:flex;flex-wrap:wrap;justify-content:center;gap:.1em .25em;line-height:1}
+.ch{display:flex;flex-direction:column;align-items:center;gap:.15em}
+.ch b{font-weight:400}
+.ch i{font-style:normal;font-size:max(18px,.2em);color:#c2552a;white-space:nowrap}
+.hint{font-size:.95em;color:#5a4a38;text-align:center}
+.next{font-size:.85em;color:#d9c8b0}
+.wait{font-size:1.1em;text-align:center;color:#7a6a58}
+details{background:#3a2e22;border-radius:16px;padding:.4em .8em}
+summary{cursor:pointer;font-weight:700;padding:.2em 0}
+ol{margin:.3em 0;padding-left:2.2em;columns:2 9em;column-gap:1.5em}
+li{padding:.1em 0;break-inside:avoid}
+li.done{color:#9c8a74}
+li.cur{color:#ffd27a;font-weight:700}
+.note{font-size:.75em;color:#bfae96;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span class="dot" id="dot"></span><span class="st" id="st">連線中…</span><span class="qn" id="qn"></span><div class="title" id="title"></div></div>
+  <div class="card" id="card"><div class="wait">等大螢幕開始遊戲…</div></div>
+  <div class="next" id="next"></div>
+  <details id="all" hidden><summary>📋 這一場全部的答案</summary><ol id="list"></ol></details>
+  <p class="note">🤫 這一頁只給老師看，不要投影到大螢幕。大螢幕換題，這裡會自動跟著換。<br>這一頁可以加入書籤，下次直接打開（大螢幕要用同一台電腦）。</p>
+</div>
+<script src="peek.js?v=4"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var room = (new URLSearchParams(location.search).get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!room) { $('card').innerHTML = '<div class="wait">網址裡沒有房號，請重新掃大螢幕上的 QR code。</div>'; $('st').textContent = ''; return; }
+  var ST = { online: '已連線', connecting: '連線中…', offline: '連不上，重試中…' };
+  var net = ZPeek.connect({
+    room: room,
+    onStatus: function (s) { $('dot').className = 'dot ' + s; $('st').textContent = ST[s] || s; if (s === 'online') net.ping(); },
+    onState: show
+  });
+  setInterval(function () { net.ping(); }, 15000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { net.ping(); lock(); } });
+  // 讓手機螢幕不要自動變暗
+  var wl = null;
+  function lock() { try { if (navigator.wakeLock && !wl) navigator.wakeLock.request('screen').then(function (w) { wl = w; w.addEventListener('release', function () { wl = null; }); }).catch(function () {}); } catch (e) {} }
+  lock();
+
+  function show(d) {
+    if (!d || d.idle || !d.items) { $('qn').textContent = ''; $('title').textContent = ''; $('card').innerHTML = '<div class="wait">等大螢幕開始遊戲…</div>'; $('next').textContent = ''; $('all').hidden = true; return; }
+    $('title').textContent = d.title || '';
+    var end = d.phase === 'end' || d.qi >= d.items.length;
+    $('qn').textContent = end ? '遊戲結束' : '第 ' + (d.qi + 1) + ' 題／共 ' + d.total + ' 題';
+    if (end) { $('card').innerHTML = '<div class="wait">🎉 遊戲結束了</div>'; $('next').textContent = ''; }
+    else {
+      var it = d.items[d.qi], n = it.t.length;
+      var fs = Math.min((window.innerWidth - 60) / Math.min(n, 4) / 1.08, window.innerHeight * (n > 4 ? 0.2 : 0.34));
+      var pub = ['answer', 'judged', 'trace', 'traced'].indexOf(d.phase) >= 0;
+      $('card').innerHTML = '<span class="kind">' + esc(it.k) + '・' + n + ' 個字</span>' +
+        '<div class="ans" style="font-size:' + Math.round(fs) + 'px">' + Array.prototype.map.call(it.t, function (c, i) { return '<div class="ch"><b>' + esc(c) + '</b>' + (it.z && it.z[i] ? '<i>' + esc(it.z[i]) + '</i>' : '') + '</div>'; }).join('') + '</div>' +
+        (it.h ? '<div class="hint">💡 ' + esc(it.h) + '</div>' : '') +
+        '<div class="phase' + (pub ? ' pub' : '') + '">' + (pub ? '大螢幕已公布答案' : d.phase === 'write' || d.phase === 'wait' ? '學生正在寫字' : d.phase === 'ask' ? '有人搶答中' : '大螢幕還遮著') + '</div>';
+      var nx = d.items[d.qi + 1];
+      $('next').textContent = nx ? '下一題：' + nx.t : '這是最後一題';
+    }
+    $('all').hidden = false;
+    $('list').innerHTML = d.items.map(function (x, i) { return '<li class="' + (i === d.qi && !end ? 'cur' : i < d.qi || end ? 'done' : '') + '">' + esc(x.t) + '</li>'; }).join('');
+    if (navigator.vibrate && last !== d.qi) { try { navigator.vibrate(60); } catch (e) {} }
+    last = d.qi;
+  }
+  var last = null;
+})();
+</script>
+</body>
+</html>
