@@ -60,7 +60,8 @@ a{color:var(--accent)}
 .seg{display:inline-flex;border:2px solid #e2c9a6;border-radius:14px;overflow:hidden;flex-wrap:wrap}
 .seg button{border:0;border-radius:0;min-height:2.3em}
 .seg button.on{background:var(--accent);color:#fff;font-weight:700}
-#bank-sel{width:100%;margin:.5em 0}
+#bank-sel{width:100%}
+.bank-pick{display:grid;grid-template-columns:1fr 1fr;gap:.5em;margin:.5em 0}.bank-pick label{display:flex;flex-direction:column;gap:.2em;font-weight:bold}.bank-pick label:last-child{grid-column:1/-1}.bank-pick select{width:100%}
 .filebtn{display:inline-flex;align-items:center;border:2px solid #e2c9a6;border-radius:14px;padding:.45em .9em;background:#fff;cursor:pointer}
 .filebtn input{display:none}
 .info{margin-top:.6em;line-height:1.6}
