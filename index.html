@@ -1,19 +1,60 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>國語遊戲教室</title><style>
-:root{--bg:#f4fbff;--ink:#183048;--card:#fff;--line:#8cc8f0;--accent:#1f78c8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei",sans-serif;padding:16px}
-h1{margin:4px 0 10px;font-size:clamp(28px,3.4vw,48px)}h2{margin:18px 0 6px;font-size:clamp(24px,2.6vw,38px);color:var(--accent)}h3{margin:10px 0 8px;font-size:clamp(20px,2vw,30px)}
+:root{--bg:#f4fbff;--ink:#183048;--card:#fff;--line:#8cc8f0;--accent:#1f78c8;--xiong:#e07a00;--xline:#f0c060}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei",sans-serif;padding:16px;min-height:100vh}
+h1{margin:4px 0 12px;font-size:clamp(28px,3.4vw,48px)}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px;font-size:clamp(18px,1.8vw,26px)}
+.crumb a,.crumb b{padding:8px 16px;border-radius:999px;text-decoration:none}
+.crumb a{background:#fff;border:2px solid var(--line);color:var(--accent);cursor:pointer}.crumb a:hover{border-color:var(--accent)}
+.crumb b{background:var(--accent);color:#fff}.crumb i{font-style:normal;color:#8aa0b8}
+.hint{margin:0 0 12px;font-size:clamp(16px,1.5vw,22px);color:#4a6a88}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px;width:100%}
-.card{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border:3px solid var(--line);border-radius:18px;background:var(--card);text-decoration:none;color:var(--ink);min-height:130px}
-.card:hover{border-color:var(--accent)}.card b{font-size:clamp(22px,2.2vw,32px)}.card small{font-size:clamp(15px,1.3vw,19px);color:#6a8098}.card span{font-size:clamp(20px,2vw,28px);letter-spacing:.15em;color:#4a6a88}
-footer{margin-top:16px;font-size:14px;color:#6a8098}</style></head><body>
+.card{display:flex;flex-direction:column;gap:8px;padding:20px 22px;border:3px solid var(--line);border-radius:18px;background:var(--card);text-decoration:none;color:var(--ink);min-height:140px;cursor:pointer}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card b{font-size:clamp(24px,2.4vw,36px)}.card small{font-size:clamp(16px,1.4vw,20px);color:#6a8098}.card span{font-size:clamp(20px,2vw,28px);letter-spacing:.15em;color:#4a6a88}
+.card.lib{border-color:var(--xline);background:linear-gradient(135deg,#fffaf0,#fff3d6)}.card.lib b{color:var(--xiong)}.card.lib:hover{border-color:var(--xiong)}
+.card.level b{color:var(--accent)}.card .n{font-size:clamp(16px,1.4vw,20px);color:#6a8098;letter-spacing:0}
+footer{margin-top:20px;font-size:14px;color:#6a8098}
+</style></head><body>
 <h1>國語遊戲教室</h1>
-<section><h2>大螢幕全班遊戲</h2><div class="grid"><a class="card" href="zhezi/"><b>🧩 遮字猜猜看</b><small>字被拼塊蓋住，抽號碼一塊塊掀開，搶答猜字，再上台寫在田字格</small><span>可套用任何課的生字、語詞、成語</span></a></div></section>
-<section><h2>115學年度上學期</h2><h3>一年級</h3><div class="grid"><a class="card" href="kh1a-01/"><b>第01課 拍拍手（康軒）</b><small>康軒版國語一上　第一課　拍拍手</small><span>拍手左右你他也上下</span></a>
-<a class="card" href="kh1a-02/"><b>第02課 這是誰的（康軒）</b><small>康軒版國語一上　第二課　這是誰的</small><span>我的是這個好多分了誰啊</span></a>
-<a class="card" href="kh1a-03/"><b>第03課 秋千（康軒）</b><small>康軒版國語一上　第三課　秋千</small><span>陪秋起到和玩高朋山千友們海大</span></a>
-<a class="card" href="kh1a-04/"><b>第04課 大個子，小個子（康軒）</b><small>康軒版國語一上　第四課　大個子，小個子</small><span>拉開心看找課人子小青蛙隻兩</span></a>
-<a class="card" href="kh1a-05/"><b>第05課 比一比（康軒）</b><small>康軒版國語一上　第五課　比一比</small><span>門裡外早晚有什麼不同比又王主</span></a>
-<a class="card" href="kh1a-06/"><b>第06課 小路（康軒）</b><small>康軒版國語一上　第六課　小路</small><span>從頭走那在路長說花朵向紅白</span></a></div></section>
-<footer>遊戲程式：HTML5 FUN by 顏國雄（gsyan888.github.io/html5_fun）的備份副本，教學自用。</footer>
+<nav class="crumb" id="crumb"></nav>
+<p class="hint" id="hint"></p>
+<div class="grid" id="grid"></div>
+<footer>「雄」厲害國語遊戲庫的遊戲程式：HTML5 FUN by 顏國雄（gsyan888.github.io/html5_fun）的備份副本，教學自用。</footer>
+<script>
+var TERMS=[{"k":"115學年度上學期","g":[{"k":"一年級","l":[{"name":"第01課 拍拍手（康軒）","title":"康軒版國語一上　第一課　拍拍手","chars":"拍手左右你他也上下","href":"kh1a-01/"},{"name":"第02課 這是誰的（康軒）","title":"康軒版國語一上　第二課　這是誰的","chars":"我的是這個好多分了誰啊","href":"kh1a-02/"},{"name":"第03課 秋千（康軒）","title":"康軒版國語一上　第三課　秋千","chars":"陪秋起到和玩高朋山千友們海大","href":"kh1a-03/"},{"name":"第04課 大個子，小個子（康軒）","title":"康軒版國語一上　第四課　大個子，小個子","chars":"拉開心看找課人子小青蛙隻兩","href":"kh1a-04/"},{"name":"第05課 比一比（康軒）","title":"康軒版國語一上　第五課　比一比","chars":"門裡外早晚有什麼不同比又王主","href":"kh1a-05/"},{"name":"第06課 小路（康軒）","title":"康軒版國語一上　第六課　小路","chars":"從頭走那在路長說花朵向紅白","href":"kh1a-06/"}]}]}];
+var LIB="雄";
+function h(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function go(parts){location.hash=parts.length?parts.map(encodeURIComponent).join('/'):'';}
+function card(o){return '<a class="card '+(o.cls||'')+'" '+(o.href?'href="'+h(o.href)+'"':'data-go="'+h(JSON.stringify(o.go))+'"')+'><b>'+h(o.b)+'</b>'+(o.small?'<small>'+h(o.small)+'</small>':'')+(o.span?'<span>'+h(o.span)+'</span>':'')+(o.n?'<span class="n">'+h(o.n)+'</span>':'')+'</a>';}
+function draw(){
+  var p=location.hash.replace(/^#/,'').split('/').filter(Boolean).map(function(x){try{return decodeURIComponent(x)}catch(e){return x}});
+  var crumb=[{t:'🏠 大廳',go:[]}],cards=[],hint='';
+  if(p[0]!==LIB){
+    hint='點一個遊戲類別開始。';
+    cards.push(card({cls:'lib',go:[LIB],b:'📚 「雄」厲害國語遊戲庫',small:'依學期 → 年級 → 課次找到要玩的那一課，每課有十多款國語遊戲',n:TERMS.length+' 個學期'}));
+    cards.push(card({href:'zhezi/',b:'🧩 遮字猜猜看',small:'字被拼塊蓋住，抽號碼一塊塊掀開，搶答猜字，再上台寫在田字格',span:'可套用任何課的生字、語詞、成語'}));
+  }else{
+    crumb.push({t:'「雄」厲害國語遊戲庫',go:[LIB]});
+    var T=TERMS.find(function(x){return x.k===p[1]});
+    var G=T&&T.g.find(function(x){return x.k===p[2]});
+    if(!T){
+      hint='請選學期。';
+      TERMS.forEach(function(t){var n=t.g.reduce(function(s,g){return s+g.l.length},0);cards.push(card({cls:'level',go:[LIB,t.k],b:t.k,n:t.g.length+' 個年級・'+n+' 課'}));});
+    }else if(!G){
+      crumb.push({t:T.k,go:[LIB,T.k]});hint='請選年級。';
+      T.g.forEach(function(g){cards.push(card({cls:'level',go:[LIB,T.k,g.k],b:g.k,n:g.l.length+' 課'}));});
+    }else{
+      crumb.push({t:T.k,go:[LIB,T.k]},{t:G.k,go:[LIB,T.k,G.k]});hint='點一課，進去選遊戲。';
+      G.l.forEach(function(l){cards.push(card({href:l.href,b:l.name,small:l.title,span:l.chars}));});
+    }
+  }
+  document.getElementById('crumb').innerHTML=crumb.map(function(c,i){return i===crumb.length-1?'<b>'+h(c.t)+'</b>':'<a data-go="'+h(JSON.stringify(c.go))+'">'+h(c.t)+'</a><i>›</i>'}).join('');
+  document.getElementById('hint').textContent=hint;
+  document.getElementById('grid').innerHTML=cards.join('');
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',function(e){var a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();go(JSON.parse(a.getAttribute('data-go')));});
+window.addEventListener('hashchange',draw);draw();
+</script>
 </body></html>

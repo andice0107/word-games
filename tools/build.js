@@ -531,7 +531,7 @@ h1{margin:4px 0 6px;font-size:clamp(26px,3.2vw,44px)}p{margin:0 0 14px;font-size
 .card:hover{border-color:var(--accent);transform:translateY(-2px)}.card b{font-size:18px;color:var(--accent)}.card span{font-size:clamp(22px,2.2vw,32px);font-weight:700}.card small{font-size:17px;color:#7a6440}
 .chars{font-size:clamp(22px,2.4vw,34px);letter-spacing:.2em}footer{margin-top:16px;font-size:14px;color:#8a7a60}
 </style></head><body>
-<p><a href="../index.html">← 回總目錄</a></p>
+<p><a href="../index.html${require('./home.js').backHash({ term: bank.term, grade: bank.grade })}">← 回課次清單</a></p>
 <h1>${esc(title)}</h1>
 ${bank.chars ? `<p>生字：<span class="chars">${esc(bank.chars)}</span></p>` : ''}
 <p>點一個遊戲開始玩。</p>
