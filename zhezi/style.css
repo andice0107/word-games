@@ -203,7 +203,7 @@ body.scr-game{overflow:hidden}
 .card.wide{column-span:all}
 .lvtab{border-collapse:collapse;width:100%;text-align:center}.lvtab th,.lvtab td{border:1px solid #f0d9b8;padding:.25em .4em}.lvtab th{background:#fff1dc}
 /* 老師手機看答案 */
-.peekbtn{flex:0 0 auto;font-weight:700}
+.peekbtn,.sfxbtn{flex:0 0 auto;font-weight:700}
 .peekbtn.on{background:#e7f6ec;border-color:#2e9d58;color:#1b7f3b}
 .peekov .dialog{max-width:min(96vw,1100px);max-height:96vh;overflow:auto;text-align:left}
 .peekov h2{text-align:center}

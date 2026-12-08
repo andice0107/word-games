@@ -88,6 +88,7 @@
       '<button class="big" data-a="settings">⚙️ 遊戲設定</button>' +
       '<button class="big" data-a="bankhelp">📄 題庫範本與 AI 提示詞</button>' +
       '<button class="big" data-a="help">📖 玩法說明</button>' +
+      '<button class="big sfxbtn" data-sfx>' + sfxLabel(true) + '</button>' +
       '</div><p class="home-foot"><a href="../">← 回國語遊戲教室</a>　｜　標準字形與筆畫：教育部「常用國字標準字體筆順」資料（g0v/zh-stroke-data），教學使用。</p></div>';
     app.onclick = function (e) {
       var b = e.target.closest('[data-a]'); if (!b) return;
@@ -112,7 +113,7 @@
       card('📊 嚴謹度參考（電腦模擬筆跡測出來的通過比例）', '<table class="lvtab"><tr><th>等級</th><th>工整</th><th>一般</th><th>潦草</th><th>很潦草</th></tr>' +
         [[1, 100, 100, 100, 100], [3, 100, 100, 100, 98], [5, 100, 100, 95, 78], [6, 100, 100, 91, 63], [7, 100, 100, 76, 43], [8, 100, 98, 51, 11], [9, 97, 83, 25, 4], [10, 92, 59, 9, 0]].map(function (r) { return '<tr><td>第 ' + r[0] + ' 級</td><td>' + r.slice(1).join('%</td><td>') + '%</td></tr>'; }).join('') +
         '</table><p class="note">形近字（未／末、土／士、千／干）大約第 6～7 級以上才會被判錯；己／已、日／曰 這類只差一點點的字，到第 9 級也不一定分得出來。這是模擬的結果，真正學生的字可能不同，建議先用設定頁的「試寫看看」試一試。</p>') +
-      card('⏸ 暫停', '<p>遊戲中按右上角「⏸ 暫停」，可以繼續、回首頁或回設定頁。回首頁後可以按「繼續剛才那一場」，分數會保留。</p>') +
+      card('⏸ 暫停', '<p>遊戲中按右上角「⏸ 暫停」，可以繼續、回首頁或回設定頁。回首頁後可以按「繼續剛才那一場」，分數會保留。</p><p>右上角「🔊」可以關掉或打開音效（寫字時本來就不出聲）。</p>') +
       card('🤫 老師偷看答案', '<p>學生搶答時拼塊還沒全掀開，老師要先知道答案才能判斷猜對、猜錯。有兩種方法，學生都看不到：</p><ul><li><b>📱 手機看答案：</b>在「遊戲設定」或遊戲畫面上方按「📱」，用老師的手機掃 QR code。手機會跟著大螢幕自動換題，只顯示現在這一題的答案（要能上網）。同一台電腦下次不用再掃。</li><li><b>📄 答案單：</b>在「遊戲設定」按「答案單」，系統先排好這一場的題目順序，列出每一題的答案，可以列印或用平板看；接著按「開始遊戲」就照這個順序出題。</li></ul>') +
       '</div></div>';
     app.onclick = function (e) { var b = e.target.closest('[data-a]'); if (b) go(b.dataset.a); };
@@ -196,7 +197,8 @@
           '<div id="m-person" ' + (S.mode === 'person' ? '' : 'hidden') + '><p class="note">每行一位學生（不填的話，遊戲中用「1號、2號…」）</p><textarea id="names" placeholder="小明&#10;小華&#10;小美">' + esc(S.names) + '</textarea></div>' +
           '<div id="m-group" ' + (S.mode === 'group' ? '' : 'hidden') + '>' + stepper('groups', 2, 10, '分成', '組') + '</div>') +
         card('👀 顯示', '<label class="chk big"><input type="checkbox" id="zhuyin"' + (S.zhuyin ? ' checked' : '') + '> 漢字加右側直式注音</label><p class="note">題庫沒寫注音時，會自動從教育部字典補上（破音字可能不準，建議題庫自己寫）。</p>' +
-          '<label class="chk big"><input type="checkbox" id="hint"' + (S.showHint ? ' checked' : '') + '> 有提示的題目顯示「💡 提示」按鈕</label>') +
+          '<label class="chk big"><input type="checkbox" id="hint"' + (S.showHint ? ' checked' : '') + '> 有提示的題目顯示「💡 提示」按鈕</label>' +
+          '<label class="chk big"><input type="checkbox" id="sfx"' + (ZSfx.on() ? ' checked' : '') + '> 🔊 遊戲音效（按按鈕、抽號碼、掀拼塊、猜對猜錯…；寫字時不出聲）</label>') +
         card('🤫 老師偷看答案（學生看不到）', '<p>學生搶答時，拼塊還沒全部掀開，老師可以先看答案，再按「猜對」或「猜錯」。</p>' +
           '<div class="row"><button class="primary" data-a="peekqr">📱 用手機看答案（掃 QR code）</button></div><p class="note">手機會自動跟著大螢幕換題，只顯示現在這一題的答案。遊戲中也可以按上方的「📱」打開 QR code。</p>' +
           '<div class="row"><button data-a="anslist">📄 答案單（列印或用平板看）</button></div><p class="note">先把這一場的出題順序排好，列出每一題的答案；接著按「開始遊戲」就照答案單的順序出題。請在學生看不到大螢幕的時候打開（例如上課前）。</p>') +
@@ -252,6 +254,7 @@
       if (t.id === 'lockwrong') { S.lockWrong = t.checked; saveS(); }
       if (t.id === 'zhuyin') { S.zhuyin = t.checked; saveS(); drawPreview(); }
       if (t.id === 'hint') { S.showHint = t.checked; saveS(); }
+      if (t.id === 'sfx' && t.checked !== ZSfx.on()) ZSfx.toggle();
       if (t.id === 'bank-file' && t.files[0]) {
         var fr = new FileReader(); fr.onload = function () { S.customText = String(fr.result); saveS(); $('#bank-text').value = S.customText; refreshBankInfo(); toast('已讀入題庫檔'); }; fr.readAsText(t.files[0], 'utf-8');
       }
@@ -621,6 +624,7 @@
 
   function nextQuestion() {
     G.qi++;
+    if (G.qi < G.items.length) ZSfx.play('start');
     if (G.qi >= G.items.length) { G.phase = 'end'; go('end'); return; }
     var it = G.items[G.qi];
     G.q = { item: it, pieces: null, gone: {}, pool: null, locked: {}, who: null, guessOK: false, pads: null, res: null, trace: null, hintShown: false, shape: S.shape, size: S.size, zhuyin: S.zhuyin, earned: { guess: 0, write: null, trace: null } };
@@ -630,7 +634,7 @@
   function renderGame() {
     var q = G.q;
     app.innerHTML = '<div class="game">' +
-      '<div class="gtop"><div class="gtitle">' + esc(G.title) + '</div><div class="gq">第 ' + (G.qi + 1) + ' 題／共 ' + G.items.length + ' 題　<span class="tag">' + ZData.TYPE_NAME[q.item.type] + '・' + q.item.chars.length + ' 個字</span></div><button class="peekbtn" data-g="peekqr" title="用手機看答案">📱</button><button class="pausebtn" data-g="pause">⏸ 暫停</button></div>' +
+      '<div class="gtop"><div class="gtitle">' + esc(G.title) + '</div><div class="gq">第 ' + (G.qi + 1) + ' 題／共 ' + G.items.length + ' 題　<span class="tag">' + ZData.TYPE_NAME[q.item.type] + '・' + q.item.chars.length + ' 個字</span></div><button class="sfxbtn" data-sfx>' + sfxLabel() + '</button><button class="peekbtn" data-g="peekqr" title="用手機看答案">📱</button><button class="pausebtn" data-g="pause">⏸ 暫停</button></div>' +
       '<div class="gmain"><div class="board" id="board"></div><aside class="side" id="side"></aside></div></div>';
     app.onclick = onGameClick;
     layoutGame();
@@ -774,6 +778,7 @@
       var empty = per.every(function (r) { return r.empty; });
       q.res = { per: per, pass: per.every(function (r) { return r.pass; }), errors: per.reduce(function (s, r) { return s + r.errors; }, 0), empty: empty };
       q.res.score = writeScore(per); q.earned.write = q.res.score; addScore(q.who, q.res.score);
+      resultSound(q.res.score > 0);
       G.phase = 'judged'; layoutGame(); return;
     }
     if (a === 'wplus' || a === 'wminus') { var d = a === 'wplus' ? 1 : -1, nv = Math.max(0, Math.min(10, q.earned.write + d)); addScore(q.who, nv - q.earned.write); q.earned.write = nv; renderSide(); return; }
@@ -786,11 +791,34 @@
       var errSum = tp.reduce(function (s, r) { return s + r.errors; }, 0);
       q.trace = { per: tp, pass: tp.every(function (r) { return r.outside < 0.3; }) && errSum < 3 };
       q.earned.trace = q.trace.pass ? S.ptTrace : 0; addScore(q.who, q.earned.trace);
+      resultSound(q.trace.pass);
       G.phase = 'traced'; layoutGame(); return;
     }
     if (a === 'skipq') { G.phase = 'answer'; q.who = null; q.pieces.forEach(function (p) { q.gone[p.no] = 1; }); q.pads = null; layoutGame(); return; }
     if (a === 'next') { G.log.push({ qi: G.qi, who: q.who, earned: q.earned }); nextQuestion(); return; }
   }
+  // 公布答案：先一小段鼓聲，再依結果播放
+  function resultSound(ok) { ZSfx.play('drum'); setTimeout(function () { ZSfx.play(ok ? 'good' : 'aww'); }, 700); }
+
+  /* ---------- 音效 ---------- */
+  function sfxLabel(long) { return ZSfx.on() ? (long ? '🔊 音效：開' : '🔊') : (long ? '🔇 音效：關' : '🔇'); }
+  // 按鈕的音效集中在這裡；寫字（田字格）不出聲
+  var SND_G = { draw: '', all: 'sweep', skipq: 'sweep', hint: 'sparkle', ask: 'buzz', right: 'right', wrong: 'wrong', publish: '', donetrace: '', next: '', pause: 'pause', clear: 'erase', wplus: 'coin', tplus: 'coin', wminus: 'down', tminus: 'down' };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button, input[type=checkbox], select'); if (!b) return;
+    if (b.hasAttribute('data-sfx')) {
+      ZSfx.toggle(); $$('[data-sfx]').forEach(function (x) { x.textContent = sfxLabel(x.classList.contains('big')); x.title = ZSfx.on() ? '音效開啟中，按一下關閉' : '音效已關閉，按一下開啟'; });
+      var c = $('#sfx'); if (c) c.checked = ZSfx.on(); return;
+    }
+    if (b.id === 'sfx') return; // 開音效時 toggle() 自己會響一聲
+    var k = 'tap', d = b.dataset;
+    if (d.g != null && d.g in SND_G) k = SND_G[d.g];
+    else if (d.pick != null) k = 'pick';
+    else if (d.adj != null) k = +d.d > 0 ? 'coin' : 'down';
+    else if (d.flip != null || d.a === 'start' || d.a === 'again') k = '';
+    if (k) ZSfx.play(k);
+  }, true);
+
   function lastPad(q) {
     // 「復原一筆」：復原最後寫的那一格
     var best = q.pads[0], bt = -1;
@@ -800,6 +828,7 @@
   function flip(no) {
     var q = G.q; if (q.gone[no]) return;
     q.gone[no] = 1; q.pool = q.pool.filter(function (n) { return n !== no; });
+    ZSfx.play('pop');
     $$('[data-no="' + no + '"]').forEach(function (el) { el.classList.add('gone'); });
     renderSide();
   }
@@ -809,7 +838,7 @@
     drawing = true;
     var o = document.createElement('div'); o.className = 'overlay drawov'; o.innerHTML = '<div class="ball"><span>?</span></div><p>抽號碼中…</p>'; document.body.appendChild(o);
     var sp = $('.ball span', o), k = 0, final = q.pool[Math.floor(Math.random() * q.pool.length)];
-    var iv = setInterval(function () { sp.textContent = q.pool[Math.floor(Math.random() * q.pool.length)]; if (++k > 14) { clearInterval(iv); sp.textContent = final; o.classList.add('done'); $('p', o).textContent = '抽到 ' + final + ' 號！'; setTimeout(function () { o.remove(); drawing = false; flip(final); }, 900); } }, 65);
+    var iv = setInterval(function () { sp.textContent = q.pool[Math.floor(Math.random() * q.pool.length)]; ZSfx.play('tick'); if (++k > 14) { clearInterval(iv); sp.textContent = final; ZSfx.play('ding'); o.classList.add('done'); $('p', o).textContent = '抽到 ' + final + ' 號！'; setTimeout(function () { o.remove(); drawing = false; flip(final); }, 900); } }, 65);
     o.onclick = function () { if (o.classList.contains('done')) { o.remove(); } };
   }
   // Pad：記錄最後書寫時間，給「復原一筆」用
@@ -829,6 +858,7 @@
 
   /* ---------- 結束 ---------- */
   function renderEnd() {
+    ZSfx.play('win');
     var rank = G.players.map(function (p, i) { return { p: p, i: i }; }).sort(function (a, b) { return b.p.score - a.p.score; });
     var medal = ['🥇', '🥈', '🥉'];
     app.innerHTML = '<div class="page endp"><div class="page-top"><button data-a="home">🏠 首頁</button><h2>🎉 遊戲結束！</h2><button data-a="settings">⚙️ 遊戲設定</button></div>' +
