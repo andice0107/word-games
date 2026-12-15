@@ -34,6 +34,7 @@ function draw(){
     hint='點一個遊戲類別開始。';
     cards.push(card({cls:'lib',go:[LIB],b:'📚 「雄」厲害國語遊戲庫',small:'依學期 → 年級 → 課次找到要玩的那一課，每課有十多款國語遊戲',n:TERMS.length+' 個學期'}));
     cards.push(card({href:'zhezi/',b:'🧩 遮字猜猜看',small:'字被拼塊蓋住，抽號碼一塊塊掀開，搶答猜字，再上台寫在田字格',span:'可套用任何課的生字、語詞、成語'}));
+    cards.push(card({href:'https://andice0107.github.io/hanzi-clue-live/',b:'🧩 部件線索同步書寫',small:'學生用平板連線，看部件池、選字、選部首的線索組出字，再寫進田字格',span:'師生同步・大屏操作＋老師手持看答案'}));
   }else{
     crumb.push({t:'「雄」厲害國語遊戲庫',go:[LIB]});
     var T=TERMS.find(function(x){return x.k===p[1]});
